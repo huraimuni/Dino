@@ -227,17 +227,20 @@ body:not([data-park="zoo"]):not([data-park="farm"]) .food[data-food="fruit"]{dis
 .pedal{grid-column:3; width:92px; height:92px; border:none; border-radius:24px; background:var(--leaf); color:var(--chip-ink);
   font-family:var(--f-display); font-size:22px; box-shadow:0 6px 0 rgba(0,0,0,.2); cursor:pointer}
 .pedal.on{transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.card-in.drive{grid-template-columns:1fr}
-.drivepad{grid-row:2; grid-column:1/-1; display:flex; justify-content:center; gap:14px; touch-action:none; -webkit-user-select:none; user-select:none}
+.card-in.drive{grid-template-columns:auto minmax(0,1fr) auto !important; align-items:center; max-width:900px !important}
+.card-in.drive .padL{grid-row:1; grid-column:1} .card-in.drive .info{grid-row:1; grid-column:2} .card-in.drive .padR{grid-row:1; grid-column:3; align-items:flex-end}
+.drivepad{display:flex; gap:10px; touch-action:none; -webkit-user-select:none; user-select:none}
 .dp{width:96px; height:76px; border:none; border-radius:22px; background:var(--wing); color:#fff; display:grid; place-items:center; box-shadow:0 6px 0 rgba(0,0,0,.2); cursor:pointer; touch-action:none}
 .dp svg{width:44px; height:44px}
-.dp.go{width:150px; background:var(--leaf); font-family:var(--f-display); font-size:26px}
+.dp.accel{width:78px; height:110px; border-radius:18px 18px 26px 26px; background:var(--leaf); font-family:var(--f-display); font-size:20px; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:10px}
+.dp.brake{width:96px; height:76px; border-radius:20px; background:#e2463a; font-family:var(--f-display); font-size:20px; display:flex; flex-direction:column; justify-content:flex-end; padding-bottom:8px}
+.pedal-face{display:block; width:70%; flex:1; margin:8px auto 6px; border-radius:10px; background:repeating-linear-gradient(0deg, rgba(255,255,255,.35) 0 4px, transparent 4px 10px)}
 .dp.on{transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.2)}
 .dp:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .card-in.drive .nav{display:none}
 .seek{white-space:nowrap; border:none; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-family:var(--f-display); font-size:15px; padding:8px 16px; cursor:pointer; margin-top:2px}
 .wheel:focus-visible,.pedal:focus-visible,.seek:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
-@media (orientation:landscape) and (max-height:520px){ .dp{width:76px; height:54px} .dp.go{width:120px; font-size:20px} .dp svg{width:34px; height:34px} .card-in.drive{grid-template-columns:minmax(200px,1fr) auto !important; align-items:center; max-width:780px !important} .card-in.drive #name{font-size:18px} .card-in.drive .drivepad{grid-row:1; grid-column:2} .wheel,.pedal{width:72px; height:72px} .wheel svg{width:62px; height:62px} .pedal{font-size:18px} .card-in.drive{grid-template-columns:80px 1fr 80px} .seek{font-size:13px; padding:5px 12px} }
+@media (orientation:landscape) and (max-height:520px){ .dp{width:64px; height:58px} .dp.accel{width:64px; height:86px; font-size:16px} .dp.brake{width:72px; height:58px; font-size:16px} .dp svg{width:32px; height:32px} .card-in.drive #name{font-size:17px} .wheel,.pedal{width:72px; height:72px} .wheel svg{width:62px; height:62px} .pedal{font-size:18px} .seek{font-size:13px; padding:5px 12px} }
 .photo-btn{display:inline-flex; align-items:center; gap:6px; border:none; border-radius:999px; padding:6px 14px; margin-top:2px;
   background:var(--wing); color:var(--chip-ink); font-family:var(--f-display); font-size:15px; cursor:pointer}
 .photo-btn svg{width:20px; height:20px}
@@ -464,10 +467,13 @@ body[data-mode="run"] #fact{display:none}
       <button class="seek" id="seekBtn" type="button" hidden>다음 친구 찾기</button>
       <div class="runbar" id="runbar" hidden><div class="apples" id="apples"></div><button class="jump" id="jumpBtn" type="button">점프!</button><div class="stages" id="stages"></div></div>
     </div>
-    <div class="drivepad" id="drivepad" hidden>
-      <button type="button" class="dp" data-s="1" aria-label="왼쪽으로 가기"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="dp go" data-s="0" aria-label="앞으로 가기">부릉!</button>
-      <button type="button" class="dp" data-s="-1" aria-label="오른쪽으로 가기"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="drivepad padL" id="padL" hidden>
+      <button type="button" class="dp" data-s="1" aria-label="왼쪽"><svg viewBox="0 0 24 24"><path d="M15 4L7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="dp" data-s="-1" aria-label="오른쪽"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="drivepad padR" id="padR" hidden>
+      <button type="button" class="dp brake" data-p="brake" aria-label="브레이크"><span class="pedal-face"></span>멈춰</button>
+      <button type="button" class="dp accel" data-p="gas" aria-label="액셀"><span class="pedal-face"></span>부릉!</button>
     </div>
     <div class="wheel" id="wheel" role="slider" aria-label="핸들. 왼쪽이나 오른쪽을 누르면 방향을 바꿔요" hidden><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="7" fill="currentColor"/><path d="M32 32L8 29M32 32L56 29M32 32V57" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div>
     <button class="pedal" id="pedal" type="button" hidden>부릉!</button>
@@ -521,7 +527,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 32</p>
+    <p class="played">버전 33</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -3036,14 +3042,15 @@ function driveFrame(t,dt){
   VH.g.visible=true;
   let want=0, turn=drv.steer;
   if(drv.gas||Math.abs(drv.steer)>0.05){ if(ex.walkTo){ ex.walkTo=null; ex.walkDino=null; } }
-  if(drv.gas) want=10;
+  if(drv.brake){ want=0; ex.walkTo=null; ex.walkDino=null; }
+  else if(drv.gas) want=10;
   else if(ex.walkTo){
     const dx=ex.walkTo.x-kid.x, dz=ex.walkTo.z-kid.z, d=Math.hypot(dx,dz);
     if(d<1.6){ ex.walkTo=null; const a=ex.walkDino; ex.walkDino=null; if(a){ isFound(a)?arrive(a):discover(a); } else exNearbyCheck(); }
     else { const diff=((Math.atan2(-dz,dx)-ex.heading+PI)%(2*PI)+2*PI)%(2*PI)-PI;
       turn=Math.max(-1,Math.min(1,diff*1.8)); want=Math.min(9,d*1.2)*(1-Math.min(0.75,Math.abs(diff)/PI)); }
   }
-  drv.v+=(want-drv.v)*Math.min(1,dt*(want>drv.v?1.4:3));
+  drv.v+=(want-drv.v)*Math.min(1,dt*(want>drv.v?1.4:(drv.brake?7:1.2)));
   drv.turn+=(turn-drv.turn)*Math.min(1,dt*8);
   ex.heading+=drv.turn*1.5*dt*(drv.v>0.3?Math.min(1,0.35+drv.v/7):0.45);
   const fx=Math.cos(ex.heading), fz=-Math.sin(ex.heading);
@@ -3112,7 +3119,10 @@ function exploreFrame(t,dt){
     ex.arrow.visible=true; const V=exPark.vehicle, bob=(V?3.2:1.6)+Math.sin(t*5)*0.25; ex.arrow.scale.setScalar(V?1.8:1); ex.arrow.position.set(kid.x+vx/L*bob,exPark.ship?2:(V?2.7:0.25),kid.z+vz/L*bob); ex.arrow.rotation.y=Math.atan2(-vz,vx); }
   else ex.arrow.visible=false;
   // camera follows the brothers
-  const [p,T]=exPose(), k=Math.min(1,dt*2.5); camera.position.lerp(p,k); controls.target.lerp(T,k);
+  const [p,T]=exPose(), a2=ex.target;
+  let k=Math.min(1,dt*2.5);
+  if(a2&&a2.actT>=0){ const top=a2.wrap.position.y+(a2.h||2)*0.5; if(top>T.y+1){ T.y=top; p.y=Math.max(p.y*0.6,0.8); k=Math.min(1,dt*4); } }
+  camera.position.lerp(p,k); controls.target.lerp(T,k);
   // labels
   const W=innerWidth,H=innerHeight;
   ex.actors.forEach((a,i)=>{
@@ -3511,9 +3521,11 @@ $('dexPanel').addEventListener('click',e=>{ const ew=e.target.closest('.enword')
   ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>pd.addEventListener(ev,off));
   $('seekBtn').addEventListener('click',()=>exNext());
   document.querySelectorAll('.dp').forEach(b=>{
-    const on=e=>{ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(_){} drv.gas=1; drv.steer=+b.dataset.s; b.classList.add('on');
-      if(!drv.vroomT||clock.getElapsedTime()-drv.vroomT>3){ drv.vroomT=clock.getElapsedTime(); speak('부릉부릉!',0); } };
-    const off=()=>{ drv.gas=0; drv.steer=0; b.classList.remove('on'); };
+    const on=e=>{ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(_){} b.classList.add('on');
+      if(b.dataset.s!=null) drv.steer=+b.dataset.s;
+      else if(b.dataset.p==='gas'){ drv.gas=1; drv.brake=0; if(!drv.vroomT||clock.getElapsedTime()-drv.vroomT>3){ drv.vroomT=clock.getElapsedTime(); speak(exPark&&exPark.ship?'슝~':'부릉부릉!',0); } }
+      else { drv.brake=1; drv.gas=0; sfx('nope'); } };
+    const off=()=>{ b.classList.remove('on'); if(b.dataset.s!=null) drv.steer=0; else if(b.dataset.p==='gas') drv.gas=0; else drv.brake=0; };
     b.addEventListener('pointerdown',on); ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,off)); });
   const keys={};
   addEventListener('keydown',e=>{ if(!(mode==='explore'&&exPark&&exPark.vehicle)) return; keys[e.code]=1; if(['ArrowLeft','ArrowRight','ArrowUp'].includes(e.code)) e.preventDefault();
@@ -3576,7 +3588,7 @@ function renderMode(){
     $('next').setAttribute('aria-label',nx); $('next').title=nx; $('prev').setAttribute('aria-label',pv); $('prev').title=pv; }
   const drive=!!(mode==='explore'&&exPark.vehicle&&!exT);
   document.querySelector('.card-in').classList.toggle('drive',drive);
-  $('wheel').hidden=true; $('pedal').hidden=true; $('drivepad').hidden=!drive; $('seekBtn').hidden=!drive;
+  $('wheel').hidden=true; $('pedal').hidden=true; $('padL').hidden=!drive; $('padR').hidden=!drive; $('seekBtn').hidden=!drive;
   if(!drive){ drv.gas=0; drv.steer=0; $('pedal').classList.remove('on'); }
   const exF=exT&&exPark.feed!==false; show('foods',mode==='feed'||exF); show('belly',mode==='feed'||exF); show('dots',mode==='eggs'||(mode==='explore'&&!exT)); show('runbar',mode==='run');
   if(mode==='parade'){ render(); return; }
@@ -3607,7 +3619,7 @@ function renderMode(){
     if(!exT){
       $('chips').innerHTML=`<span class="chip sky">${exPark.title} 탐험</span>`;
       $('name').textContent=`찾은 ${exPark.thing} ${ex.stamps.found.length} / ${exList.length}`;
-      $('fact').textContent=exPark.vehicle?'부릉을 꾹 누르면 앞으로, 화살표를 누르면 그쪽으로 달려요. 땅을 눌러도 차가 알아서 가요!':`땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 ${josa(exPark.thing,'이','가')} 있어요!`;
+      $('fact').textContent=exPark.vehicle?'왼손은 ◀ ▶ 방향, 오른손은 부릉(액셀)과 멈춰(브레이크)! 땅을 눌러도 차가 알아서 가요.':`땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 ${josa(exPark.thing,'이','가')} 있어요!`;
       $('dots').innerHTML=exList.map(x=>`<i class="${ex.stamps.found.includes(x.name)?DIET[x.diet][1]||'meat':''} ${ex.stamps.fed.includes(x.name)?'fed':''}"></i>`).join('')+`<span style="margin-left:6px;font-family:var(--f-display);color:var(--muted);font-size:14px">${ex.stamps.found.length} / ${exList.length}</span>`;
     } else {
       const d=ex.target.d, di=DIET[d.diet], n=d.name;

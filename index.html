@@ -65,6 +65,7 @@ h1{font-family:var(--f-display); font-weight:400; margin:0; color:var(--title);
 .btn svg{width:22px; height:22px}
 .btn:focus-visible,.nav:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .btn[aria-pressed="false"] .wave{display:none}
+#fsBtn .fs-out{display:none} #fsBtn.on .fs-out{display:inline} #fsBtn.on .fs-in{display:none}
 .btn[aria-pressed="true"] .mute{display:none}
 
 .card{position:fixed; left:0; right:0; bottom:0; z-index:3; display:flex; justify-content:center;
@@ -256,9 +257,13 @@ body[data-mode="run"] #fact{display:none}
     </button>
   </nav>
   <div class="tools">
-    <button class="btn" id="allBtn" type="button" aria-label="전체 보기">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-      <span class="lbl">전체 보기</span>
+    <button class="btn" id="allBtn" type="button" aria-label="처음 화면으로">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg>
+      <span class="lbl">처음으로</span>
+    </button>
+    <button class="btn" id="fsBtn" type="button" aria-label="전체화면" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+      <span class="lbl" id="fsLbl">전체화면</span>
     </button>
     <button class="btn" id="nameBtn" type="button" aria-label="부모님 설정">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15.5 14.6c3 .1 5.5 2.2 5.5 5.4"/></svg>
@@ -952,6 +957,21 @@ $('next').onclick=()=>setFocus(focus<=-2?0:Math.min(dinoItems.length-1,focus+1),
 $('prev').onclick=()=>setFocus(focus<=0?-1:focus-1,true);
 window.focusKid=b=>setFocus(b?-3:-2,false);
 $('allBtn').onclick=()=>setFocus(-1);
+{
+  const de=document.documentElement, fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
+    const b=$('fsBtn'); b.hidden=false;
+    b.onclick=async()=>{
+      try{
+        if(fsEl()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); return; }
+        await (de.requestFullscreen? de.requestFullscreen({navigationUI:'hide'}) : de.webkitRequestFullscreen());
+        try{ await screen.orientation.lock('landscape'); }catch(_){}
+      }catch(e){}
+    };
+    const sync=()=>{ const on=!!fsEl(); b.classList.toggle('on',on); $('fsLbl').textContent=on?'작게':'전체화면'; b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면'); };
+    document.addEventListener('fullscreenchange',sync); document.addEventListener('webkitfullscreenchange',sync);
+  }
+}
 $('soundBtn').onclick=e=>{ soundOn=!soundOn; e.currentTarget.setAttribute('aria-pressed',soundOn); if(!soundOn && window.speechSynthesis) speechSynthesis.cancel(); };
 
 /* landscape helpers */

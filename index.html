@@ -249,7 +249,25 @@ body[data-park="sea"] #stage::after{content:""; position:absolute; inset:0; poin
   animation:rays 9s ease-in-out infinite alternate}
 @keyframes rays{to{background-position:160px 0,0 0}}
 @media (prefers-reduced-motion:reduce){ body[data-park="sea"] #stage::after{animation:none} }
-body:not([data-mode="explore"]) #dexBtn, body[data-park="lobby"] #dexBtn{display:none}
+body:not([data-mode="explore"]) #dexBtn, body[data-park="lobby"] #dexBtn, body:not([data-mode="explore"]) #quizBtn, body[data-park="lobby"] #quizBtn{display:none}
+#quizPanel{position:fixed; inset:0; z-index:12; display:grid; place-items:center; background:linear-gradient(#fff3d6,#ffe1ea);
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:12px}
+.quiz-card{width:100%; max-width:820px; max-height:100%; overflow:auto; display:flex; flex-direction:column; gap:10px; align-items:center; color:#33293d}
+.quiz-top{width:100%; display:flex; justify-content:space-between; align-items:center}
+.quiz-stars{font-size:26px; color:#f5b301; letter-spacing:2px} .quiz-stars .off{color:#e6d6c2}
+.quiz-q{border:none; background:#ffffff; border-radius:999px; padding:10px 26px; font-family:'Jua',var(--f-display); font-size:clamp(26px,5vw,40px); color:#33293d; box-shadow:0 6px 0 rgba(0,0,0,.08); cursor:pointer}
+.quiz-ko{font-size:16px; color:#7a6f86; text-align:center}
+.quiz-ko i{font-style:normal; color:#2f7bd0}
+.quiz-opts{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; width:100%}
+.quiz-opt{border:none; border-radius:26px; background:#ffffff; padding:8px; cursor:pointer; box-shadow:0 6px 0 rgba(0,0,0,.08); display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0}
+.quiz-opt img{width:100%; max-width:200px; aspect-ratio:1; object-fit:contain}
+.quiz-opt span{font-family:'Jua',var(--f-display); font-size:16px; color:#7a6f86; min-height:1.2em}
+.quiz-opt.right{background:#c9f0c0; transform:scale(1.04)} .quiz-opt.wrong{animation:shake .4s; background:#f6d0d0}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.quiz-opt:focus-visible,.quiz-q:focus-visible{outline:3px solid #ff8a4c; outline-offset:3px}
+.quiz-tip{font-size:14px; color:#7a6f86; background:#ffffffaa; border-radius:14px; padding:6px 12px; text-align:center}
+@media (orientation:landscape) and (max-height:520px){ .quiz-card{gap:6px} .quiz-q{font-size:24px; padding:6px 20px} .quiz-opt img{max-width:110px} .quiz-opts{gap:10px} .quiz-stars{font-size:20px} .quiz-tip{font-size:12px} }
+@media (prefers-reduced-motion:reduce){ .quiz-opt.wrong{animation:none} }
 .dex-card{max-width:720px; max-height:calc(100% - 8px); overflow:auto}
 #namePanel .name-card{max-height:calc(100% - 8px); overflow:auto}
 .dex-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
@@ -277,6 +295,13 @@ body:not([data-mode="explore"]) #dexBtn, body[data-park="lobby"] #dexBtn{display
 .dex-detail .enword{align-self:flex-start}
 .enword:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 @media (orientation:landscape) and (max-height:520px){ .enword{font-size:15px; padding:2px 10px} }
+#subtitle{position:fixed; left:50%; top:calc(env(safe-area-inset-top,0px) + 64px); transform:translateX(-50%); z-index:5; pointer-events:none;
+  background:rgba(33,26,45,.82); color:#ffffff; border-radius:18px; padding:8px 18px; text-align:center; max-width:min(560px,86vw);
+  display:flex; flex-direction:column; gap:2px; animation:subin .3s ease-out}
+#subtitle b{font-family:'Jua',var(--f-display); font-weight:400; font-size:24px; letter-spacing:.3px}
+#subtitle span{font-size:14px; color:#f6e7c6} #subtitle i{font-style:normal; color:#bfe3f5}
+@keyframes subin{from{opacity:0; transform:translate(-50%,-6px)}}
+@media (orientation:landscape) and (max-height:520px){ #subtitle{top:calc(env(safe-area-inset-top,0px) + 52px); padding:5px 14px} #subtitle b{font-size:18px} #subtitle span{font-size:12px} }
 #minimap{position:fixed; z-index:3; right:max(16px, env(safe-area-inset-right,0px)); top:calc(env(safe-area-inset-top,0px) + 74px);
   width:136px; height:136px; border-radius:50%; box-shadow:var(--shadow); cursor:pointer; touch-action:none; background:#5fb7d9}
 body:not([data-mode="explore"]) #minimap{display:none}
@@ -376,6 +401,7 @@ body[data-mode="run"] #fact{display:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
       <span class="lbl" id="fsLbl">전체화면</span>
     </button>
+    <button class="btn" id="quizBtn" type="button" aria-label="영어 퀴즈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span class="lbl">퀴즈</span></button>
     <button class="btn" id="dexBtn" type="button" aria-label="찾은 친구 도감"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5.5h6.5A2.5 2.5 0 0 1 12 8v12a2 2 0 0 0-2-2H3zM21 5.5h-6.5A2.5 2.5 0 0 0 12 8v12a2 2 0 0 1 2-2h7z"/></svg><span class="lbl">도감</span></button>
     <button class="btn" id="nameBtn" type="button" aria-label="부모님 설정">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15.5 14.6c3 .1 5.5 2.2 5.5 5.4"/></svg>
@@ -459,7 +485,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 25</p>
+    <p class="played">버전 26</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -483,6 +509,16 @@ body[data-mode="run"] #fact{display:none}
     <div class="photo-frame"><img id="photoImg" alt="" hidden><p id="photoMsg"></p></div>
     <p class="photo-src" id="photoSrc"></p>
     <div class="name-btns"><button type="button" class="btn primary" id="photoClose">닫기</button></div>
+  </div>
+</div>
+
+<div id="quizPanel" hidden>
+  <div class="quiz-card" role="dialog" aria-labelledby="quizQ">
+    <div class="quiz-top"><div class="quiz-stars" id="quizStars"></div><button type="button" class="btn soft" id="quizClose">그만하기</button></div>
+    <button type="button" class="quiz-q" id="quizQ"></button>
+    <div class="quiz-ko" id="quizKo"></div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="quiz-tip" id="quizTip"></div>
   </div>
 </div>
 
@@ -520,6 +556,8 @@ body[data-mode="run"] #fact{display:none}
 </div>
 
 <canvas id="minimap" width="272" height="272" aria-label="박물관 지도. 누르면 그곳으로 걸어가요"></canvas>
+
+<div id="subtitle" hidden aria-live="polite"></div>
 
 <div id="stageBanner" hidden><b id="bnStage"></b><span id="bnTheme"></span></div>
 
@@ -1749,6 +1787,7 @@ function speakParts(parts,delay){
 /* say a thing's name the way the parent chose: Korean, Korean + English, or English only */
 function sayName(ko,delay,extraKo){
   const en=enOf(ko);
+  if(en&&engMode!=='ko') subtitle(en[0].toUpperCase()+en.slice(1)+'!',ko);
   if(engMode==='ko'||!en) return speakParts([[ko+(extraKo||''),'ko']],delay);
   if(engMode==='en') return speakParts([[en[0].toUpperCase()+en.slice(1)+'!','en']],delay);
   speakParts([[ko+(extraKo||''),'ko'],[en+'!','en']],delay);
@@ -1762,6 +1801,39 @@ function unlockSpeech(){
 addEventListener('pointerdown',unlockSpeech,{capture:true}); addEventListener('touchend',unlockSpeech,{capture:true}); addEventListener('click',unlockSpeech,{capture:true});
 if(window.speechSynthesis&&speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged',()=>speechSynthesis.getVoices());
 function voiceInfo(){ const vs=window.speechSynthesis?speechSynthesis.getVoices():[]; return {has:!!window.speechSynthesis, ko:vs.filter(v=>/^ko/i.test(v.lang)).length, en:vs.filter(v=>/^en/i.test(v.lang)).length}; }
+/* English phrase with Korean meaning and Hangul pronunciation, shown as a subtitle */
+const PH={
+  yum:['Yummy! Thank you!','냠냠! 고마워!','야미! 땡큐!'],
+  yum2:['Yum yum!','냠냠!','얌 얌!'],
+  no:['No, thank you!','이건 싫어요!','노, 땡큐!'],
+  full:["I'm full! Thank you!",'배불러요! 고마워요!','아임 풀! 땡큐!'],
+  next:["Let's find the next one!",'다음 친구를 찾으러 가요!','렛츠 파인드 더 넥스트 원!'],
+  great:['Great job!','잘했어요!','그레잇 잡!'],
+  again:['Try again!','다시 해 볼까?','트라이 어게인!'],
+  hello:['Hello!','안녕!','헬로!'],
+  bye:['Good night! See you tomorrow!','잘 자! 내일 또 만나!','굿 나잇! 씨 유 투모로우!'],
+};
+const SAYS={'젖소':['moo','음메','무'],'돼지':['oink','꿀꿀','오잉크'],'양':['baa','매에','바아'],'염소':['maa','음매에','매애'],'말':['neigh','히히힝','네이'],'당나귀':['hee-haw','히호','히-호'],
+  '닭':['cluck','꼬꼬댁','클럭'],'병아리':['cheep','삐약','칩'],'오리':['quack','꽥꽥','쿠액'],'거위':['honk','꽉꽉','홍크'],'칠면조':['gobble','골골','가블'],'강아지':['woof','멍멍','우프'],
+  '고양이':['meow','야옹','미야우'],'사자':['roar','어흥','로어'],'코끼리':['toot','뿌우','투트'],'원숭이':['ooh ooh ah ah','우끼끼','우우 아아'],'개구리':['ribbit','개굴','리빗'],
+  '침팬지':['ooh ooh ah ah','우끼끼','우우 아아'],'하이에나':['hee hee','히히','히 히'],'꿀벌':['buzz','윙윙','버즈'],'돌고래':['click click','끽끽','클릭 클릭'],'뱀':['hiss','쉬익','히스'],
+  '소방차':['nee-naw','삐뽀삐뽀','니-노'],'경찰차':['nee-naw','삐뽀삐뽀','니-노'],'구급차':['nee-naw','삐뽀삐뽀','니-노'],'기차':['choo choo','칙칙폭폭','추 추'],'버스':['beep beep','빵빵','빕 빕'],
+  '오뚝이':['wobble wobble','오뚝오뚝','워블 워블'],'고무 오리':['squeak','삑삑','스퀵'],'티라노사우루스':['roar','크앙','로어']};
+let subT=null;
+function subtitle(en,ko,pr){
+  const el=$('subtitle'); if(!el||engMode==='ko') return;
+  el.innerHTML=`<b>${en}</b><span>${ko}${pr?` · <i>[${pr}]</i>`:''}</span>`; el.hidden=false;
+  el.style.animation='none'; void el.offsetWidth; el.style.animation='';
+  clearTimeout(subT); subT=setTimeout(()=>{ el.hidden=true; },4200);
+}
+/* say a stock phrase: Korean only, both, or English only */
+function sayPh(key,delay,koOverride){
+  const [en,ko,pr]=PH[key];
+  if(engMode==='ko') return speakParts([[koOverride||ko,'ko']],delay);
+  subtitle(en,ko,pr);
+  if(engMode==='en') return speakParts([[en,'en']],delay);
+  speakParts([[koOverride||ko,'ko'],[en,'en']],delay);
+}
 function speak(text,delay){
   if(!soundOn || !window.speechSynthesis) return;
   const go=()=>{ try{
@@ -2631,13 +2703,18 @@ function discover(a){
   const dur=actorSound(a);
   const all=ex.stamps.found.length===exList.length;
   { const en=enOf(d.name);
+    if(en&&engMode!=='ko') subtitle(`Wow! You found ${aOrAn(en)}!`,`우와! ${josa(d.name,'을','를')} 찾았어요!`,'와우! 유 파운드…!');
     if(engMode==='en'&&en) speakParts([[`Wow! You found ${aOrAn(en)}!`,'en']],dur+0.1);
     else { const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''); speakParts([[ko,'ko'],engMode==='both'&&en?[`${en[0].toUpperCase()+en.slice(1)}!`,'en']:['','en']],dur+0.1); } }
   renderMode();
 }
 function arrive(a){
   ex.target=a; a.hop=clock.getElapsedTime();
-  if(isFound(a)){ actorSound(a); sayName(a.d.name,0.6); }
+  if(isFound(a)){ actorSound(a);
+    const sy=SAYS[a.d.name], en=enOf(a.d.name);
+    if(sy&&en&&engMode!=='ko'){ const E=en.replace(/^the /,''), line=`The ${E} says ${sy[0]}!`, ko=`${josa(a.d.name,'은','는')} ${sy[1]} 해요!`;
+      subtitle(line,ko,`더 ${E} 세즈 ${sy[2]}!`); speakParts(engMode==='en'?[[line,'en']]:[[ko,'ko'],[line,'en']],0.6); }
+    else sayName(a.d.name,0.6); }
   renderMode();
 }
 function exNearestUnfound(){
@@ -2647,7 +2724,7 @@ function exNearestUnfound(){
 }
 function exNext(){
   const u=exNearestUnfound();
-  if(u){ ex.target=null; walkToDino(u); speak(`다음 ${josa(exPark.thing,'을','를')} 찾으러 가요!`,0); renderMode(); return; }
+  if(u){ ex.target=null; walkToDino(u); sayPh('next',0,`다음 ${josa(exPark.thing,'을','를')} 찾으러 가요!`); renderMode(); return; }
   const i=ex.target?ex.actors.indexOf(ex.target):-1; walkToDino(ex.actors[(i+1)%ex.actors.length]);
 }
 function exHome(){ ex.target=null; exWalk(EXC.x,EXC.z+(exPark.startZ||53)-1); renderMode(); }
@@ -2658,12 +2735,12 @@ function exJudge(f,m,a){
     ex.full[n]=(ex.full[n]||0)+1; ex.wrongs[n]=0;
     if(ex.full[n]===3){
       if(!ex.stamps.fed.includes(n)){ ex.stamps.fed.push(n); saveStamps(); }
-      setTimeout(()=>{ a.hop=clock.getElapsedTime(); sfx('full'); confetti(mouthPos(a)); speak(`배불러! 고마워${exWho()?' '+exWho():''}!`,0.1); },600);
-    } else speak(['냠냠!','맛있어!','냠냠냠!'][ex.full[n]%3],0.05);
+      setTimeout(()=>{ a.hop=clock.getElapsedTime(); sfx('full'); confetti(mouthPos(a)); sayPh('full',0.1,`배불러! 고마워${exWho()?' '+exWho():''}!`); },600);
+    } else sayPh(ex.full[n]%2?'yum':'yum2',0.05);
   } else {
     a.shake=t; sfx('nope'); ex.wrongs[n]=(ex.wrongs[n]||0)+1;
     parts.push({m,v:new V3(1.5,2,1.2),t0:t,life:1.2,g:9,sc:1,spin:5,keepScale:[1,1,1]});
-    speak('음~ 이건 안 먹어!',0.05);
+    sayPh('no',0.05,'음~ 이건 안 먹어!');
   }
   feedBusy=false; renderMode();
 }
@@ -3054,6 +3131,63 @@ function showVoiceInfo(){
 }
 $('vTestKo').onclick=()=>{ unlockSpeech(); speakParts([['안녕! 나는 딱알딱알이야. 같이 구경 가자!','ko']],0); setTimeout(showVoiceInfo,600); };
 $('vTestEn').onclick=()=>{ unlockSpeech(); speakParts([["Hello! Let's go exploring!",'en']],0); setTimeout(showVoiceInfo,600); };
+
+/* --- English quiz: hear a word, tap the right picture --- */
+const thumbCache={};
+let thumbR=null, thumbS=null, thumbC=null;
+function thumb(d){
+  if(thumbCache[d.name]) return thumbCache[d.name];
+  if(!thumbR){ thumbR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}); thumbR.setSize(220,220); thumbR.setPixelRatio(1);
+    thumbS=new THREE.Scene(); thumbS.add(new THREE.HemisphereLight('#fff6ea','#8fae7a',0.75)); const l=new THREE.DirectionalLight('#ffffff',0.6); l.position.set(3,5,4); thumbS.add(l);
+    thumbC=new THREE.PerspectiveCamera(30,1,0.01,500); }
+  const P=d.build(); const g=P.g; thumbS.add(g); g.updateMatrixWorld(true);
+  const b=new THREE.Box3().setFromObject(g), c=b.getCenter(new V3()), sz=b.getSize(new V3()), r=Math.max(sz.x,sz.y,sz.z)*0.62;
+  const dir=new V3(0.35,0.35,1).normalize(); thumbC.position.copy(c).add(dir.multiplyScalar(r/Math.tan(15*PI/180)*0.95)); thumbC.lookAt(c);
+  thumbR.render(thumbS,thumbC); const url=thumbR.domElement.toDataURL('image/png'); thumbS.remove(g);
+  return thumbCache[d.name]=url;
+}
+const quiz={n:0,stars:0,ans:null,lock:false};
+function quizAsk(){
+  const pool=exList.filter(d=>enOf(d.name));
+  const found=pool.filter(d=>ex.stamps.found.includes(d.name));
+  const base=found.length>=3&&rnd()<0.75?found:pool;
+  const ans=base[Math.floor(rnd()*base.length)];
+  const others=pool.filter(d=>d!==ans).sort(()=>rnd()-0.5).slice(0,2);
+  const opts=[ans,...others].sort(()=>rnd()-0.5);
+  quiz.ans=ans; quiz.lock=false;
+  const en=enOf(ans.name), E=en.replace(/^the /,'');
+  const q=`Where is the ${E}?`;
+  $('quizQ').innerHTML=`🔊 ${q}`;
+  $('quizKo').innerHTML=`${ans.name}${hasB(ans.name)?'은':'는'} 어디 있을까? · <i>[웨어 이즈 더 …?]</i>`;
+  $('quizStars').innerHTML=[0,1,2,3,4].map(k=>k<quiz.stars?'★':'<span class="off">★</span>').join('');
+  $('quizOpts').innerHTML=opts.map((d,i)=>`<button class="quiz-opt" type="button" data-i="${i}" aria-label="${d.name}"><img alt="" src="${thumb(d)}"><span></span></button>`).join('');
+  $('quizOpts').querySelectorAll('.quiz-opt').forEach((b,i)=>b.onclick=()=>quizPick(b,opts[i]));
+  $('quizTip').textContent=`👨‍👩‍👧 부모님: 영어를 몰라도 괜찮아요. 아이와 같이 "${en}" 소리를 따라 말해 보세요. 질문을 누르면 다시 들려줘요.`;
+  speakParts([[q,'en']],0.2);
+}
+function quizPick(b,d){
+  if(quiz.lock) return;
+  const en=enOf(d.name);
+  if(d===quiz.ans){
+    quiz.lock=true; b.classList.add('right'); b.querySelector('span').textContent=`${en} · ${d.name}`; quiz.stars++; quiz.n++;
+    sfx('hatch'); speakParts(engMode==='ko'?[['딩동댕! '+d.name+'!','ko'],[en,'en']]:[[`Great job! It's ${aOrAn(en)}!`,'en']],0);
+    $('quizStars').innerHTML=[0,1,2,3,4].map(k=>k<quiz.stars?'★':'<span class="off">★</span>').join('');
+    setTimeout(()=>{ if($('quizPanel').hidden) return; if(quiz.stars>=5){ quizDone(); } else quizAsk(); },2200);
+  } else {
+    b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.querySelector('span').textContent=`${en} · ${d.name}`;
+    sfx('nope'); speakParts([[`That's ${aOrAn(en)}. Try again!`,'en']],0);
+  }
+}
+function quizDone(){
+  $('quizQ').innerHTML='🎉 You did it!';
+  $('quizKo').innerHTML='다 맞혔어요! 최고예요! · <i>[유 디드 잇!]</i>';
+  $('quizOpts').innerHTML=''; $('quizTip').textContent='👨‍👩‍👧 부모님: 큰 박수와 함께 "Great job! (그레잇 잡!)" 하고 칭찬해 주세요.';
+  sfx('full'); speakParts([['You did it! Great job!','en']],0.2);
+  const who=exWho(); if(who) speakParts([['You did it! Great job!','en'],[who+', 최고야!','ko']],0.2);
+}
+$('quizBtn').onclick=()=>{ if(!ex) return; quiz.stars=0; quiz.n=0; $('quizPanel').hidden=false; quizAsk(); };
+$('quizClose').onclick=()=>{ $('quizPanel').hidden=true; speechSynthesis&&speechSynthesis.cancel(); };
+$('quizQ').onclick=()=>{ if(quiz.ans&&quiz.stars<5){ const E=enOf(quiz.ans.name).replace(/^the /,''); speakParts([[`Where is the ${E}?`,'en']],0); } };
 
 /* --- 도감: revisit any creature already found in this park --- */
 function dexList(){

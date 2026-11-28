@@ -486,7 +486,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 28</p>
+    <p class="played">버전 29</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -2691,9 +2691,16 @@ function exWalk(x,z,dino){
   const lim=EXR-(exPark.vehicle?7:3); if(r>lim){ x=EXC.x+dx/r*lim; z=EXC.z+dz/r*lim; }
   ex.walkTo=new V3(x,0,z); ex.walkDino=dino||null;
 }
+/* after stopping, find anything unfound that is close enough but was out of reach (e.g. near the edge) */
+function exNearbyCheck(){
+  for(const a of ex.actors){ if(isFound(a)) continue; const d=Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z);
+    if(d<(exPark.vehicle?12:7)+a.len*0.6){ discover(a); return; } }
+}
 function walkToDino(a){
   const p=a.wrap.position, stand=(exPark.vehicle?5.5:2.2)+a.len*(exPark.vehicle?0.5:0.42);
-  const v=new V3(Math.sign(kid.x-p.x)||1,0,0.45); v.normalize();
+  let v=new V3(Math.sign(kid.x-p.x)||1,0,0.45); v.normalize();
+  const lim=EXR-(exPark.vehicle?7:3)-1;
+  if(Math.hypot(p.x+v.x*stand-EXC.x,p.z+v.z*stand-EXC.z)>lim){ v=new V3(EXC.x-p.x,0,EXC.z-p.z); if(v.length()<0.01) v.set(0,0,1); v.normalize(); }
   exWalk(p.x+v.x*stand,p.z+v.z*stand,a);
 }
 function exWho(){ return [names.big,names.small].filter(Boolean).map(call).join(', '); }
@@ -2836,7 +2843,7 @@ function driveFrame(t,dt){
   if(drv.gas) want=10;
   else if(ex.walkTo){
     const dx=ex.walkTo.x-kid.x, dz=ex.walkTo.z-kid.z, d=Math.hypot(dx,dz);
-    if(d<1.6){ ex.walkTo=null; const a=ex.walkDino; ex.walkDino=null; if(a&&isFound(a)) arrive(a); }
+    if(d<1.6){ ex.walkTo=null; const a=ex.walkDino; ex.walkDino=null; if(a){ isFound(a)?arrive(a):discover(a); } else exNearbyCheck(); }
     else { const diff=((Math.atan2(-dz,dx)-ex.heading+PI)%(2*PI)+2*PI)%(2*PI)-PI;
       turn=Math.max(-1,Math.min(1,diff*1.8)); want=Math.min(9,d*1.2)*(1-Math.min(0.75,Math.abs(diff)/PI)); }
   }
@@ -2865,7 +2872,7 @@ function exploreFrame(t,dt){
   else {
   if(ex.walkTo){
     const dx=ex.walkTo.x-kid.x, dz=ex.walkTo.z-kid.z, d=Math.hypot(dx,dz);
-    if(d<0.12){ ex.walkTo=null; if(ex.walkDino){ const a=ex.walkDino; ex.walkDino=null; if(isFound(a)) arrive(a); } }
+    if(d<0.12){ ex.walkTo=null; if(ex.walkDino){ const a=ex.walkDino; ex.walkDino=null; isFound(a)?arrive(a):discover(a); } else exNearbyCheck(); }
     else { const st=Math.min(d,(exPark.scuba?3.6:5.5)*dt); kid.x+=dx/d*st; kid.z+=dz/d*st; ex.ph+=st/0.55*PI; moving=true; ex.heading=Math.atan2(-dz,dx); }
   }
   kid.wrap.rotation.y=angLerp(kid.wrap.rotation.y,moving?ex.heading:(ex.target?Math.atan2(-(ex.target.wrap.position.z-kid.z),ex.target.wrap.position.x-kid.x)*0.5-0.5:-1.05),Math.min(1,dt*8));
@@ -2884,7 +2891,7 @@ function exploreFrame(t,dt){
     const w=a.wander; if(!w) continue;
     let walking=false;
     if(a===ex.target){ w.state='rest'; w.until=t+4; }
-    else if(w.state==='rest'){ if(t>w.until){ const q=rnd()*PI*2, rr=1+rnd()*w.r; w.tx=w.home.x+Math.cos(q)*rr; w.tz=w.home.z+Math.sin(q)*rr; w.state='walk'; } }
+    else if(w.state==='rest'){ if(t>w.until){ const q=rnd()*PI*2, rr=1+rnd()*w.r; w.tx=w.home.x+Math.cos(q)*rr; w.tz=w.home.z+Math.sin(q)*rr; const ox=w.tx-EXC.x, oz=w.tz-EXC.z, orr=Math.hypot(ox,oz), ol=EXR-14; if(orr>ol){ w.tx=EXC.x+ox/orr*ol; w.tz=EXC.z+oz/orr*ol; } w.state='walk'; } }
     else { const dx=w.tx-a.wrap.position.x, dz=w.tz-a.wrap.position.z, d=Math.hypot(dx,dz);
       if(d<0.3){ w.state='rest'; w.until=t+3+rnd()*6; }
       else { const st=Math.min(d,w.sp*dt); a.wrap.position.x+=dx/d*st; a.wrap.position.z+=dz/d*st; w.ph+=st/Math.max(0.3,a.len*0.22)*PI; walking=true;

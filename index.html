@@ -340,6 +340,10 @@ body:not([data-mode="explore"]) .zoom, body[data-park="lobby"] .zoom{display:non
 @media (prefers-reduced-motion:reduce){ .act-btn{animation:none} }
 .photo-info{font-size:15px; line-height:1.6; color:var(--ink); background:var(--bg); border-radius:14px; padding:10px 14px; cursor:pointer}
 .photo-info small{display:block; color:var(--muted); font-size:12px; margin-top:4px}
+.clabel{position:fixed; left:0; top:0; z-index:1; pointer-events:none; white-space:nowrap; font-family:var(--f-display); font-size:13px; color:#3a2f48;
+  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff; will-change:transform}
+.clabel.on{font-size:16px; color:#e2463a}
+body:not([data-park="world"]) .clabel{display:none}
 #minimap{position:fixed; z-index:3; right:max(16px, env(safe-area-inset-right,0px)); top:calc(env(safe-area-inset-top,0px) + 74px);
   width:136px; height:136px; border-radius:50%; box-shadow:var(--shadow); cursor:pointer; touch-action:none; background:#5fb7d9}
 body:not([data-mode="explore"]) #minimap{display:none}
@@ -535,7 +539,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 36</p>
+    <p class="played">버전 37</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -3413,8 +3417,9 @@ function buildWorld(){
   for(let k=0;k<4;k++) for(const s of [1,-1]) add(plane,ICO0,'#5b8cc4',[1.2-k*0.6,0.15,0.4*s],[0.12,0.12,0.04],null,'basic');
   for(const s of [1,-1]) add(plane,cyl(0.22,0.22,0.6,8),'#c9c3d0',[0.3,-0.25,1.3*s],null,[0,0,PI/2]);
   const flags={};
+  const clabels=[]; for(const k in cen){ if(DESTS.some(d=>d.country===COUNTRY[k][0])) continue; const el=document.createElement('div'); el.className='clabel'; el.textContent=COUNTRY[k][0]; el.hidden=true; document.body.appendChild(el); clabels.push({ci:+k,el,r:Math.sqrt(cen[k].n)*HEXD*0.5}); }
   setTimeout(()=>passport.forEach(ko=>{ const ci=COUNTRY.findIndex(c=>c&&c[0]===ko); if(ci>=0) flagSprite(ci); }),0);
-  return {g,marks,plane,im,cen,flags};
+  return {g,marks,plane,im,cen,flags,clabels};
 }
 function flagSprite(ci){
   if(!world||world.flags[ci]||!world.cen[ci]) return;
@@ -3475,7 +3480,12 @@ function worldFrame(t,dt){
   if(!world) return;
   const on=mode==='world';
   world.g.visible=on; world.plane.visible=on;
-  if(!on){ if(world.tagsOn){ world.marks.forEach(m=>m.el.hidden=true); world.tagsOn=false; } return; }
+  if(!on){ if(world.tagsOn){ world.marks.forEach(m=>m.el.hidden=true); world.clabels.forEach(c=>c.el.hidden=true); world.tagsOn=false; } return; }
+  { const W=innerWidth,Hh=innerHeight, used=[];
+    for(const c of world.clabels){ const ce=world.cen[c.ci]; const [x,z]=wXZ(ce.lon,ce.lat); tv.set(x,1,z).project(camera); bv.set(x+c.r,1,z).project(camera);
+      const rpx=Math.abs(bv.x-tv.x)*W/2, sx=(tv.x+1)/2*W, sy=(1-tv.y)/2*Hh; let show=tv.z<1&&Math.abs(tv.x)<1&&Math.abs(tv.y)<1&&rpx>22;
+      if(show){ const w=c.el.textContent.length*13+10; for(const u of used){ if(Math.abs(u[0]-sx)<(u[2]+w)/2&&Math.abs(u[1]-sy)<18){ show=false; break; } } if(show) used.push([sx,sy,w]); }
+      if(c.el.hidden===show) c.el.hidden=!show; if(show){ c.el.style.transform=`translate(${Math.round(sx)}px,${Math.round(sy)}px) translate(-50%,-50%)`; c.el.classList.toggle('on',c.ci===wcountry); } } }
   world.tagsOn=true;
   if(wflight){
     const f=wflight, k=Math.min(1,(t-f.t0)/f.dur), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;

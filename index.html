@@ -173,7 +173,7 @@ body[data-mode="eggs"] .nav{visibility:hidden}
   .mode{width:42px; height:42px; border-radius:14px} .mode svg{width:26px; height:26px}
   .food{width:58px; height:58px; border-radius:18px; font-size:11px} .food svg{width:32px; height:32px}
   .dots i{width:11px; height:11px} .belly i{width:14px; height:14px}
-  body[data-mode="feed"] #fact, body[data-mode="eggs"] #fact{display:none}
+  body[data-mode="feed"] #fact, body[data-mode="eggs"] #fact, body[data-mode="explore"] #fact{display:none}
 }
 @media (pointer:coarse) and (min-width:700px) and (min-height:600px){
   .mode{width:60px; height:60px; border-radius:18px} .mode svg{width:36px; height:36px}
@@ -216,6 +216,17 @@ body[data-park="lobby"] .modes, body[data-park="lobby"] .card, body[data-park="l
 body[data-park="zoo"] .mode:not([data-mode="explore"]){display:none}
 body:not([data-park="zoo"]) .food[data-food="fruit"]{display:none}
 #homeBtn{flex:none}
+.wheel,.pedal{grid-row:1; align-self:center; justify-self:center; touch-action:none; -webkit-user-select:none; user-select:none}
+.wheel{grid-column:1; width:92px; height:92px; color:var(--ink); cursor:grab; display:grid; place-items:center; border-radius:50%; background:var(--bg); box-shadow:inset 0 0 0 2px var(--line)}
+.wheel svg{width:80px; height:80px; transition:transform .08s}
+.pedal{grid-column:3; width:92px; height:92px; border:none; border-radius:24px; background:var(--leaf); color:var(--chip-ink);
+  font-family:var(--f-display); font-size:22px; box-shadow:0 6px 0 rgba(0,0,0,.2); cursor:pointer}
+.pedal.on{transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.card-in.drive{grid-template-columns:100px 1fr 100px}
+.card-in.drive .nav{display:none}
+.seek{border:none; border-radius:999px; background:var(--accent); color:var(--accent-ink); font-family:var(--f-display); font-size:15px; padding:8px 16px; cursor:pointer; margin-top:2px}
+.wheel:focus-visible,.pedal:focus-visible,.seek:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+@media (orientation:landscape) and (max-height:520px){ .wheel,.pedal{width:72px; height:72px} .wheel svg{width:62px; height:62px} .pedal{font-size:18px} .card-in.drive{grid-template-columns:80px 1fr 80px} .seek{font-size:13px; padding:5px 12px} }
 #minimap{position:fixed; z-index:3; right:max(16px, env(safe-area-inset-right,0px)); top:calc(env(safe-area-inset-top,0px) + 74px);
   width:136px; height:136px; border-radius:50%; box-shadow:var(--shadow); cursor:pointer; touch-action:none; background:#5fb7d9}
 body:not([data-mode="explore"]) #minimap{display:none}
@@ -343,8 +354,11 @@ body[data-mode="run"] #fact{display:none}
       </div>
       <div class="belly" id="belly" hidden></div>
       <div class="dots" id="dots" hidden></div>
+      <button class="seek" id="seekBtn" type="button" hidden>다음 동물 찾으러 가기</button>
       <div class="runbar" id="runbar" hidden><div class="apples" id="apples"></div><button class="jump" id="jumpBtn" type="button">점프!</button><div class="stages" id="stages"></div></div>
     </div>
+    <div class="wheel" id="wheel" role="slider" aria-label="핸들. 왼쪽이나 오른쪽을 누르면 방향을 바꿔요" hidden><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="32" r="7" fill="currentColor"/><path d="M32 32L8 29M32 32L56 29M32 32V57" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></div>
+    <button class="pedal" id="pedal" type="button" hidden>부릉!</button>
     <button class="nav" id="next" type="button" aria-label="다음 공룡">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
     </button>
@@ -383,7 +397,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 16</p>
+    <p class="played">버전 17</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -414,7 +428,7 @@ body[data-mode="run"] #fact{display:none}
     <h2 class="lobby-title">어디로 구경 갈까?</h2>
     <div class="halls">
       <button class="hall" type="button" data-park="dino" style="--hc:#c4e6a8"><svg viewBox="0 0 64 64"><path d="M13 49c4.3-2.7 7-7.4 7-14.3 0-8.8 5.9-14.9 14.4-14.9h6.9c5.3 0 9 3.7 9 8.3s-3.2 6.9-7.5 6.9H40c-.5 8-4.3 13-10.7 15.5l2.7 6.7h-6.4l-2.4-5.6-6.1 1.3z" fill="#5fae5a"/><circle cx="43" cy="26.7" r="2.6" fill="#22202a"/><circle cx="44" cy="25.7" r=".9" fill="#fff"/></svg><b>공룡 박물관</b></button>
-      <button class="hall" type="button" data-park="zoo" style="--hc:#ffe2a6"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#d9822b"/><circle cx="32" cy="34" r="15" fill="#f2c26b"/><circle cx="26.5" cy="31" r="2.4" fill="#22202a"/><circle cx="37.5" cy="31" r="2.4" fill="#22202a"/><ellipse cx="32" cy="38.5" rx="3.4" ry="2.4" fill="#7a4a2a"/><circle cx="18" cy="18" r="5" fill="#f2c26b"/><circle cx="46" cy="18" r="5" fill="#f2c26b"/></svg><b>동물원</b></button>
+      <button class="hall" type="button" data-park="zoo" style="--hc:#ffe2a6"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#d9822b"/><circle cx="32" cy="34" r="15" fill="#f2c26b"/><circle cx="26.5" cy="31" r="2.4" fill="#22202a"/><circle cx="37.5" cy="31" r="2.4" fill="#22202a"/><ellipse cx="32" cy="38.5" rx="3.4" ry="2.4" fill="#7a4a2a"/><circle cx="18" cy="18" r="5" fill="#f2c26b"/><circle cx="46" cy="18" r="5" fill="#f2c26b"/></svg><b>사파리</b></button>
       <button class="hall soon" type="button" data-park="car" style="--hc:#c3e0f7"><svg viewBox="0 0 64 64"><path d="M18 31l6-10h16l7 10z" fill="#e2574c"/><rect x="7" y="30" width="50" height="15" rx="6" fill="#e2574c"/><rect x="25" y="23" width="14" height="7" rx="2" fill="#d6eefa"/><circle cx="19" cy="46" r="6" fill="#33293d"/><circle cx="45" cy="46" r="6" fill="#33293d"/><circle cx="19" cy="46" r="2.2" fill="#c9c3d0"/><circle cx="45" cy="46" r="2.2" fill="#c9c3d0"/></svg><b>자동차 구경</b><i>곧 열려요</i></button>
       <button class="hall soon" type="button" data-park="toy" style="--hc:#ffd6e0"><svg viewBox="0 0 64 64"><circle cx="20" cy="17" r="7" fill="#b07a4f"/><circle cx="44" cy="17" r="7" fill="#b07a4f"/><circle cx="32" cy="49" r="13" fill="#c48a5a"/><circle cx="32" cy="27" r="14" fill="#c48a5a"/><ellipse cx="32" cy="31.5" rx="6" ry="4.5" fill="#efd3b0"/><circle cx="27" cy="24.5" r="2" fill="#22202a"/><circle cx="37" cy="24.5" r="2" fill="#22202a"/><path d="M26 45l6 4 6-4-6 9z" fill="#e2574c"/></svg><b>인형 가게</b><i>곧 열려요</i></button>
       <button class="hall soon" type="button" data-park="world" style="--hc:#cfdcff"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#6fb7e6"/><path d="M17 20c6 2 8 8 4 12s2 10 6 12M41 13c-2 6 6 8 10 6M37 40c4-2 10 0 12 4" stroke="#5fae5a" stroke-width="6" stroke-linecap="round" fill="none"/></svg><b>세계 여행</b><i>곧 열려요</i></button>
@@ -906,6 +920,58 @@ function aPenguin(){
   for(const s of [1,-1]){ add(g,ICO1,'#2c3446',[-0.02,0.8,0.4*s],[0.12,0.34,0.06],[0.25*s,0,-0.2]); add(g,ICO1,'#f2a33a',[0.14,0.03,0.13*s],[0.16,0.04,0.09]); add(g,ICO1,'#f6c96a',[0.05,1.2,0.26*s],[0.08,0.06,0.06]); }
   return {g,head,legs:[]};
 }
+function aRhino(){
+  const P=quad({body:'#9a9ba3',belly:'#b3b4bb',legH:0.6,legW:1.45,bodyLen:1.1,bodyH:0.85,bodyW:0.85,head:1.0,snout:1.45,headY:0.1,headX:0.1,tailLen:0.4,tailW:0.1,foot:'#7c7d85'});
+  const h=P.head.userData, r=h.r;
+  add(P.head,cone(0.17*r,0.75*r,6),'#efe6d2',[h.front-0.3*r,0.55*r,0],null,[0,0,-0.35]);
+  add(P.head,cone(0.12*r,0.4*r,6),'#efe6d2',[h.front-0.75*r,0.65*r,0],null,[0,0,-0.2]);
+  earPair(P.head,'#9a9ba3','#c7b4b8',-0.3,0.85,0.4,0.1,0.22,0.12);
+  return P;
+}
+function aCheetah(){
+  const P=quad({body:'#e6b860',belly:'#f5e3bd',legH:0.95,legW:0.6,bodyLen:1.05,bodyH:0.55,bodyW:0.5,head:0.75,snout:1.0,headY:0.42,headX:0.2,tailLen:1.3,tailW:0.08,tailLift:-0.2,foot:'#c99a45'});
+  for(let i=0;i<16;i++){ const x=-0.95+(i%8)*0.27, z=(i<8?0.22:-0.22)+(i%2?0.08:-0.06); add(P.g,ICO0,'#3a2a22',[x,P.topY(x,z)-0.015,z],[0.05,0.03,0.05]); }
+  const h=P.head.userData, r=h.r;
+  for(const s of [1,-1]) add(P.head,box(0.03*r,0.4*r,0.04*r),'#3a2a22',[0.2*r+0.2*r*h.sx,-0.18*r,0.72*r*s],null,[0.15*s,0,0.2]);
+  earPair(P.head,'#e6b860','#3a2a22',-0.15,0.82,0.5,0.15,0.17,0.1);
+  add(P.tail,ICO1,'#ffffff',[-P.tl,0,0],[0.08,0.08,0.08]);
+  return P;
+}
+function aOstrich(){
+  const g=new THREE.Group(), legs=[];
+  add(g,ICO2,'#2b2b30',[0,1.45,0],[0.62,0.45,0.48]);
+  add(g,ICO1,'#f4f1ea',[-0.6,1.6,0],[0.28,0.25,0.3]);
+  for(const s of [1,-1]) add(g,ICO1,'#f4f1ea',[0.05,1.5,0.46*s],[0.4,0.18,0.06]);
+  link(g,[0.4,1.6,0],[0.75,2.55,0],0.11,0.07,'#e9a7a0');
+  const head=makeHead('#e9a7a0',0.2,1.3,1.25); head.position.set(0.8,2.62,0); g.add(head);
+  add(head,cone(0.06,0.22,5),'#e8c27a',[0.33,-0.04,0],[1,1,0.7],[0,0,-PI/2]);
+  for(const s of [1,-1]){
+    const lg=new THREE.Group(); lg.position.set(0.05,1.2,0.18*s); g.add(lg); legs.push({g:lg,ph:s>0?0:PI});
+    add(lg,ICO1,'#e9a7a0',[0,-0.1,0],[0.13,0.22,0.12]);
+    add(lg,cyl(0.05,0.06,1.1,6),'#e9a7a0',[0,-0.62,0]);
+    add(lg,box(0.32,0.07,0.16),'#e9a7a0',[0.1,-1.16,0]);
+  }
+  return {g,head,legs};
+}
+function aCroc(){
+  const P=quad({body:'#5f7f4a',belly:'#c9c98f',legH:0.18,legW:0.7,bodyLen:1.3,bodyH:0.4,bodyW:0.6,head:0.75,snout:2.2,headY:-0.08,headX:0.15,tailLen:2.4,tailW:0.75,tailLift:0.05,foot:'#4d6a3b'});
+  for(let i=0;i<8;i++){ const x=1.1-i*0.3; add(P.g,cone(0.07,0.14,4),'#4d6a3b',[x,P.topY(x)+0.02,0.12]); add(P.g,cone(0.07,0.14,4),'#4d6a3b',[x-0.15,P.topY(x-0.15)+0.02,-0.12]); }
+  const h=P.head.userData, r=h.r;
+  for(let k=0;k<5;k++) for(const s of [1,-1]) add(P.head,cone(0.035*r,0.12*r,3),'#ffffff',[h.front-0.25*r-k*0.28*r,-0.5*r,0.58*r*s],null,[PI,0,0]);
+  return P;
+}
+const SAFARI=[
+  {name:'원숭이',diet:'zfruit',era:'숲',size:'60cm',len:0.7,sizeLabel:'몸길이 약 60cm',sizeSay:'몸길이 60센티미터',eats:['fruit'],fact:'가족끼리 모여 살아요. 나무 위를 휙휙 옮겨 다니고 바나나를 좋아해요.',build:aMonkey},
+  {name:'치타',diet:'zmeat',era:'사바나 초원',size:'2m',len:2,sizeLabel:'꼬리까지 약 2m',sizeSay:'몸길이 2미터',eats:['meat'],fact:'세상에서 가장 빠른 동물이에요. 눈 아래 까만 눈물 줄무늬가 있어요.',build:aCheetah},
+  {name:'사자',diet:'zmeat',era:'바위 언덕',size:'2.5m',len:2.5,sizeLabel:'몸길이 약 2.5m',sizeSay:'몸길이 2.5미터',eats:['meat'],fact:'가족이 함께 모여 살아요. 아빠 사자는 멋진 갈기가 있어요. 어흥!',build:aLion},
+  {name:'얼룩말',diet:'zleaf',era:'사바나 초원',size:'2.4m',len:2.4,sizeLabel:'몸길이 약 2.4m',sizeSay:'몸길이 2.4미터',eats:['leaf'],fact:'무리를 지어 다녀요. 까만 줄무늬는 얼룩말마다 모두 달라요.',build:aZebra},
+  {name:'타조',diet:'zleaf',era:'사바나 초원',size:'2.5m',len:2.5,byH:true,sizeLabel:'키 약 2.5m',sizeSay:'키가 2.5미터',eats:['leaf'],fact:'세상에서 가장 큰 새예요. 날지는 못하지만 아주 빨리 달려요.',build:aOstrich},
+  {name:'코뿔소',diet:'zleaf',era:'사바나 초원',size:'3.8m',len:3.8,sizeLabel:'몸길이 약 3.8m',sizeSay:'몸길이 3.8미터',eats:['leaf'],fact:'코 위에 커다란 뿔이 있어요. 피부가 갑옷처럼 두꺼워요.',build:aRhino},
+  {name:'악어',diet:'zmeat',era:'물웅덩이',size:'4m',len:4,sizeLabel:'몸길이 약 4m',sizeSay:'몸길이 4미터',eats:['meat','fish'],fact:'물가에 숨어 있다가 눈만 쏙 내밀어요. 이빨이 아주 많아요.',build:aCroc},
+  {name:'하마',diet:'zleaf',era:'물웅덩이',size:'4m',len:4,sizeLabel:'몸길이 약 4m',sizeSay:'몸길이 4미터',eats:['leaf'],fact:'낮에는 물속에서 쉬고 밤에 풀을 먹으러 나와요. 입을 아주 크게 벌려요.',build:aHippo},
+  {name:'기린',diet:'zleaf',era:'사바나 초원',size:'5m',len:3.6,sizeLabel:'키 약 5m',sizeSay:'키가 5미터',eats:['leaf'],fact:'목이 아주 길어서 키가 5미터나 돼요. 높은 나무의 잎을 먹어요.',build:aGiraffe},
+  {name:'코끼리',diet:'zleaf',era:'물웅덩이',size:'6m',len:6,sizeLabel:'몸길이 약 6m',sizeSay:'몸길이 6미터',eats:['leaf','fruit'],fact:'가족이 함께 다녀요. 긴 코로 물도 마시고 물건도 잡아요.',build:aElephant},
+];
 const ANIMALS=[
   {name:'토끼',diet:'zleaf',era:'아기 농장',size:'40cm',len:0.45,sizeLabel:'몸길이 약 40cm',sizeSay:'몸길이 40센티미터',eats:['leaf','fruit'],fact:'귀가 아주 길어요. 깡충깡충 뛰고 풀과 과일을 좋아해요.',build:aRabbit},
   {name:'원숭이',diet:'zfruit',era:'숲속 친구들',size:'60cm',len:0.7,sizeLabel:'몸길이 약 60cm',sizeSay:'몸길이 60센티미터',eats:['fruit'],fact:'긴 꼬리로 나무에 매달려요. 바나나를 제일 좋아해요.',build:aMonkey},
@@ -1212,6 +1278,8 @@ cv.addEventListener('pointerup',e=>{
 
 /* ---------- games: egg hatching & feeding ---------- */
 const clock=new THREE.Clock();
+const drv={steer:0,gas:0,v:0,turn:0};
+let jeep=null;
 document.body.dataset.mode='parade';
 const NEST=new V3(-34,0,0), FEED=new V3(-62,0,0);
 const actors=[], parts=[], flyers=[];
@@ -1224,6 +1292,7 @@ function sfx(kind){
     const t=actx.currentTime;
     const notes={tok:[[880,0,0.07,'sine']],hatch:[[523,0,0.14,'triangle'],[659,0.1,0.14,'triangle'],[784,0.2,0.14,'triangle'],[1047,0.3,0.3,'triangle']],
       yum:[[660,0,0.1,'square'],[880,0.12,0.12,'square']],nope:[[300,0,0.18,'sine'],[220,0.16,0.25,'sine']],
+      honk:[[392,0,0.16,'square'],[392,0.22,0.22,'square']],
       full:[[784,0,0.12,'triangle'],[988,0.1,0.12,'triangle'],[1175,0.2,0.12,'triangle'],[1568,0.3,0.35,'triangle']]}[kind];
     for(const [f,d,len,type] of notes){
       const o=actx.createOscillator(), g=actx.createGain(); o.type=type; o.frequency.value=f;
@@ -1648,13 +1717,23 @@ const DINO_PARK={id:'dino',c:new V3(-450,0,0),r:70,title:'공룡 박물관',h1:'
   paths:[[0,54,0,0],[0,0,-40,-8],[0,0,0,-36],[0,0,44,6],[0,0,28,22],[0,-36,-38,-36],[0,-36,42,-38],[-40,30,52,30],[0,30,0,30]],
   lake:[54,-16,9],
   tree:(x,z)=>(z<-14&&x>-28)?'cone':((x<-22&&z<10)?'tcone':(rnd()<0.4?'cone':'palm'))};
-const ZOO_PARK={id:'zoo',c:new V3(-1900,0,0),r:70,title:'동물원',h1:'아기 동물원',thing:'동물',stampKey:'zooStamps',list:ANIMALS,
-  welcome:'동물원에 온 걸 환영해요! 땅을 누르면 걸어가요. 화살표를 따라 동물 친구들을 찾아볼까?',
-  spots:{'사자':[30,-10],'코끼리':[8,-44],'기린':[40,-34],'얼룩말':[50,8],'하마':[24,12],'곰':[-46,-16],'판다':[-30,10],'원숭이':[-48,12],'펭귄':[-24,-46],'토끼':[-8,34]},
-  zones:[{name:'아프리카 초원',x:26,z:-18,r:34,c:'#e3d38d',sign:[14,-2]},{name:'숲속 친구들',x:-38,z:-2,r:22,c:'#94c47f',sign:[-22,-12]},{name:'얼음 나라',x:-24,z:-44,r:13,c:'#e6f1f7',sign:[-10,-36]},{name:'아기 농장',x:-8,z:32,r:12,c:'#cde7a3',sign:[6,24]}],
-  paths:[[0,54,0,0],[0,0,40,-10],[0,0,10,-36],[0,0,-36,-4],[0,0,-22,-40],[0,0,-8,28]],
-  lake:[24,22,7],
-  tree:(x,z)=>(x>4&&z<20)?'acacia':((z<-34&&x<-8)?'snow':(x<-14?'cone':'round'))};
+const ZOO_PARK={id:'zoo',c:new V3(-1900,0,0),r:110,title:'사파리',h1:'아기 사파리',thing:'동물',stampKey:'safariStamps',list:SAFARI,vehicle:true,
+  welcome:'사파리에 온 걸 환영해요! 지프차를 타고 동물 친구들을 찾으러 가요. 부릉부릉!',
+  groundC:'#d6cf88',roadC:'#c9a46a',roadW:5,gateZ:92,startZ:101,trees:85,spots:{},
+  herds:[{name:'사자',x:-44,z:-52},{name:'사자',x:-37,z:-46,s:0.85},{name:'사자',x:-49,z:-44,s:0.6},
+    {name:'코끼리',x:52,z:-20},{name:'코끼리',x:58,z:-30},{name:'코끼리',x:47,z:-12,s:0.55},
+    {name:'기린',x:-64,z:12},{name:'기린',x:-56,z:22,s:0.75},
+    {name:'얼룩말',x:20,z:40},{name:'얼룩말',x:27,z:47},{name:'얼룩말',x:14,z:49},{name:'얼룩말',x:31,z:38,s:0.6},
+    {name:'하마',x:28,z:-44,y:-0.55,still:true},{name:'하마',x:36,z:-49,y:-0.55,still:true},
+    {name:'코뿔소',x:66,z:34},{name:'치타',x:-24,z:66},
+    {name:'타조',x:-76,z:-20},{name:'타조',x:-70,z:-27},
+    {name:'원숭이',x:4,z:-80},{name:'원숭이',x:10,z:-84,s:0.7},
+    {name:'악어',x:14,z:-34,still:true,rot:2.4}],
+  zones:[{name:'사바나 초원',x:0,z:20,r:80,c:'#e0d48e',sign:[8,74]},{name:'물웅덩이',x:32,z:-40,r:26,c:'#bfd69a',sign:[10,-20]},{name:'바위 언덕',x:-44,z:-48,r:18,c:'#cdbf95',sign:[-26,-36]},{name:'숲',x:6,z:-80,r:16,c:'#9cc985',sign:[-12,-72]}],
+  paths:[[0,104,0,62],[0,62,0,-62],[-62,0,62,0],[62,0,57,24],[57,24,44,44],[44,44,24,57],[24,57,0,62],[0,62,-24,57],[-24,57,-44,44],[-44,44,-57,24],[-57,24,-62,0],[-62,0,-57,-24],[-57,-24,-44,-44],[-44,-44,-24,-57],[-24,-57,0,-62],[0,-62,24,-57],[24,-57,44,-44],[44,-44,57,-24],[57,-24,62,0]],
+  lake:[32,-42,14],
+  rocks:[[-44,-50,7],[-38,-56,5],[-50,-42,4]],
+  tree:(x,z)=>(Math.hypot(x-6,z+80)<18?'round':(rnd()<0.75?'acacia':'bush'))};
 let EXC,EXR,EX_SPOTS,EX_ZONES,EX_PATHS,EX_LAKE,exList,exPark,ex=null;
 function newExState(key){
   const st={built:false,actors:[],tags:[],target:null,walkTo:null,walkDino:null,ph:0,bph:0,heading:-1.05,bheading:-1.0,
@@ -1665,7 +1744,7 @@ function newExState(key){
 function setPark(P){
   if(ex){ ex.tags.forEach(el=>el.hidden=true); ex.tagsOn=false; if(ex.arrow) ex.arrow.visible=false; }
   exPark=P; EXC=P.c; EXR=P.r; EX_SPOTS=P.spots; EX_ZONES=P.zones; EX_PATHS=P.paths; EX_LAKE=P.lake; exList=P.list;
-  if(!P.state) P.state=newExState(P.stampKey);
+  if(!P.state){ P.state=newExState(P.stampKey); if(P.vehicle) P.state.heading=PI/2; }
   ex=P.state;
   if(!P.island){ P.island=true; buildIsland(); }
 }
@@ -1683,30 +1762,33 @@ function buildIsland(){
   const isl=new THREE.Group(); isl.position.copy(EXC); scene.add(isl);
   add(isl,box(1400,0.1,1400),'#5fb7d9',[0,-0.35,0]);
   const g=new THREE.CircleGeometry(EXR+4,56); g.rotateX(-PI/2); add(isl,g,'#ecdcaa',[0,0,0]);
-  const g2=new THREE.CircleGeometry(EXR,56); g2.rotateX(-PI/2); ex.ground=add(isl,g2,'#a9d48f',[0,0.01,0]);
+  const g2=new THREE.CircleGeometry(EXR,56); g2.rotateX(-PI/2); ex.ground=add(isl,g2,exPark.groundC||'#a9d48f',[0,0.01,0]);
   for(const zn of EX_ZONES){ const zg=new THREE.CircleGeometry(zn.r,40); zg.rotateX(-PI/2); add(isl,zg,zn.c,[zn.x,0.02,zn.z]); }
-  for(const [x1,z1,x2,z2] of EX_PATHS){ const L=Math.hypot(x2-x1,z2-z1); if(L<1) continue; const m=add(isl,box(L+3,0.03,3),'#e8d3a4',[(x1+x2)/2,0.035,(z1+z2)/2]); m.rotation.y=-Math.atan2(z2-z1,x2-x1); }
+  for(const [x1,z1,x2,z2] of EX_PATHS){ const L=Math.hypot(x2-x1,z2-z1); if(L<1) continue; const rw=exPark.roadW||3; const m=add(isl,box(L+rw,0.03,rw),exPark.roadC||'#e8d3a4',[(x1+x2)/2,0.035,(z1+z2)/2]); m.rotation.y=-Math.atan2(z2-z1,x2-x1); }
   { const lg=new THREE.CircleGeometry(EX_LAKE[2]+1.2,28); lg.rotateX(-PI/2); add(isl,lg,'#ecdcaa',[EX_LAKE[0],0.04,EX_LAKE[1]]);
     const wg=new THREE.CircleGeometry(EX_LAKE[2],28); wg.rotateX(-PI/2); add(isl,wg,'#6cc0e0',[EX_LAKE[0],0.05,EX_LAKE[1]]); }
-  { const pg=new THREE.CircleGeometry(9,24); pg.rotateX(-PI/2); add(isl,pg,'#efe2bf',[0,0.04,52]); }
+  { const GZ=exPark.gateZ||44; const pg=new THREE.CircleGeometry(9,24); pg.rotateX(-PI/2); add(isl,pg,'#efe2bf',[0,0.04,GZ+8]);
+  for(const [rx,rz,rs] of exPark.rocks||[]) for(let k=0;k<4;k++) add(isl,ICO0,'#a89a86',[rx+(k-1.5)*rs*0.4,rs*0.25,rz+(k%2)*rs*0.3],[rs*0.5,rs*0.35,rs*0.45],[0,k,0]); }
   // entrance gate
-  for(const x of [-6,6]){ add(isl,box(1.2,5.5,1.2),'#c9703f',[x,2.75,44]); add(isl,ICO0,'#5fb36a',[x,6,44],[1.1,0.9,1.1]); }
-  add(isl,box(13.4,1.1,1.3),'#a85a30',[0,5.2,44]);
-  const gs=signMesh(exPark.title,10,'#ff8a4c'); gs.position.set(0,5.2,44.7); isl.add(gs);
+  const GZ=exPark.gateZ||44, GW=exPark.vehicle?9:6;
+  for(const x of [-GW,GW]){ add(isl,box(1.2,5.5,1.2),'#c9703f',[x,2.75,GZ]); add(isl,ICO0,'#5fb36a',[x,6,GZ],[1.1,0.9,1.1]); }
+  add(isl,box(GW*2+1.4,1.1,1.3),'#a85a30',[0,5.2,GZ]);
+  const gs=signMesh(exPark.title,10,'#ff8a4c'); gs.position.set(0,5.2,GZ+0.7); isl.add(gs);
   for(const zn of EX_ZONES){ add(isl,box(0.25,2.4,0.25),'#8a5f3c',[zn.sign[0]-2.2,1.2,zn.sign[1]]); add(isl,box(0.25,2.4,0.25),'#8a5f3c',[zn.sign[0]+2.2,1.2,zn.sign[1]]);
     const sm=signMesh(zn.name,5.6,'#4f8a5a'); sm.position.set(zn.sign[0],2.5,zn.sign[1]+0.15); isl.add(sm); }
   // trees, kept away from dinosaurs, paths and the plaza
-  const spots=Object.values(EX_SPOTS);
+  const spots=exPark.herds?exPark.herds.map(h=>[h.x,h.z]):Object.values(EX_SPOTS);
   const nearPath=(x,z)=>EX_PATHS.some(([x1,z1,x2,z2])=>{ const dx=x2-x1,dz=z2-z1,L2=dx*dx+dz*dz||1,k=Math.max(0,Math.min(1,((x-x1)*dx+(z-z1)*dz)/L2)); return Math.hypot(x-x1-k*dx,z-z1-k*dz)<4; });
   let placed=0;
-  for(let i=0;i<400&&placed<75;i++){
+  for(let i=0;i<600&&placed<(exPark.trees||75);i++){
     const a=rnd()*PI*2, r=12+rnd()*(EXR-14), x=Math.cos(a)*r, z=Math.sin(a)*r;
-    if(spots.some(([sx,sz])=>Math.hypot(x-sx,z-sz)<12)||nearPath(x,z)||Math.hypot(x,z-52)<12||Math.hypot(x-EX_LAKE[0],z-EX_LAKE[1])<EX_LAKE[2]+3) continue;
+    if(spots.some(([sx,sz])=>Math.hypot(x-sx,z-sz)<12)||nearPath(x,z)||Math.hypot(x,z-GZ-8)<14||(exPark.rocks||[]).some(([rx,rz,rs])=>Math.hypot(x-rx,z-rz)<rs+4)||Math.hypot(x-EX_LAKE[0],z-EX_LAKE[1])<EX_LAKE[2]+3) continue;
     const t=new THREE.Group(); t.position.set(x,0,z); isl.add(t); placed++;
     const tk=exPark.tree(x,z);
     if(tk==='tcone'){ add(t,cyl(0.3,0.4,3.5,5),'#8a6a4a',[0,1.75,0]); add(t,cone(1.8,4.5,6),'#6f9a55',[0,5,0]); }
     else if(tk==='acacia'){ add(t,cyl(0.22,0.32,4.2,5),'#8a6a4a',[0,2.1,0],null,[0,0,0.08]); add(t,ICO1,'#7da84f',[0.3,4.5,0],[2.8,0.55,2.4]); }
     else if(tk==='snow'){ add(t,cyl(0.3,0.42,2.4,5),'#8a6a4a',[0,1.2,0]); add(t,cone(2,3.4,7),'#3f7f5a',[0,3.6,0]); add(t,cone(1.2,1.6,7),'#ffffff',[0,5.2,0]); add(t,cone(2.02,0.5,7),'#ffffff',[0,2.2,0]); }
+    else if(tk==='bush'){ for(let k=0;k<3;k++) add(t,ICO0,'#8fae5a',[k*0.8-0.8,0.6,(k%2)*0.4],[0.9,0.7,0.8]); }
     else if(tk==='round'){ add(t,cyl(0.28,0.36,2.4,5),'#9b7653',[0,1.2,0]); add(t,ICO1,'#79b866',[0,3.4,0],[1.8,1.6,1.8]); }
     else if(tk==='cone'){ add(t,cyl(0.3,0.42,3.2,5),'#9b7653',[0,1.6,0]); add(t,cone(2.2,3.6,7),'#5fa267',[0,4.4,0]); add(t,cone(1.6,2.8,7),'#6fb574',[0,6.2,0]); }
     else { add(t,cyl(0.25,0.35,4.4,5),'#a88560',[0,2.2,0],null,[0,0,0.1]); for(let k=0;k<6;k++){ const q=k*PI/3; add(t,cone(0.55,2.6,4),'#5fae5a',[Math.cos(q)*1+0.45,4.4,Math.sin(q)*1],[1,1,0.3],[Math.sin(q)*1.25,0,-Math.cos(q)*1.25]); } }
@@ -1721,12 +1803,14 @@ function buildIsland(){
 }
 function buildExplore(){
   ex.built=true;
-  for(const d of exList){
-    const [x,z]=EX_SPOTS[d.name];
-    const a=makeActor(d,d.len,new V3(EXC.x+x,d.fly?5.5:0,EXC.z+z),d.byH?'h':true);
-    a.wrap.rotation.y=x>0?PI:0; a.ex=true;
+  const herd=exPark.herds||exList.map(d=>({name:d.name,x:EX_SPOTS[d.name][0],z:EX_SPOTS[d.name][1]}));
+  for(const hd of herd){
+    const d=exList.find(q=>q.name===hd.name), x=hd.x, z=hd.z, sc=hd.s||1;
+    const a=makeActor(d,d.len*sc,new V3(EXC.x+x,d.fly?5.5:(hd.y||0),EXC.z+z),d.byH?'h':true);
+    a.wrap.rotation.y=hd.rot??(exPark.herds?rnd()*PI*2:(x>0?PI:0)); a.ex=true;
+    if(exPark.herds&&!hd.still&&!d.fly) a.wander={home:new V3(EXC.x+x,0,EXC.z+z),state:'rest',until:clock.getElapsedTime()+rnd()*5,ph:0,r:3+d.len*0.6,sp:0.6+d.len*0.12};
     a.wrap.scale.setScalar(1); a.wrap.updateMatrixWorld(true);
-    const b=new THREE.Box3().setFromObject(a.inner); a.h=b.max.y-b.min.y; a.len=d.len; a.wrap.scale.setScalar(0.001);
+    const b=new THREE.Box3().setFromObject(a.inner); a.h=b.max.y-b.min.y; a.len=d.len*sc; a.wrap.scale.setScalar(0.001);
     ex.actors.push(a);
     const el=document.createElement('div'); el.className='tag'; el.hidden=true; document.body.appendChild(el); ex.tags.push(el);
   }
@@ -1734,11 +1818,11 @@ function buildExplore(){
 setPark(DINO_PARK);
 function exWalk(x,z,dino){
   const dx=x-EXC.x, dz=z-EXC.z, r=Math.hypot(dx,dz);
-  if(r>EXR-3){ x=EXC.x+dx/r*(EXR-3); z=EXC.z+dz/r*(EXR-3); }
+  const lim=EXR-(exPark.vehicle?7:3); if(r>lim){ x=EXC.x+dx/r*lim; z=EXC.z+dz/r*lim; }
   ex.walkTo=new V3(x,0,z); ex.walkDino=dino||null;
 }
 function walkToDino(a){
-  const p=a.wrap.position, stand=2.2+a.len*0.42;
+  const p=a.wrap.position, stand=(exPark.vehicle?5.5:2.2)+a.len*(exPark.vehicle?0.5:0.42);
   const v=new V3(Math.sign(kid.x-p.x)||1,0,0.45); v.normalize();
   exWalk(p.x+v.x*stand,p.z+v.z*stand,a);
 }
@@ -1770,7 +1854,7 @@ function exNext(){
   if(u){ ex.target=null; walkToDino(u); speak(`다음 ${josa(exPark.thing,'을','를')} 찾으러 가요!`,0); renderMode(); return; }
   const i=ex.target?ex.actors.indexOf(ex.target):-1; walkToDino(ex.actors[(i+1)%ex.actors.length]);
 }
-function exHome(){ ex.target=null; exWalk(EXC.x,EXC.z+52); renderMode(); }
+function exHome(){ ex.target=null; exWalk(EXC.x,EXC.z+(exPark.startZ||53)-1); renderMode(); }
 function exJudge(f,m,a){
   const t=clock.getElapsedTime(), n=a.d.name;
   if(okFood(a.d,f)){
@@ -1794,9 +1878,11 @@ function animWalker(c,moving,ph,dt){
   for(const a of P.arms||[]){ const w=-0.12+(moving?0.45*Math.sin(ph+a.ph):0); a.g.rotation.z+=(w-a.g.rotation.z)*Math.min(1,dt*14); }
 }
 function exPose(){
-  const T=new V3(kid.x,-0.4,kid.z); let dist=10;
   const a=ex.target;
-  if(a){ const p=a.wrap.position; T.set((kid.x+p.x)/2,a.h*0.18+(a.d.fly?2.5:0)-0.8,(kid.z+p.z)/2); dist=8.5+a.len*1.1; }
+  if(exPark.vehicle&&!a){ const fx=Math.cos(ex.heading), fz=-Math.sin(ex.heading); let d=12; if(camera.aspect<1) d*=1.5;
+    return [new V3(kid.x-fx*d,6.8,kid.z-fz*d), new V3(kid.x+fx*5,innerHeight<520?-2.2:0.4,kid.z+fz*5)]; }
+  const T=new V3(kid.x,-0.4,kid.z); let dist=10;
+  if(a){ const p=a.wrap.position; T.set((kid.x+p.x)/2,a.h*0.18+(a.d.fly?2.5:0)-0.8,(kid.z+p.z)/2); dist=(exPark.vehicle?12:8.5)+a.len*1.1; }
   if(camera.aspect<1) dist*=1.6;
   return [T.clone().add(new V3(0,0.62,1).normalize().multiplyScalar(dist)),T];
 }
@@ -1812,7 +1898,7 @@ function drawMinimap(t){
   c.strokeStyle='#e8d3a4'; c.lineWidth=7; c.lineCap='round';
   for(const [x1,z1,x2,z2] of EX_PATHS){ const a=mmXY(EXC.x+x1,EXC.z+z1), b=mmXY(EXC.x+x2,EXC.z+z2); c.beginPath(); c.moveTo(a[0],a[1]); c.lineTo(b[0],b[1]); c.stroke(); }
   { const [x,y]=mmXY(EXC.x+EX_LAKE[0],EXC.z+EX_LAKE[1]); c.fillStyle='#6cc0e0'; c.beginPath(); c.arc(x,y,EX_LAKE[2]/EXR*R*0.92,0,PI*2); c.fill(); }
-  { const [x,y]=mmXY(EXC.x,EXC.z+44); c.fillStyle='#ff8a4c'; c.fillRect(x-11,y-3,22,6); }
+  { const [x,y]=mmXY(EXC.x,EXC.z+(exPark.gateZ||44)); c.fillStyle='#ff8a4c'; c.fillRect(x-11,y-3,22,6); }
   const u=exNearestUnfound();
   for(const a of ex.actors){
     const [x,y]=mmXY(a.wrap.position.x,a.wrap.position.z), f=isFound(a);
@@ -1835,10 +1921,71 @@ mm.addEventListener('pointerdown',e=>{
   if(hitA){ ex.target=null; walkToDino(hitA); } else { ex.target=null; exWalk(x,z); }
   renderMode();
 });
+/* --- safari jeep --- */
+function buildJeep(){
+  const g=new THREE.Group(), c='#d8b765', dk='#a88c46', wheels=[];
+  add(g,box(4.2,0.75,2.0),c,[0,0.95,0]);
+  add(g,box(1.3,0.3,1.95),c,[1.45,1.45,0]);
+  add(g,box(4.25,0.12,2.05),'#ff8a4c',[0,1.1,0]);
+  add(g,box(0.1,0.8,1.9),'#cfe9f7',[0.78,1.75,0],[1,1,1],[0,0,-0.15]);
+  for(const z of [-0.95,0.95]){ add(g,box(0.14,0.9,0.12),dk,[0.78,1.75,z],null,[0,0,-0.15]);
+    add(g,cyl(0.06,0.06,1.25,6),'#5a4a3a',[-0.75,1.9,z]); add(g,cyl(0.06,0.06,1.25,6),'#5a4a3a',[-1.9,1.9,z]); }
+  add(g,cyl(0.06,0.06,1.95,6),'#5a4a3a',[-0.75,2.5,0],null,[PI/2,0,0]); add(g,cyl(0.06,0.06,1.95,6),'#5a4a3a',[-1.9,2.5,0],null,[PI/2,0,0]);
+  add(g,box(1.25,0.06,2.0),'#5a4a3a',[-1.32,2.5,0.98],null,[0,0,0]); add(g,box(1.25,0.06,0.08),'#5a4a3a',[-1.32,2.52,-0.98]);
+  add(g,box(0.25,0.35,2.15),'#5a4a3a',[2.15,0.8,0]);
+  for(const z of [-0.7,0.7]) add(g,ICO0,'#fff2b0',[2.12,1.15,z],[0.14,0.14,0.14],null,'basic');
+  add(g,cyl(0.42,0.42,0.3,10),'#2e2b30',[-2.25,1.25,0],null,[0,0,PI/2]); add(g,cyl(0.2,0.2,0.32,8),'#c9c3b5',[-2.25,1.25,0],null,[0,0,PI/2]);
+  const sw=new THREE.TorusGeometry(0.22,0.035,5,12); add(g,sw,'#2e2b30',[0.55,1.65,-0.48],null,[0,PI/2,0.5]);
+  for(const [x,z,front] of [[1.35,1.05,1],[1.35,-1.05,1],[-1.35,1.05,0],[-1.35,-1.05,0]]){
+    const st=new THREE.Group(); st.position.set(x,0.48,z); g.add(st);
+    const wg=new THREE.Group(); st.add(wg);
+    add(wg,cyl(0.48,0.48,0.38,10),'#2e2b30',[0,0,0],null,[PI/2,0,0]); add(wg,cyl(0.22,0.22,0.4,8),'#c9c3b5',[0,0,0],null,[PI/2,0,0]);
+    add(wg,box(0.5,0.08,0.41),'#4a464c',[0,0,0]);
+    wheels.push({st,wg,front});
+  }
+  for(const [P,h,x,z] of [[bKid(),0.95,0.15,-0.48],[bBaby(),0.78,-1.05,0.45]]){
+    const bx=new THREE.Box3().setFromObject(P.g), sc=h/(bx.max.y-bx.min.y); P.g.scale.setScalar(sc);
+    P.g.position.set(x,0.95,z); g.add(P.g);
+  }
+  scene.add(g); g.visible=false;
+  return {g,wheels};
+}
+function honk(){ sfx('honk'); speak('빵빵!',0.25); }
+function driveFrame(t,dt){
+  if(!jeep) jeep=buildJeep();
+  jeep.g.visible=true;
+  let want=0, turn=drv.steer;
+  if(drv.gas||Math.abs(drv.steer)>0.05){ if(ex.walkTo){ ex.walkTo=null; ex.walkDino=null; } }
+  if(drv.gas) want=10;
+  else if(ex.walkTo){
+    const dx=ex.walkTo.x-kid.x, dz=ex.walkTo.z-kid.z, d=Math.hypot(dx,dz);
+    if(d<1.6){ ex.walkTo=null; const a=ex.walkDino; ex.walkDino=null; if(a&&isFound(a)) arrive(a); }
+    else { const diff=((Math.atan2(-dz,dx)-ex.heading+PI)%(2*PI)+2*PI)%(2*PI)-PI;
+      turn=Math.max(-1,Math.min(1,diff*1.8)); want=Math.min(9,d*1.2)*(1-Math.min(0.75,Math.abs(diff)/PI)); }
+  }
+  drv.v+=(want-drv.v)*Math.min(1,dt*(want>drv.v?1.4:3));
+  drv.turn+=(turn-drv.turn)*Math.min(1,dt*8);
+  ex.heading+=drv.turn*1.5*dt*(drv.v>0.3?Math.min(1,0.35+drv.v/7):0.45);
+  const fx=Math.cos(ex.heading), fz=-Math.sin(ex.heading);
+  kid.x+=fx*drv.v*dt; kid.z+=fz*drv.v*dt;
+  const rx=kid.x-EXC.x, rz=kid.z-EXC.z, rr=Math.hypot(rx,rz), lim=EXR-5;
+  if(rr>lim){ kid.x=EXC.x+rx/rr*lim; kid.z=EXC.z+rz/rr*lim; drv.v*=0.5; }
+  for(const a of ex.actors){ if(a.d.fly) continue; const ax=a.wrap.position.x, az=a.wrap.position.z, m=2+a.len*0.38, dx=kid.x-ax, dz=kid.z-az, d=Math.hypot(dx,dz);
+    if(d<m&&d>0.01){ kid.x=ax+dx/d*m; kid.z=az+dz/d*m; drv.v*=0.6; } }
+  { const lx=kid.x-(EXC.x+EX_LAKE[0]), lz=kid.z-(EXC.z+EX_LAKE[1]), ld=Math.hypot(lx,lz), lm=EX_LAKE[2]+1.5;
+    if(ld<lm&&ld>0.01){ kid.x=EXC.x+EX_LAKE[0]+lx/ld*lm; kid.z=EXC.z+EX_LAKE[1]+lz/ld*lm; drv.v*=0.5; } }
+  jeep.g.position.set(kid.x,drv.v>0.5?Math.abs(Math.sin(t*14))*0.03*Math.min(1,drv.v/6):0,kid.z);
+  jeep.g.rotation.y=ex.heading;
+  for(const w of jeep.wheels){ w.wg.rotation.z-=drv.v*dt/0.48; if(w.front) w.st.rotation.y=drv.turn*0.4; }
+  return drv.v>0.3;
+}
 function exploreFrame(t,dt){
+  if(jeep&&(mode!=='explore'||!exPark.vehicle)) jeep.g.visible=false;
   if(mode!=='explore'){ if(ex.tagsOn){ ex.tags.forEach(el=>el.hidden=true); ex.tagsOn=false; if(ex.arrow) ex.arrow.visible=false; } return; }
   ex.tagsOn=true;
   let moving=false;
+  if(exPark.vehicle) moving=driveFrame(t,dt);
+  else {
   if(ex.walkTo){
     const dx=ex.walkTo.x-kid.x, dz=ex.walkTo.z-kid.z, d=Math.hypot(dx,dz);
     if(d<0.12){ ex.walkTo=null; if(ex.walkDino){ const a=ex.walkDino; ex.walkDino=null; if(isFound(a)) arrive(a); } }
@@ -1853,13 +2000,26 @@ function exploreFrame(t,dt){
   if(bd>0.25){ const st=Math.min(bd,Math.min(7,1.5+bd*2.5)*dt); baby.x+=bdx/bd*st; baby.z+=bdz/bd*st; ex.bph+=st/0.42*PI; bmov=true; ex.bheading=Math.atan2(-bdz,bdx); }
   baby.wrap.rotation.y=angLerp(baby.wrap.rotation.y,bmov?ex.bheading:kid.wrap.rotation.y,Math.min(1,dt*8));
   baby.walk=bmov?0.04*Math.abs(Math.sin(ex.bph)):0; animWalker(baby,bmov,ex.bph,dt);
+  }
+  // herds wander around their home spot
+  for(const a of ex.actors){
+    const w=a.wander; if(!w) continue;
+    let walking=false;
+    if(a===ex.target){ w.state='rest'; w.until=t+4; }
+    else if(w.state==='rest'){ if(t>w.until){ const q=rnd()*PI*2, rr=1+rnd()*w.r; w.tx=w.home.x+Math.cos(q)*rr; w.tz=w.home.z+Math.sin(q)*rr; w.state='walk'; } }
+    else { const dx=w.tx-a.wrap.position.x, dz=w.tz-a.wrap.position.z, d=Math.hypot(dx,dz);
+      if(d<0.3){ w.state='rest'; w.until=t+3+rnd()*6; }
+      else { const st=Math.min(d,w.sp*dt); a.wrap.position.x+=dx/d*st; a.wrap.position.z+=dz/d*st; w.ph+=st/Math.max(0.3,a.len*0.22)*PI; walking=true;
+        a.wrap.rotation.y=angLerp(a.wrap.rotation.y,Math.atan2(-dz,dx),Math.min(1,dt*2.5)); } }
+    for(const l of a.P.legs||[]){ const want=walking?0.45*Math.sin(w.ph+l.ph):0; l.g.rotation.z+=(want-l.g.rotation.z)*Math.min(1,dt*10); }
+  }
   // discovery
-  for(const a of ex.actors){ if(isFound(a)) continue; if(Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z)<3+a.len*0.55){ ex.walkTo=null; ex.walkDino=null; discover(a); break; } }
-  if(ex.target&&Math.hypot(ex.target.wrap.position.x-kid.x,ex.target.wrap.position.z-kid.z)>7+ex.target.len*0.8){ ex.target=null; renderMode(); }
+  for(const a of ex.actors){ if(isFound(a)) continue; if(Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z)<(exPark.vehicle?7:3)+a.len*0.55){ ex.walkTo=null; ex.walkDino=null; discover(a); break; } }
+  if(ex.target&&Math.hypot(ex.target.wrap.position.x-kid.x,ex.target.wrap.position.z-kid.z)>(exPark.vehicle?14:7)+ex.target.len*0.8){ ex.target=null; renderMode(); }
   // guide arrow to the nearest undiscovered dinosaur
   const u=exNearestUnfound();
   if(u&&!ex.target){ const vx=u.wrap.position.x-kid.x, vz=u.wrap.position.z-kid.z, L=Math.hypot(vx,vz)||1;
-    ex.arrow.visible=true; const bob=1.6+Math.sin(t*5)*0.25; ex.arrow.position.set(kid.x+vx/L*bob,0.25,kid.z+vz/L*bob); ex.arrow.rotation.y=Math.atan2(-vz,vx); }
+    ex.arrow.visible=true; const V=exPark.vehicle, bob=(V?3.2:1.6)+Math.sin(t*5)*0.25; ex.arrow.scale.setScalar(V?1.8:1); ex.arrow.position.set(kid.x+vx/L*bob,V?2.7:0.25,kid.z+vz/L*bob); ex.arrow.rotation.y=Math.atan2(-vz,vx); }
   else ex.arrow.visible=false;
   // camera follows the brothers
   const [p,T]=exPose(), k=Math.min(1,dt*2.5); camera.position.lerp(p,k); controls.target.lerp(T,k);
@@ -1874,6 +2034,29 @@ function exploreFrame(t,dt){
     if(show){ const f=isFound(a); el.textContent=f?a.d.name:'?'; el.style.transform=`translate(${Math.round((tv.x+1)/2*W)}px,${Math.round((1-tv.y)/2*H)}px) translate(-50%,-110%)`; el.classList.toggle('on',!!on); }
   });
   drawMinimap(t);
+}
+
+/* driving controls: steering wheel (drag or press a side), gas pedal (hold), arrow keys */
+{
+  const w=$('wheel'), ws=w.querySelector('svg'); let wid=null;
+  const upd=e=>{ const r=w.getBoundingClientRect(), x=(e.clientX-(r.left+r.width/2))/(r.width/2); drv.steer=-Math.max(-1,Math.min(1,x*1.5)); ws.style.transform=`rotate(${-drv.steer*50}deg)`; };
+  w.addEventListener('pointerdown',e=>{ e.preventDefault(); wid=e.pointerId; try{ w.setPointerCapture(e.pointerId); }catch(_){} upd(e); });
+  w.addEventListener('pointermove',e=>{ if(wid===e.pointerId) upd(e); });
+  const end=()=>{ wid=null; drv.steer=0; ws.style.transform=''; };
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>w.addEventListener(ev,end));
+  const pd=$('pedal');
+  pd.addEventListener('pointerdown',e=>{ e.preventDefault(); try{ pd.setPointerCapture(e.pointerId); }catch(_){} drv.gas=1; pd.classList.add('on'); if(!drv.vroomT||clock.getElapsedTime()-drv.vroomT>3){ drv.vroomT=clock.getElapsedTime(); speak('부릉부릉!',0); } });
+  const off=()=>{ drv.gas=0; pd.classList.remove('on'); };
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>pd.addEventListener(ev,off));
+  $('seekBtn').addEventListener('click',()=>exNext());
+  const keys={};
+  addEventListener('keydown',e=>{ if(!(mode==='explore'&&exPark&&exPark.vehicle)) return; keys[e.code]=1; if(['ArrowLeft','ArrowRight','ArrowUp'].includes(e.code)) e.preventDefault();
+    drv.gas=keys.ArrowUp?1:0; drv.steer=(keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0); if(e.code==='KeyH') honk(); });
+  addEventListener('keyup',e=>{ keys[e.code]=0; if(mode==='explore'&&exPark&&exPark.vehicle){ drv.gas=keys.ArrowUp?1:0; drv.steer=(keys.ArrowLeft?1:0)-(keys.ArrowRight?1:0); } });
+}
+function syncKids(){
+  const hide=mode==='explore'&&park!=='lobby'&&exPark&&exPark.vehicle;
+  for(const c of [kid,baby]){ c.wrap.visible=!hide; c.shadow.visible=!hide; }
 }
 
 /* --- mode switching --- */
@@ -1893,6 +2076,7 @@ function setMode(m,sound){
   if(prev==='explore'&&m!=='explore'){ ex.kpos=[kid.x,kid.z,baby.x,baby.z]; ex.walkTo=null; ex.walkDino=null;
     kid.wrap.rotation.y=-1.05; baby.wrap.rotation.y=-1.0; kid.walk=0; baby.walk=0; animWalker(kid,false,0,1); animWalker(baby,false,0,1); }
   mode=m; document.body.dataset.mode=m;
+  if(typeof syncKids==='function'&&typeof park!=='undefined') syncKids();
   if(m!=='run'){ restoreWorld(); clearTimeout(run.timer); $('stageBanner').hidden=true; }
   document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));
   if(m==='parade'){ controls.enabled=true; ['foods','belly','dots','runbar'].forEach(id=>$(id).hidden=true); placeKids(-1.6,0.6); setFocus(-1); return; }
@@ -1900,7 +2084,7 @@ function setMode(m,sound){
   if(m==='explore'){
     if(!ex.built) buildExplore();
     kid.move=null; baby.move=null;
-    if(ex.kpos){ [kid.x,kid.z,baby.x,baby.z]=ex.kpos; } else { kid.x=EXC.x; kid.z=EXC.z+53; baby.x=kid.x-0.9; baby.z=kid.z+0.8; }
+    if(ex.kpos){ [kid.x,kid.z,baby.x,baby.z]=ex.kpos; } else { kid.x=EXC.x; kid.z=EXC.z+(exPark.startZ||53); baby.x=kid.x-0.9; baby.z=kid.z+0.8; }
     if(sound&&!ex.welcomed){ ex.welcomed=true; speak(exPark.welcome,0.2); }
   }
   const [p,t]=modePose(m); camera.position.copy(p); controls.target.copy(t); tween=null; controls.update();
@@ -1913,6 +2097,10 @@ document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.mo
 function renderMode(){
   const show=(id,v)=>{ $(id).hidden=!v; };
   const exT=mode==='explore'&&!!ex.target&&isFound(ex.target);
+  const drive=mode==='explore'&&exPark.vehicle&&!exT;
+  document.querySelector('.card-in').classList.toggle('drive',drive);
+  $('wheel').hidden=!drive; $('pedal').hidden=!drive; $('seekBtn').hidden=!drive;
+  if(!drive){ drv.gas=0; drv.steer=0; $('pedal').classList.remove('on'); }
   show('foods',mode==='feed'||exT); show('belly',mode==='feed'||exT); show('dots',mode==='eggs'||(mode==='explore'&&!exT)); show('runbar',mode==='run');
   if(mode==='parade'){ render(); return; }
   $('prev').disabled=false; $('next').disabled=false;
@@ -1928,7 +2116,7 @@ function renderMode(){
     if(!exT){
       $('chips').innerHTML=`<span class="chip sky">${exPark.title} 탐험</span>`;
       $('name').textContent=`찾은 ${exPark.thing} ${ex.stamps.found.length} / ${exList.length}`;
-      $('fact').textContent=`땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 ${josa(exPark.thing,'이','가')} 있어요!`;
+      $('fact').textContent=exPark.vehicle?'핸들로 방향을 바꾸고 부릉을 꾹 누르면 달려요. 땅이나 지도를 누르면 차가 알아서 가요!':`땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 ${josa(exPark.thing,'이','가')} 있어요!`;
       $('dots').innerHTML=exList.map(x=>`<i class="${ex.stamps.found.includes(x.name)?DIET[x.diet][1]||'meat':''} ${ex.stamps.fed.includes(x.name)?'fed':''}"></i>`).join('')+`<span style="margin-left:6px;font-family:var(--f-display);color:var(--muted);font-size:14px">${ex.stamps.found.length} / ${exList.length}</span>`;
     } else {
       const d=ex.target.d, di=DIET[d.diet], n=d.name;
@@ -1968,8 +2156,9 @@ function gameTap(cx,cy){
   if(mode==='run'){ jump(); return; }
   if(mode==='explore'){
     const r0=cv.getBoundingClientRect(); ndc.set(((cx-r0.left)/r0.width)*2-1, -((cy-r0.top)/r0.height)*2+1); ray.setFromCamera(ndc,camera);
-    const kh=ray.intersectObjects([kid.wrap,baby.wrap],true)[0];
-    if(kh){ let o=kh.object; while(o&&o!==kid.wrap&&o!==baby.wrap) o=o.parent; play(o===kid.wrap?kid:baby); return; }
+    if(exPark.vehicle){ if(jeep&&ray.intersectObject(jeep.g,true)[0]){ honk(); return; } }
+    else { const kh=ray.intersectObjects([kid.wrap,baby.wrap],true)[0];
+      if(kh){ let o=kh.object; while(o&&o!==kid.wrap&&o!==baby.wrap) o=o.parent; play(o===kid.wrap?kid:baby); return; } }
     const ah=ray.intersectObjects(ex.actors.map(a=>a.wrap),true)[0];
     if(ah){ let o=ah.object; while(o&&!o.userData.actor) o=o.parent; const a=o.userData.actor;
       if(ex.target===a){ a.hop=clock.getElapsedTime(); roar(Math.min(a.d.len,10)); speak(a.d.name,0.6); } else { ex.target=null; walkToDino(a); renderMode(); } return; }
@@ -2085,7 +2274,7 @@ function frame(){
     const el=tags[i]; tv.set(it.x,it.wrap.position.y+it.h*(it.d.fly?0.6:1)+(it.d.kid?0.22:0.25),it.z).project(camera);
     bv.set(it.x,it.wrap.position.y,it.z).project(camera);
     const px=Math.abs(tv.y-bv.y)*H/2, on=!it.d.kid && dinoItems[focus]===it;
-    const show=tv.z<1 && tv.x>-1.1 && tv.x<1.1 && tv.y<1 && tv.y>-1 && (px>(el.hidden?36:24)||on||(it.d.kid&&focus!==-1));
+    const show=it.wrap.visible && tv.z<1 && tv.x>-1.1 && tv.x<1.1 && tv.y<1 && tv.y>-1 && (px>(el.hidden?36:24)||on||(it.d.kid&&focus!==-1));
     if(el.hidden===show) el.hidden=!show;
     if(show){ el.style.transform=`translate(${Math.round((tv.x+1)/2*W)}px,${Math.round((1-tv.y)/2*H)}px) translate(-50%,-110%)`; el.classList.toggle('on',!!(on||(it.d.kid&&focus===(it.d.baby?-3:-2)))); }
   });
@@ -2095,14 +2284,14 @@ function frame(){
 let park='lobby';
 function openLobby(sound){
   if(mode==='explore'&&ex) ex.kpos=[kid.x,kid.z,baby.x,baby.z];
-  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='아기 박물관';
+  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='아기 박물관'; syncKids();
   if(sound) speak('어디로 구경 갈까?',0.1);
 }
 function enterPark(id){
   const P=id==='zoo'?ZOO_PARK:DINO_PARK;
   if(mode==='explore'&&ex&&park!=='lobby') ex.kpos=[kid.x,kid.z,baby.x,baby.z];
   park=id; document.body.dataset.park=id; $('lobby').hidden=true; $('appTitle').textContent=P.h1;
-  setPark(P); setMode('explore',true);
+  setPark(P); setMode('explore',true); syncKids();
 }
 document.querySelectorAll('.hall').forEach(b=>b.addEventListener('click',()=>{
   if(b.classList.contains('soon')){ b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');

@@ -527,7 +527,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 33</p>
+    <p class="played">버전 34</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -1875,10 +1875,12 @@ function speakParts(parts,delay){
   const go=()=>{ try{
     speechSynthesis.cancel();
     const vs=speechSynthesis.getVoices();
-    for(const [text,lang] of parts){ if(!text) continue;
+    const hold=subHold; subHold=false; const real=parts.filter(q=>q[0]);
+    real.forEach(([text,lang],qi)=>{
       const u=new SpeechSynthesisUtterance(text); u.lang=lang==='en'?'en-US':'ko-KR'; u.rate=lang==='en'?0.8:0.9; u.pitch=1.3;
       const v=vs.find(v=>lang==='en'?/^en[-_]US/i.test(v.lang):/^ko/i.test(v.lang))||vs.find(v=>lang==='en'?/^en/i.test(v.lang):false); if(v) u.voice=v;
-      speechSynthesis.speak(u); }
+      if(hold&&qi===real.length-1){ const done=()=>{ clearTimeout(subT); subT=setTimeout(()=>{ $('subtitle').hidden=true; },1500); }; u.onend=done; u.onerror=done; clearTimeout(subT); subT=setTimeout(()=>{ $('subtitle').hidden=true; },15000); }
+      speechSynthesis.speak(u); });
   }catch(e){} };
   if(!delay) go(); else setTimeout(go,delay*1000);
 }
@@ -1888,7 +1890,7 @@ function sayName(ko,delay,extraKo){
   if(en&&engMode!=='ko') subtitle(en[0].toUpperCase()+en.slice(1)+'!',ko,prOf(ko)+'!');
   if(engMode==='ko'||!en) return speakParts([[ko+(extraKo||''),'ko']],delay);
   if(engMode==='en') return speakParts([[en[0].toUpperCase()+en.slice(1)+'!','en']],delay);
-  speakParts([[ko+(extraKo||''),'ko'],[en+'!','en']],delay);
+  speakParts([[en+'!','en'],[ko+(extraKo||''),'ko']],delay);
 }
 let speechUnlocked=false;
 function unlockSpeech(){
@@ -1918,11 +1920,12 @@ const SAYS={'젖소':['moo','음메','무'],'돼지':['oink','꿀꿀','오잉크
   '소방차':['nee-naw','삐뽀삐뽀','니-노'],'경찰차':['nee-naw','삐뽀삐뽀','니-노'],'구급차':['nee-naw','삐뽀삐뽀','니-노'],'기차':['choo choo','칙칙폭폭','추 추'],'버스':['beep beep','빵빵','빕 빕'],
   '오뚝이':['wobble wobble','오뚝오뚝','워블 워블'],'고무 오리':['squeak','삑삑','스퀵'],'티라노사우루스':['roar','크앙','로어']};
 let subT=null;
+let subHold=false;
 function subtitle(en,ko,pr){
-  const el=$('subtitle'); if(!el||engMode==='ko') return;
+  const el=$('subtitle'); if(!el||engMode==='ko') return; subHold=true;
   el.innerHTML=`<b>${en}</b><span>${ko}${pr?` · <i>[${pr}]</i>`:''}</span>`; el.hidden=false;
   el.style.animation='none'; void el.offsetWidth; el.style.animation='';
-  clearTimeout(subT); subT=setTimeout(()=>{ el.hidden=true; },4200);
+  clearTimeout(subT); subT=setTimeout(()=>{ if(!subHold) el.hidden=true; },4200);
 }
 /* say a stock phrase: Korean only, both, or English only */
 function sayPh(key,delay,koOverride){
@@ -1930,7 +1933,7 @@ function sayPh(key,delay,koOverride){
   if(engMode==='ko') return speakParts([[koOverride||ko,'ko']],delay);
   subtitle(en,ko,pr);
   if(engMode==='en') return speakParts([[en,'en']],delay);
-  speakParts([[koOverride||ko,'ko'],[en,'en']],delay);
+  speakParts([[en,'en'],[koOverride||ko,'ko']],delay);
 }
 function speak(text,delay){
   if(!soundOn || !window.speechSynthesis) return;
@@ -2758,7 +2761,7 @@ const ACT_SAY={launch:['3, 2, 1, 발사! 슝~','3, 2, 1, blast off!'],hover:['�
 function doAct(a){
   const k=ACTS[a.d.name]; if(!k||a.actT>=0) return false;
   a.act=k; a.actT=clock.getElapsedTime(); a.actPT=0;
-  const say=ACT_SAY[k]; if(engMode==='en') speakParts([[say[1],'en']],0.2); else if(engMode==='both'){ subtitle(say[1],say[0]); speakParts([[say[0],'ko'],[say[1],'en']],0.2); } else speakParts([[say[0],'ko']],0.2);
+  const say=ACT_SAY[k]; if(engMode==='en') speakParts([[say[1],'en']],0.2); else if(engMode==='both'){ subtitle(say[1],say[0]); speakParts([[say[1],'en'],[say[0],'ko']],0.2); } else speakParts([[say[0],'ko']],0.2);
   if(k==='launch'||k==='jet') sfx('plane'); if(k==='spray'||k==='smoke'||k==='spout') sfx('honk');
   return true;
 }
@@ -2895,7 +2898,7 @@ function discover(a){
   { const en=enOf(d.name);
     if(en&&engMode!=='ko') subtitle(`Wow! You found ${aOrAn(en)}!`,`우와! ${josa(d.name,'을','를')} 찾았어요!`,`와우! 유 파운드 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}!`);
     if(engMode==='en'&&en) speakParts([[`Wow! You found ${aOrAn(en)}!`,'en']],dur+0.1);
-    else { const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''); speakParts([[ko,'ko'],engMode==='both'&&en?[`${en[0].toUpperCase()+en.slice(1)}!`,'en']:['','en']],dur+0.1); } }
+    else { const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''); speakParts(engMode==='both'&&en?[[`Wow! You found ${aOrAn(en)}!`,'en'],[ko,'ko']]:[[ko,'ko']],dur+0.1); } }
   renderMode();
 }
 function arrive(a){
@@ -2903,7 +2906,7 @@ function arrive(a){
   if(isFound(a)){ actorSound(a);
     const sy=SAYS[a.d.name], en=enOf(a.d.name);
     if(sy&&en&&engMode!=='ko'){ const E=en.replace(/^the /,''), line=`The ${E} says ${sy[0]}!`, ko=`${josa(a.d.name,'은','는')} ${sy[1]} 해요!`;
-      subtitle(line,ko,`${/^더 /.test(prOf(a.d.name))?'':'더 '}${prOf(a.d.name)} 세즈 ${sy[2]}!`); speakParts(engMode==='en'?[[line,'en']]:[[ko,'ko'],[line,'en']],0.6); }
+      subtitle(line,ko,`${/^더 /.test(prOf(a.d.name))?'':'더 '}${prOf(a.d.name)} 세즈 ${sy[2]}!`); speakParts(engMode==='en'?[[line,'en']]:[[line,'en'],[ko,'ko']],0.6); }
     else sayName(a.d.name,0.6); }
   renderMode();
 }
@@ -3154,7 +3157,7 @@ function photoSubject(){
   else if(mode==='eggs'&&lastHatch) d=lastHatch;
   else if(mode==='run'&&runner) d=runner.d;
   const w=d&&(d.wiki||WIKI[d.name]); if(!w) return null;
-  return {t:w,l:d.name,dino:DINOS.includes(d)};
+  return {t:w,l:d.name,dino:DINOS.includes(d),q:PHOTO_Q[d.name]};
 }
 function updatePhotoBtn(){
   { const a=mode==='explore'&&ex&&ex.target&&isFound(ex.target)?ex.target:null, k=a&&ACTS[a.d.name], b=$('actBtn'); if(b.dataset.k!==(k||'')){ b.dataset.k=k||''; b.hidden=!k; if(k) b.textContent=ACT_LBL[k]; } }
@@ -3163,18 +3166,34 @@ function updatePhotoBtn(){
   if(key===updatePhotoBtn.k) return; updatePhotoBtn.k=key; photoSubj=s;
   $('photoBtn').hidden=!s; if(s) $('photoLbl').textContent=s.dino?'화석·복원 사진 보기':'사진 보기';
 }
-async function photoCands(t,dino){
-  if(photoCache[t]) return photoCache[t];
+/* toys: search Wikimedia Commons for photos of that exact toy, so every toy shows its own pictures */
+const PHOTO_Q={'토끼 인형':'stuffed rabbit toy','판다 인형':'panda plush toy','펭귄 인형':'penguin plush toy','사자 인형':'lion plush toy','강아지 인형':'dog plush toy',
+  '고양이 인형':'cat plush toy','유니콘 인형':'unicorn plush toy','공룡 인형':'dinosaur plush toy','코끼리 인형':'elephant plush toy','기린 인형':'giraffe plush toy',
+  '곰 인형':'teddy bear','로봇':'toy robot','장난감 기차':'wooden toy train','블록 탑':'toy blocks','오뚝이':'roly-poly toy','흔들 목마':'rocking horse toy','고무 오리':'rubber duck toy'};
+const fileKey=u=>{ try{ u=decodeURIComponent(u); }catch(e){} return u.split('/').pop().replace(/^\d+px-/,'').replace(/[ _]+/g,'_').toLowerCase(); };
+async function commonsCands(q){
+  const out=[];
+  try{ const r=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch='+encodeURIComponent(q+' filetype:bitmap')+'&prop=imageinfo&iiprop=url|mime&iiurlwidth=900');
+    const j=await r.json(); const pages=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>(a.index||0)-(b.index||0));
+    const seen=new Set();
+    for(const pg of pages){ const ii=pg.imageinfo&&pg.imageinfo[0]; if(!ii||!/jpeg/.test(ii.mime||'')) continue; const k=fileKey(ii.url); if(seen.has(k)) continue; seen.add(k); out.push(ii.thumburl||ii.url); if(out.length>=8) break; } }catch(e){}
+  return out;
+}
+async function photoCands(t,dino,q){
+  const key=q||t;
+  if(photoCache[key]) return photoCache[key];
   const out=[], seen=new Set();
+  if(q){ const c=await commonsCands(q); if(c.length){ c.forEach(u=>seen.add(fileKey(u))); out.push(...c); } }
+  if(out.length>=3) return photoCache[key]={list:out,page:'https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(q),title:q};
   const bad=dino?/map|range|distribution|diagram|chart|logo|flag|size_comparison|scale|comparison|graph|timeline|cladogram|locator/i:/map|range|distribution|diagram|chart|logo|flag|skeleton|skull|fossil|bones|size_comparison|scale|comparison|graph|timeline|cladogram|locator|anatomy|drawing|illustration|engraving|painting|stamp/i;
   let page='', title=t;
   try{ const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t)); if(r.ok){ const d=await r.json(); title=d.title; page=d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page;
     const src=d.originalimage&&d.originalimage.source||'', th=d.thumbnail&&d.thumbnail.source;
-    if(th&&/\.jpe?g/i.test(src)&&!bad.test(src)){ out.push(th.replace(/\/(\d+)px-/,'/960px-')); seen.add(src.split('/').pop()); } } }catch(e){}
+    if(th&&/\.jpe?g/i.test(src)&&!bad.test(src)&&!seen.has(fileKey(src))){ out.push(th.replace(/\/(\d+)px-/,'/960px-')); seen.add(fileKey(src)); } } }catch(e){}
   try{ const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(t)); if(r.ok){ const d=await r.json();
-    for(const it of d.items||[]){ if(it.type!=='image'||!it.title) continue; const f=it.title.replace(/^File:/,''); if(!/\.jpe?g$/i.test(f)||bad.test(f)||seen.has(f)) continue;
-      const ss=it.srcset||[]; const best=ss[ss.length-1]||ss[0]; if(!best) continue; seen.add(f); out.push((best.src.startsWith('//')?'https:':'')+best.src); if(out.length>=8) break; } } }catch(e){}
-  return photoCache[t]={list:out,page,title};
+    for(const it of d.items||[]){ if(it.type!=='image'||!it.title) continue; const f=it.title.replace(/^File:/,''); if(!/\.jpe?g$/i.test(f)||bad.test(f)||seen.has(fileKey(f))) continue;
+      const ss=it.srcset||[]; const best=ss[ss.length-1]||ss[0]; if(!best) continue; seen.add(fileKey(f)); out.push((best.src.startsWith('//')?'https:':'')+best.src); if(out.length>=8) break; } } }catch(e){}
+  return photoCache[key]={list:out,page,title};
 }
 let photoIdx=0, photoData=null;
 function photoShow(){
@@ -3185,7 +3204,7 @@ function photoShow(){
   img.onerror=()=>{ d.list.splice(photoIdx,1); if(photoIdx>=d.list.length) photoIdx=0; photoShow(); };
   img.src=d.list[photoIdx];
   $('photoNext').hidden=d.list.length<2;
-  $('photoSrc').innerHTML=`사진 ${photoIdx+1} / ${d.list.length} · `+(d.page?`<a href="${d.page}" target="_blank" rel="noopener">위키백과 “${d.title}”</a>`:'위키백과')+' · 위키미디어 공용';
+  $('photoSrc').innerHTML=`사진 ${photoIdx+1} / ${d.list.length} · `+(d.page&&d.page.includes('commons.')?`<a href="${d.page}" target="_blank" rel="noopener">위키미디어 공용</a>`:(d.page?`<a href="${d.page}" target="_blank" rel="noopener">위키백과 “${d.title}”</a>`:'위키백과')+' · 위키미디어 공용');
 }
 const infoCache={};
 async function photoInfo(t){
@@ -3207,7 +3226,7 @@ async function showPhoto(){
   $('photoTitle').textContent=s2.dino?`${s2.l} 화석·복원 모습`:`${s2.l} 사진`;
   img.hidden=true; img.removeAttribute('src'); msg.hidden=false; msg.textContent='사진을 불러오는 중이에요…'; $('photoSrc').textContent=''; $('photoNext').hidden=true; $('photoPanel').hidden=false;
   $('photoInfo').hidden=true;
-  photoData=await photoCands(s2.t,s2.dino); photoIdx=0; photoShow();
+  photoData=await photoCands(s2.t,s2.dino,s2.q); photoIdx=0; photoShow();
   photoInfo(s2.t).then(inf=>{ const el=$('photoInfo'); if(!inf||$('photoPanel').hidden) return;
     el.innerHTML=`${inf.short}<small>출처: ${inf.url?`<a href="${inf.url}" target="_blank" rel="noopener">${inf.src} “${inf.title}”</a>`:inf.src} · 눌러서 듣기 🔊</small>`; el.hidden=false; el.dataset.t=inf.short; el.dataset.en=inf.src.startsWith('영어')?'1':''; });
   if(photoData.list.length) speak(`${s2.l} 사진이에요!`,0);
@@ -3217,7 +3236,7 @@ $('photoNext').onclick=()=>{ if(!photoData||!photoData.list.length) return; phot
 $('photoBtn').addEventListener('click',showPhoto);
 $('actBtn').addEventListener('click',()=>{ if(ex&&ex.target) doAct(ex.target); });
 $('name').addEventListener('click',()=>{ const s2=photoSubject(); const n=$('name').textContent, f=$('fact').textContent;
-  if(s2&&engMode!=='ko'&&enOf(s2.l)) speakParts([[n+'. '+f,'ko'],[enOf(s2.l),'en']],0); else speakParts([[n+'. '+f,'ko']],0); });
+  if(s2&&engMode!=='ko'&&enOf(s2.l)) speakParts([[enOf(s2.l),'en'],[n+'. '+f,'ko']],0); else speakParts([[n+'. '+f,'ko']],0); });
 $('fact').addEventListener('click',()=>speakParts([[$('fact').textContent,'ko']],0));
 $('enWord').addEventListener('click',()=>{ const w=$('enWord').dataset.w; if(w) speakParts([[w,'en']],0); });
 $('photoClose').onclick=()=>{ $('photoPanel').hidden=true; };
@@ -3498,7 +3517,7 @@ function dexShow(i){
       <button class="btn soft" type="button" id="dexBack">목록으로</button>
     </div></div>`;
   sayName(d.name,0);
-  $('dexPhoto').onclick=()=>{ const w=d.wiki||WIKI[d.name]; if(!w) return; photoSubj={t:w,l:d.name,dino:DINOS.includes(d)}; showPhoto(); };
+  $('dexPhoto').onclick=()=>{ const w=d.wiki||WIKI[d.name]; if(!w) return; photoSubj={t:w,l:d.name,dino:DINOS.includes(d),q:PHOTO_Q[d.name]}; showPhoto(); };
   $('dexGo').onclick=()=>{ $('dexPanel').hidden=true; const a=ex.actors.filter(q=>q.d===d).sort((p,q)=>Math.hypot(p.wrap.position.x-kid.x,p.wrap.position.z-kid.z)-Math.hypot(q.wrap.position.x-kid.x,q.wrap.position.z-kid.z))[0];
     if(a){ ex.target=null; walkToDino(a); renderMode(); } };
   $('dexBack').onclick=dexList;

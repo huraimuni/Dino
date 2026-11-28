@@ -194,6 +194,28 @@ body[data-mode="eggs"] .nav{visibility:hidden}
 .stg.cur{background:var(--accent); color:var(--accent-ink); box-shadow:none} .stg.cur small{color:var(--accent-ink)}
 .stg:disabled{opacity:.35; cursor:default}
 .stg:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+#lobby{position:fixed; inset:0; z-index:2; overflow-y:auto; background:linear-gradient(#9fd8f5,#e9f7ff 60%,#d9f0c8);
+  padding-top:calc(env(safe-area-inset-top,0px) + 78px); padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.lobby-in{max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:14px}
+.lobby-title{margin:0; text-align:center; font-family:var(--f-display); font-weight:400; color:#33293d; font-size:clamp(26px,5vw,38px)}
+.halls{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.hall{position:relative; border:none; border-radius:28px; background:var(--hc); color:#33293d; cursor:pointer;
+  padding:16px 10px 14px; display:flex; flex-direction:column; align-items:center; gap:6px; box-shadow:0 6px 0 rgba(40,30,60,.12), 0 10px 24px rgba(40,30,60,.12)}
+.hall svg{width:min(120px,22vw); height:min(120px,22vw)}
+.hall b{font-family:var(--f-display); font-weight:400; font-size:clamp(18px,3.4vw,26px)}
+.hall i{position:absolute; top:10px; right:10px; font-style:normal; font-family:var(--f-display); font-size:12px; background:#ffffff; color:#7a6f86; padding:2px 8px; border-radius:999px}
+.hall.soon svg{opacity:.75}
+.hall:active{transform:translateY(3px); box-shadow:0 3px 0 rgba(40,30,60,.12)}
+.hall:focus-visible{outline:3px solid #ff8a4c; outline-offset:3px}
+.hall.wiggle{animation:wiggle .5s}
+@keyframes wiggle{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@media (max-width:560px){ .halls{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (orientation:landscape) and (max-height:520px){ #lobby{padding-top:calc(env(safe-area-inset-top,0px) + 56px)} .halls{gap:10px} .hall{padding:8px 6px; border-radius:22px} .hall svg{width:64px; height:64px} .lobby-title{font-size:22px} }
+body[data-park="lobby"] .modes, body[data-park="lobby"] .card, body[data-park="lobby"] #homeBtn, body[data-park="lobby"] #minimap, body[data-park="lobby"] .tag, body[data-park="lobby"] #stageBanner{display:none!important}
+body[data-park="zoo"] .mode:not([data-mode="explore"]){display:none}
+body:not([data-park="zoo"]) .food[data-food="fruit"]{display:none}
+#homeBtn{flex:none}
 #minimap{position:fixed; z-index:3; right:max(16px, env(safe-area-inset-right,0px)); top:calc(env(safe-area-inset-top,0px) + 74px);
   width:136px; height:136px; border-radius:50%; box-shadow:var(--shadow); cursor:pointer; touch-action:none; background:#5fb7d9}
 body:not([data-mode="explore"]) #minimap{display:none}
@@ -265,7 +287,8 @@ body[data-mode="run"] #fact{display:none}
 <div id="stage" aria-label="공룡 줄서기 3D 장면"></div>
 
 <header class="top">
-  <h1>아기 공룡 박물관</h1>
+  <button class="btn" id="homeBtn" type="button" aria-label="박물관 고르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg><span class="lbl">홈</span></button>
+  <h1 id="appTitle">아기 박물관</h1>
   <nav class="modes" aria-label="놀이 고르기">
     <button class="mode" type="button" data-mode="explore" aria-pressed="false" aria-label="박물관 탐험">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5l6-2.2 6 2.2 6-2.2v13.4l-6 2.2-6-2.2-6 2.2z" style="fill:#cfe8b0"/><path d="M9 4.3v13.4M15 6.5v13.4"/><circle cx="17.6" cy="9.6" r="2.3" style="fill:#e2574c" stroke="none"/></svg>
@@ -285,7 +308,7 @@ body[data-mode="run"] #fact{display:none}
   </nav>
   <div class="tools">
     <button class="btn" id="allBtn" type="button" aria-label="처음 화면으로">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
       <span class="lbl">처음으로</span>
     </button>
     <button class="btn" id="fsBtn" type="button" aria-label="전체화면">
@@ -315,6 +338,7 @@ body[data-mode="run"] #fact{display:none}
       <div class="foods" id="foods" hidden>
         <button class="food" type="button" data-food="leaf" aria-label="나뭇잎"><svg viewBox="0 0 24 24"><path d="M4 20C4 9.5 10.5 4 20.5 3.5 20.5 13.5 14.5 20 4 20z" style="fill:#5fb36a"/><path d="M4.5 19.5L14 10" stroke="#2f7a3c" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span>나뭇잎</span></button>
         <button class="food" type="button" data-food="meat" aria-label="고기"><svg viewBox="0 0 24 24"><ellipse cx="9.5" cy="9.5" rx="7" ry="5.8" transform="rotate(-40 9.5 9.5)" style="fill:#c9703f"/><path d="M13.5 13.5l5 5" stroke="#efe4cf" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="17.6" r="2" style="fill:#efe4cf"/><circle cx="17.6" cy="20" r="2" style="fill:#efe4cf"/></svg><span>고기</span></button>
+        <button class="food" type="button" data-food="fruit" aria-label="바나나"><svg viewBox="0 0 24 24"><path d="M4 14c3 5 11 6 16-2-1-1-2-1-3 0-3 4-8 4-11 1z" style="fill:#f2c94c"/><path d="M18.5 11.5l1.8-2.2" stroke="#6b4a2e" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg><span>바나나</span></button>
         <button class="food" type="button" data-food="fish" aria-label="물고기"><svg viewBox="0 0 24 24"><path d="M2.5 12c3-5.2 9.4-6.3 13.6-3l5.4-3.4v12.8l-5.4-3.4C11.9 18.3 5.5 17.2 2.5 12z" style="fill:#6fa8d6"/><circle cx="7.6" cy="11" r="1.4" style="fill:#1e2a38"/></svg><span>물고기</span></button>
       </div>
       <div class="belly" id="belly" hidden></div>
@@ -359,7 +383,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 15</p>
+    <p class="played">버전 16</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -382,6 +406,20 @@ body[data-mode="run"] #fact{display:none}
     <h3 id="fsHelpTitle">전체화면으로 보려면</h3>
     <p id="fsHelpText"></p>
     <div class="name-btns"><button type="button" class="btn primary" id="fsHelpClose">알겠어요</button></div>
+  </div>
+</div>
+
+<div id="lobby" hidden>
+  <div class="lobby-in">
+    <h2 class="lobby-title">어디로 구경 갈까?</h2>
+    <div class="halls">
+      <button class="hall" type="button" data-park="dino" style="--hc:#c4e6a8"><svg viewBox="0 0 64 64"><path d="M13 49c4.3-2.7 7-7.4 7-14.3 0-8.8 5.9-14.9 14.4-14.9h6.9c5.3 0 9 3.7 9 8.3s-3.2 6.9-7.5 6.9H40c-.5 8-4.3 13-10.7 15.5l2.7 6.7h-6.4l-2.4-5.6-6.1 1.3z" fill="#5fae5a"/><circle cx="43" cy="26.7" r="2.6" fill="#22202a"/><circle cx="44" cy="25.7" r=".9" fill="#fff"/></svg><b>공룡 박물관</b></button>
+      <button class="hall" type="button" data-park="zoo" style="--hc:#ffe2a6"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#d9822b"/><circle cx="32" cy="34" r="15" fill="#f2c26b"/><circle cx="26.5" cy="31" r="2.4" fill="#22202a"/><circle cx="37.5" cy="31" r="2.4" fill="#22202a"/><ellipse cx="32" cy="38.5" rx="3.4" ry="2.4" fill="#7a4a2a"/><circle cx="18" cy="18" r="5" fill="#f2c26b"/><circle cx="46" cy="18" r="5" fill="#f2c26b"/></svg><b>동물원</b></button>
+      <button class="hall soon" type="button" data-park="car" style="--hc:#c3e0f7"><svg viewBox="0 0 64 64"><path d="M18 31l6-10h16l7 10z" fill="#e2574c"/><rect x="7" y="30" width="50" height="15" rx="6" fill="#e2574c"/><rect x="25" y="23" width="14" height="7" rx="2" fill="#d6eefa"/><circle cx="19" cy="46" r="6" fill="#33293d"/><circle cx="45" cy="46" r="6" fill="#33293d"/><circle cx="19" cy="46" r="2.2" fill="#c9c3d0"/><circle cx="45" cy="46" r="2.2" fill="#c9c3d0"/></svg><b>자동차 구경</b><i>곧 열려요</i></button>
+      <button class="hall soon" type="button" data-park="toy" style="--hc:#ffd6e0"><svg viewBox="0 0 64 64"><circle cx="20" cy="17" r="7" fill="#b07a4f"/><circle cx="44" cy="17" r="7" fill="#b07a4f"/><circle cx="32" cy="49" r="13" fill="#c48a5a"/><circle cx="32" cy="27" r="14" fill="#c48a5a"/><ellipse cx="32" cy="31.5" rx="6" ry="4.5" fill="#efd3b0"/><circle cx="27" cy="24.5" r="2" fill="#22202a"/><circle cx="37" cy="24.5" r="2" fill="#22202a"/><path d="M26 45l6 4 6-4-6 9z" fill="#e2574c"/></svg><b>인형 가게</b><i>곧 열려요</i></button>
+      <button class="hall soon" type="button" data-park="world" style="--hc:#cfdcff"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#6fb7e6"/><path d="M17 20c6 2 8 8 4 12s2 10 6 12M41 13c-2 6 6 8 10 6M37 40c4-2 10 0 12 4" stroke="#5fae5a" stroke-width="6" stroke-linecap="round" fill="none"/></svg><b>세계 여행</b><i>곧 열려요</i></button>
+      <button class="hall soon" type="button" data-park="plane" style="--hc:#d9f1ff"><svg viewBox="0 0 64 64"><g transform="rotate(-25 32 32)"><path d="M8 34h46c4 0 6-2 6-3s-2-3-6-3H8l-2 3z" fill="#7aa7d9"/><path d="M26 30l10-16h5l-4 16zM26 34l10 16h5l-4-16zM10 30l-3-8h4l5 8z" fill="#5b8cc4"/></g></svg><b>비행기 공항</b><i>곧 열려요</i></button>
+    </div>
   </div>
 </div>
 
@@ -489,7 +527,7 @@ function quad(o){
   for(const x of [bx,-bx]) for(const s of [1,-1]){
     const top=by+Math.tan(tilt)*x-ry*0.3;
     const lg=new THREE.Group(); lg.position.set(x,top,rz*0.6*s); g.add(lg); legs.push({g:lg,ph:(x>0)===(s>0)?0:PI});
-    add(lg,cyl(0.24*(o.legW||1),0.28*(o.legW||1),top,6),c,[0,-top/2,0]);
+    add(lg,cyl(0.24*(o.legW||1),0.28*(o.legW||1),top,6),o.legC||c,[0,-top/2,0]);
     add(lg,cyl(0.3*(o.legW||1),0.33*(o.legW||1),0.14,6),o.foot||c,[0.04,0.07-top,0]);
   }
   const hs=o.head||0.8, head=makeHead(c,0.62*hs,o.snout||1.3,o.eye);
@@ -774,6 +812,113 @@ function bBaby(){
   return {g,head,hat,legs,arms};
 }
 
+/* ---------- zoo animals (same low-poly baby style) ---------- */
+function earPair(h,c,inner,x,y,z,sx,sy,sz){ const r=h.userData.r; for(const s of [1,-1]){ add(h,ICO1,c,[x*r,y*r,z*r*s],[sx*r,sy*r,sz*r]); if(inner) add(h,ICO1,inner,[(x+0.04)*r,y*r,(z+0.02)*r*s],[sx*r*0.55,sy*r*0.6,sz*r*0.5]); } }
+function bandSlice(P,x,color,w){ const f=Math.sqrt(Math.max(0,1-(x/(1.2*P.bl))**2))*1.04; add(P.g,ICO1,color,[x,P.by+Math.tan(P.tilt)*x,0],[w||0.07,P.ry*f,P.rz*f],[0,0,P.tilt]); }
+function aLion(){
+  const P=quad({body:'#e3ad60',belly:'#f2d39a',legH:0.8,bodyLen:1.0,bodyH:0.7,bodyW:0.7,legW:0.85,head:0.95,snout:1.05,headY:0.45,headX:0.15,tailLen:1.1,tailW:0.1,tailLift:-0.35,foot:'#c98e45'});
+  const h=P.head.userData, r=h.r;
+  add(P.head,ICO1,'#a8652e',[-0.28*r,0.02*r,0],[0.7*r,1.22*r,1.22*r]);
+  earPair(P.head,'#e3ad60','#c98e45',-0.05,0.85,0.48,0.2,0.2,0.12);
+  add(P.head,ICO0,'#5a3a2a',[h.front-0.03*r,0.08*r,0],[0.09*r,0.07*r,0.11*r]);
+  add(P.tail,ICO1,'#a8652e',[-P.tl,0,0],[0.16,0.16,0.16]);
+  return P;
+}
+function aElephant(){
+  const P=quad({body:'#a9adb8',belly:'#b9bdc7',legH:1.0,legW:1.7,bodyLen:1.1,bodyH:0.95,bodyW:0.9,head:1.2,snout:0.95,headY:0.55,headX:0.1,tailLen:0.8,tailW:0.12,tailLift:0.6,foot:'#8f939e'});
+  const h=P.head.userData, r=h.r, c='#a9adb8';
+  link(P.head,[h.front-0.2*r,-0.1*r,0],[h.front+0.12*r,-0.75*r,0],0.24*r,0.17*r,c);
+  link(P.head,[h.front+0.12*r,-0.75*r,0],[h.front+0.1*r,-1.3*r,0],0.17*r,0.12*r,c);
+  add(P.head,ICO1,c,[h.front+0.1*r,-1.32*r,0],[0.13*r,0.08*r,0.13*r]);
+  for(const s of [1,-1]){ add(P.head,ICO1,'#b9bdc7',[-0.12*r,0.05*r,0.88*r*s],[0.42*r,0.75*r,0.1*r]); add(P.head,ICO1,'#e5b9c3',[-0.08*r,0.05*r,0.92*r*s],[0.28*r,0.5*r,0.05*r]);
+    add(P.head,cone(0.07*r,0.45*r,5),'#fbf6ea',[h.front-0.28*r,-0.5*r,0.32*r*s],null,[0,0,-2.3]); }
+  return P;
+}
+function aGiraffe(){
+  const P=quad({body:'#f1c36b',belly:'#f6dca0',legH:1.5,front:1.15,bodyLen:0.85,bodyH:0.6,bodyW:0.55,legW:0.6,head:0.62,snout:1.45,neck:true,neckR0:0.3,neckR1:0.16,headX:0.55,headY:2.6,tailLen:0.9,tailW:0.1,tailLift:0.5,foot:'#7a5a3a'});
+  const sp='#b8743a';
+  for(const [x,z] of [[-0.6,0.25],[-0.2,0.33],[0.25,0.25],[0.55,0.3],[-0.4,-0.3],[0,-0.32],[0.4,-0.28],[-0.75,0],[0.1,0],[0.7,0]]) add(P.g,ICO0,sp,[x,P.topY(x,z)-0.02,z],[0.13,0.05,0.13],[0.3,x,0]);
+  const fy=P.by+Math.tan(P.tilt)*P.bl, hp=P.head.position;
+  for(let k=1;k<6;k++){ const q=k/6, x=0.85*P.bl+(hp.x-0.1-0.85*P.bl)*q, y=fy+0.1+(hp.y-0.15-fy-0.1)*q, rr=0.3-(0.14*q); for(const s of [1,-1]) add(P.g,ICO0,sp,[x,y,rr*0.85*s],[0.08,0.08,0.04]); }
+  const r=P.head.userData.r;
+  for(const s of [1,-1]){ add(P.head,cyl(0.05*r,0.06*r,0.45*r,5),'#f1c36b',[-0.05*r,0.95*r,0.25*r*s]); add(P.head,ICO0,'#7a5a3a',[-0.05*r,1.2*r,0.25*r*s],[0.09*r,0.09*r,0.09*r]); }
+  earPair(P.head,'#f1c36b',null,-0.25,0.6,0.62,0.12,0.08,0.18);
+  return P;
+}
+function aZebra(){
+  const P=quad({body:'#f4f4f0',legH:0.95,bodyLen:1.0,bodyH:0.62,bodyW:0.55,legW:0.7,head:0.72,snout:1.55,headY:0.55,headX:0.25,tailLen:0.8,tailW:0.1,tailLift:0.4,foot:'#2a2a2a'});
+  for(const x of [-0.95,-0.62,-0.3,0.02,0.34,0.66,0.95]) bandSlice(P,x,'#2a2a2a',0.07);
+  const r=P.head.userData.r;
+  add(P.head,box(0.7*r,0.16*r,0.1*r),'#2a2a2a',[-0.45*r,0.85*r,0],null,[0,0,0.45]);
+  for(const y of [0.35,0.0,-0.35]) add(P.head,ICO1,'#2a2a2a',[-0.15*r,y*r,0],[0.05*r,0.7*r,0.86*r]);
+  earPair(P.head,'#f4f4f0','#2a2a2a',-0.15,0.85,0.4,0.12,0.25,0.1);
+  add(P.tail,ICO1,'#2a2a2a',[-P.tl,0,0],[0.12,0.16,0.12]);
+  return P;
+}
+function aHippo(){
+  const P=quad({body:'#9d8ca6',belly:'#d4b4c3',legH:0.42,legW:1.5,bodyLen:1.15,bodyH:0.85,bodyW:0.95,head:1.15,snout:1.25,headY:0.05,headX:0.1,tailLen:0.35,tailW:0.15,foot:'#7d6c86'});
+  const h=P.head.userData, r=h.r;
+  for(const s of [1,-1]){ add(P.head,ICO0,'#5d4d66',[h.front-0.2*r,0.35*r,0.18*r*s],[0.06*r,0.05*r,0.06*r]); }
+  earPair(P.head,'#9d8ca6','#d4b4c3',-0.25,0.75,0.42,0.13,0.13,0.09);
+  return P;
+}
+function aPanda(){
+  const P=quad({body:'#f7f7f4',legH:0.55,legW:1.35,bodyLen:0.95,bodyH:0.85,bodyW:0.8,head:1.1,snout:0.95,headY:0.4,headX:0.12,tailLen:0.25,tailW:0.25,foot:'#2a2a2a',legC:'#2a2a2a'});
+  bandSlice(P,0.45,'#2a2a2a',0.18);
+  const h=P.head.userData, r=h.r;
+  for(const s of [1,-1]) add(P.head,ICO1,'#2a2a2a',[0.2*r+0.08*r*h.sx,0.12*r,0.66*r*s],[0.14*r,0.27*r,0.2*r],[0.5*s,0,0.3]);
+  earPair(P.head,'#2a2a2a',null,-0.1,0.82,0.55,0.22,0.22,0.15);
+  add(P.head,ICO0,'#2a2a2a',[h.front-0.02*r,0.02*r,0],[0.08*r,0.06*r,0.1*r]);
+  mat('#f7f7f4').emissive=new THREE.Color('#202020');
+  return P;
+}
+function aBear(){
+  const P=quad({body:'#8a5a3b',belly:'#a87452',legH:0.6,legW:1.35,bodyLen:1.0,bodyH:0.85,bodyW:0.8,head:1.0,snout:1.3,headY:0.3,headX:0.15,tailLen:0.2,tailW:0.25,foot:'#6b4329'});
+  const h=P.head.userData, r=h.r;
+  add(P.head,ICO1,'#c9976b',[h.front-0.28*r,-0.18*r,0],[0.34*r,0.26*r,0.36*r]);
+  add(P.head,ICO0,'#2a2233',[h.front-0.02*r,-0.08*r,0],[0.09*r,0.07*r,0.11*r]);
+  earPair(P.head,'#8a5a3b','#c9976b',-0.1,0.8,0.55,0.2,0.2,0.13);
+  return P;
+}
+function aRabbit(){
+  const P=quad({body:'#f3efe8',belly:'#ffffff',legH:0.3,legW:0.9,front:0.8,bodyLen:0.8,bodyH:0.85,bodyW:0.75,head:1.15,snout:0.95,headY:0.5,headX:0.05,tailLen:0.05,tailW:0.1,foot:'#e9e2d6'});
+  const h=P.head.userData, r=h.r;
+  for(const s of [1,-1]){ add(P.head,ICO1,'#f3efe8',[-0.12*r,1.15*r,0.28*r*s],[0.15*r,0.7*r,0.2*r],[0.15*s,0,0.12]); add(P.head,ICO1,'#f6b3c2',[-0.04*r,1.15*r,0.3*r*s],[0.07*r,0.52*r,0.12*r],[0.15*s,0,0.12]); }
+  add(P.head,ICO0,'#f08aa0',[h.front-0.02*r,0.05*r,0],[0.07*r,0.05*r,0.08*r]);
+  add(P.tail,ICO1,'#ffffff',[0,0,0],[0.3,0.3,0.3]);
+  mat('#f3efe8').emissive=new THREE.Color('#1c1a18');
+  return P;
+}
+function aMonkey(){
+  const P=quad({body:'#9a6640',belly:'#e3be95',legH:0.75,front:1.1,bodyLen:0.75,bodyH:0.75,bodyW:0.65,legW:0.7,head:1.1,snout:0.9,headY:0.55,headX:0.1,tailLen:1.6,tailW:0.08,tailLift:-1.0,foot:'#e3be95'});
+  const h=P.head.userData, r=h.r;
+  add(P.head,ICO1,'#ecd0aa',[h.front-0.32*r,-0.05*r,0],[0.42*r,0.62*r,0.66*r]);
+  for(const s of [1,-1]){ add(P.head,ICO1,'#ecd0aa',[-0.05*r,0.1*r,0.88*r*s],[0.12*r,0.3*r,0.2*r]); }
+  return P;
+}
+function aPenguin(){
+  const g=new THREE.Group();
+  add(g,ICO2,'#2c3446',[0,0.72,0],[0.42,0.62,0.4]);
+  add(g,ICO2,'#ffffff',[0.14,0.66,0],[0.32,0.52,0.32]);
+  const head=makeHead('#2c3446',0.32,1.0,1.1); head.position.set(0.04,1.36,0); g.add(head);
+  add(head,ICO1,'#ffffff',[0.12,-0.03,0],[0.2,0.2,0.25]);
+  add(head,cone(0.07,0.26,5),'#f2a33a',[0.44,-0.04,0],[1,1,0.7],[0,0,-PI/2]);
+  for(const s of [1,-1]){ add(g,ICO1,'#2c3446',[-0.02,0.8,0.4*s],[0.12,0.34,0.06],[0.25*s,0,-0.2]); add(g,ICO1,'#f2a33a',[0.14,0.03,0.13*s],[0.16,0.04,0.09]); add(g,ICO1,'#f6c96a',[0.05,1.2,0.26*s],[0.08,0.06,0.06]); }
+  return {g,head,legs:[]};
+}
+const ANIMALS=[
+  {name:'토끼',diet:'zleaf',era:'아기 농장',size:'40cm',len:0.45,sizeLabel:'몸길이 약 40cm',sizeSay:'몸길이 40센티미터',eats:['leaf','fruit'],fact:'귀가 아주 길어요. 깡충깡충 뛰고 풀과 과일을 좋아해요.',build:aRabbit},
+  {name:'원숭이',diet:'zfruit',era:'숲속 친구들',size:'60cm',len:0.7,sizeLabel:'몸길이 약 60cm',sizeSay:'몸길이 60센티미터',eats:['fruit'],fact:'긴 꼬리로 나무에 매달려요. 바나나를 제일 좋아해요.',build:aMonkey},
+  {name:'펭귄',diet:'zfish',era:'얼음 나라',size:'1.1m',len:1.1,byH:true,sizeLabel:'키 약 1.1m',sizeSay:'키가 1미터',eats:['fish'],fact:'날지는 못하지만 헤엄을 아주 잘 쳐요. 뒤뚱뒤뚱 걸어요.',build:aPenguin},
+  {name:'판다',diet:'zleaf',era:'숲속 친구들',size:'1.6m',len:1.6,sizeLabel:'몸길이 약 1.6m',sizeSay:'몸길이 1.6미터',eats:['leaf'],fact:'눈 주위가 까매요. 하루 종일 대나무 잎을 먹어요.',build:aPanda},
+  {name:'곰',diet:'zmix',era:'숲속 친구들',size:'2.2m',len:2.2,sizeLabel:'몸길이 약 2.2m',sizeSay:'몸길이 2미터',eats:['fish','fruit'],fact:'겨울에는 굴에서 쿨쿨 잠을 자요. 물고기와 열매를 좋아해요.',build:aBear},
+  {name:'사자',diet:'zmeat',era:'아프리카 초원',size:'2.5m',len:2.5,sizeLabel:'몸길이 약 2.5m',sizeSay:'몸길이 2.5미터',eats:['meat'],fact:'아빠 사자는 멋진 갈기가 있어요. 어흥! 동물의 왕이에요.',build:aLion},
+  {name:'얼룩말',diet:'zleaf',era:'아프리카 초원',size:'2.4m',len:2.4,sizeLabel:'몸길이 약 2.4m',sizeSay:'몸길이 2.4미터',eats:['leaf'],fact:'까만 줄무늬와 하얀 줄무늬가 있어요. 줄무늬는 모두 달라요.',build:aZebra},
+  {name:'하마',diet:'zleaf',era:'아프리카 초원',size:'4m',len:4,sizeLabel:'몸길이 약 4m',sizeSay:'몸길이 4미터',eats:['leaf'],fact:'낮에는 물속에서 쉬어요. 입을 아주 크게 벌릴 수 있어요.',build:aHippo},
+  {name:'기린',diet:'zleaf',era:'아프리카 초원',size:'5m',len:3.6,sizeLabel:'키 약 5m',sizeSay:'키가 5미터',eats:['leaf'],fact:'목이 아주 길어서 키가 5미터나 돼요. 높은 나무의 잎을 먹어요.',build:aGiraffe},
+  {name:'코끼리',diet:'zleaf',era:'아프리카 초원',size:'6m',len:6,sizeLabel:'몸길이 약 6m',sizeSay:'몸길이 6미터',eats:['leaf','fruit'],fact:'코가 아주 길어요. 코로 물도 마시고 물건도 잡아요.',build:aElephant},
+];
+
 const DINOS=[
   {name:'도리그나투스',diet:'sky',era:'쥐라기',size:'1m',len:1,fact:'꼬리 끝 작은 날개로 방향을 바꾸며 날아요. 물고기를 잡아먹었어요.',build:bDoryg,fly:true},
   {name:'벨로키랍토르',diet:'meat',era:'백악기',size:'1.8m',len:1.8,fact:'친구들과 무리 지어 다녔어요. 뒷발에 커다란 발톱이 있어요.',build:bRaptor},
@@ -793,7 +938,7 @@ const DINOS=[
   {name:'티라노사우루스',diet:'meat',era:'백악기',size:'12~15m',len:13.5,fact:'튼튼한 턱으로 우적우적! 팔은 아주 짧아요.',build:bTrex},
   {name:'브라키오사우루스',diet:'leaf',era:'쥐라기',size:'25~30m',len:27.5,fact:'목이 아주 길어서 높은 나무의 잎도 냠냠 먹었어요.',build:bBrachio},
 ];
-const DIET={meat:['육식 공룡',''],leaf:['초식 공룡','leaf'],sky:['하늘을 나는 익룡','sky']};
+const DIET={meat:['육식 공룡',''],leaf:['초식 공룡','leaf'],sky:['하늘을 나는 익룡','sky'],zmeat:['고기를 먹어요',''],zleaf:['풀을 먹어요','leaf'],zfish:['물고기를 먹어요','sky'],zfruit:['과일을 좋아해요','leaf'],zmix:['뭐든 잘 먹어요','sky']};
 
 /* ---------- layout: true-length parade, small to big ---------- */
 const items=[], pickables=[];
@@ -948,6 +1093,7 @@ $('nameForm').addEventListener('submit',e=>{ e.preventDefault();
   $('namePanel').hidden=true; refreshNames(); });
 refreshNames();
 function cmpText(len){
+  if(len<0.8) return '4살 어린이보다 작아요';
   const n=Math.round(len/1.05);
   return n<=1?'4살 어린이 키만 해요':`4살 어린이 약 ${n}명을 눕힌 길이`;
 }
@@ -1089,7 +1235,7 @@ function sfx(kind){
 function makeActor(d,size,pos,byLen){
   const P=d.build(), wrap=new THREE.Group(), inner=P.g; wrap.add(inner); scene.add(wrap);
   const b0=new THREE.Box3().setFromObject(inner);
-  const s=byLen?size/(b0.max.x-b0.min.x):size/Math.max(b0.max.x-b0.min.x,b0.max.y-b0.min.y);
+  const s=byLen==='h'?size/(b0.max.y-b0.min.y):byLen?size/(b0.max.x-b0.min.x):size/Math.max(b0.max.x-b0.min.x,b0.max.y-b0.min.y);
   inner.scale.setScalar(s);
   const b=new THREE.Box3().setFromObject(inner);
   inner.position.set(-(b.min.x+b.max.x)/2,-b.min.y+(d.fly?0.7:0),-(b.min.z+b.max.z)/2);
@@ -1182,6 +1328,7 @@ eggs.forEach(buildEgg);
 const feedOrder=DINOS.slice().sort(()=>rnd()-0.5);
 let fi=0, feeder=null, fullness=0, wrongs=0, feedBusy=false;
 function okFood(d,f){
+  if(d.eats) return d.eats.includes(f);
   if(d.name==='도리그나투스') return f==='fish';
   if(d.name==='스피노사우루스') return f==='fish'||f==='meat';
   return d.diet==='leaf'? f==='leaf' : f==='meat';
@@ -1191,6 +1338,7 @@ function foodMesh(f){
   if(f==='leaf') for(let k=0;k<3;k++) add(g,cone(0.14,0.48,4),'#5fb36a',[0,0,0],[1,1,0.3],[0,0,-0.6+k*0.6]);
   if(f==='meat'){ add(g,ICO1,'#c9703f',[0,0,0],[0.22,0.16,0.16]); add(g,cyl(0.035,0.035,0.22,6),'#f4ead8',[0.27,0,0],null,[0,0,PI/2]);
     for(const z of [0.045,-0.045]) add(g,ICO0,'#f4ead8',[0.39,0,z],[0.05,0.05,0.05]); }
+  if(f==='fruit'){ for(const k of [-1,0,1]) add(g,ICO1,'#f2c94c',[k*0.08,0,0],[0.08,0.3,0.08],[0,0,0.5+k*0.25]); add(g,cyl(0.03,0.03,0.1,4),'#6b4a2e',[0.1,0.28,0]); }
   if(f==='fish'){ add(g,ICO1,'#6fa8d6',[0,0,0],[0.25,0.12,0.07]); add(g,cone(0.11,0.16,3),'#6fa8d6',[-0.3,0,0],[1,1,0.3],[0,0,PI/2]);
     add(g,ICO0,'#1e2a38',[0.15,0.03,0.06],[0.025,0.025,0.025]); }
   return g;
@@ -1491,17 +1639,37 @@ function bedTick(dt){
 }
 
 /* --- 공룡 박물관 탐험: an island park with era zones; walk, discover real-size dinosaurs, feed them --- */
-const EXC=new V3(-450,0,0), EXR=70;
-const EX_SPOTS={'헤레라사우루스':[-42,-8],'브라키오사우루스':[0,-50],'스테고사우루스':[-24,-30],'알로사우루스':[26,-32],'딜로포사우루스':[-40,-36],
+const DINO_PARK={id:'dino',c:new V3(-450,0,0),r:70,title:'공룡 박물관',h1:'아기 공룡 박물관',thing:'공룡',stampKey:'dinoStamps',list:DINOS,
+  welcome:'공룡 박물관에 온 걸 환영해요! 땅을 누르면 걸어가요. 화살표를 따라 공룡을 찾아볼까?',
+  spots:{'헤레라사우루스':[-42,-8],'브라키오사우루스':[0,-50],'스테고사우루스':[-24,-30],'알로사우루스':[26,-32],'딜로포사우루스':[-40,-36],
   '케라토사우루스':[44,-40],'도리그나투스':[-10,-22],'티라노사우루스':[46,8],'트리케라톱스':[28,22],'스피노사우루스':[52,-14],'안킬로사우루스':[12,14],
-  '스티라코사우루스':[30,42],'이구아노돈':[-26,24],'코리토사우루스':[-44,28],'파라사우롤로푸스':[54,30],'벨로키랍토르':[12,36],'트로오돈':[-12,38]};
-const EX_ZONES=[{name:'트라이아스기 숲',x:-40,z:-14,r:16,c:'#e2cf96',sign:[-30,-2]},{name:'쥐라기 숲',x:4,z:-38,r:30,c:'#b6da98',sign:[-6,-20]},{name:'백악기 평원',x:30,z:22,r:34,c:'#d6e6a2',sign:[18,4]}];
-const EX_PATHS=[[0,54,0,0],[0,0,-40,-8],[0,0,0,-36],[0,0,44,6],[0,0,28,22],[0,-36,-38,-36],[0,-36,42,-38],[-40,30,52,30],[0,30,0,30]];
-const EX_LAKE=[54,-16,9];
-const ex={built:false,actors:[],tags:[],target:null,walkTo:null,walkDino:null,ph:0,bph:0,heading:-1.05,bheading:-1.0,
-  stamps:{found:[],fed:[]},full:{},wrongs:{},welcomed:false,kpos:null,ground:null,arrow:null};
-try{ const v=JSON.parse(localStorage.getItem('dinoStamps')||'{}'); ex.stamps.found=v.found||[]; ex.stamps.fed=v.fed||[]; }catch(e){}
-const saveStamps=()=>{ try{ localStorage.setItem('dinoStamps',JSON.stringify(ex.stamps)); }catch(_){} };
+  '스티라코사우루스':[30,42],'이구아노돈':[-26,24],'코리토사우루스':[-44,28],'파라사우롤로푸스':[54,30],'벨로키랍토르':[12,36],'트로오돈':[-12,38]},
+  zones:[{name:'트라이아스기 숲',x:-40,z:-14,r:16,c:'#e2cf96',sign:[-30,-2]},{name:'쥐라기 숲',x:4,z:-38,r:30,c:'#b6da98',sign:[-6,-20]},{name:'백악기 평원',x:30,z:22,r:34,c:'#d6e6a2',sign:[18,4]}],
+  paths:[[0,54,0,0],[0,0,-40,-8],[0,0,0,-36],[0,0,44,6],[0,0,28,22],[0,-36,-38,-36],[0,-36,42,-38],[-40,30,52,30],[0,30,0,30]],
+  lake:[54,-16,9],
+  tree:(x,z)=>(z<-14&&x>-28)?'cone':((x<-22&&z<10)?'tcone':(rnd()<0.4?'cone':'palm'))};
+const ZOO_PARK={id:'zoo',c:new V3(-1900,0,0),r:70,title:'동물원',h1:'아기 동물원',thing:'동물',stampKey:'zooStamps',list:ANIMALS,
+  welcome:'동물원에 온 걸 환영해요! 땅을 누르면 걸어가요. 화살표를 따라 동물 친구들을 찾아볼까?',
+  spots:{'사자':[30,-10],'코끼리':[8,-44],'기린':[40,-34],'얼룩말':[50,8],'하마':[24,12],'곰':[-46,-16],'판다':[-30,10],'원숭이':[-48,12],'펭귄':[-24,-46],'토끼':[-8,34]},
+  zones:[{name:'아프리카 초원',x:26,z:-18,r:34,c:'#e3d38d',sign:[14,-2]},{name:'숲속 친구들',x:-38,z:-2,r:22,c:'#94c47f',sign:[-22,-12]},{name:'얼음 나라',x:-24,z:-44,r:13,c:'#e6f1f7',sign:[-10,-36]},{name:'아기 농장',x:-8,z:32,r:12,c:'#cde7a3',sign:[6,24]}],
+  paths:[[0,54,0,0],[0,0,40,-10],[0,0,10,-36],[0,0,-36,-4],[0,0,-22,-40],[0,0,-8,28]],
+  lake:[24,22,7],
+  tree:(x,z)=>(x>4&&z<20)?'acacia':((z<-34&&x<-8)?'snow':(x<-14?'cone':'round'))};
+let EXC,EXR,EX_SPOTS,EX_ZONES,EX_PATHS,EX_LAKE,exList,exPark,ex=null;
+function newExState(key){
+  const st={built:false,actors:[],tags:[],target:null,walkTo:null,walkDino:null,ph:0,bph:0,heading:-1.05,bheading:-1.0,
+    stamps:{found:[],fed:[]},full:{},wrongs:{},welcomed:false,kpos:null,ground:null,arrow:null};
+  try{ const v=JSON.parse(localStorage.getItem(key)||'{}'); st.stamps.found=v.found||[]; st.stamps.fed=v.fed||[]; }catch(e){}
+  return st;
+}
+function setPark(P){
+  if(ex){ ex.tags.forEach(el=>el.hidden=true); ex.tagsOn=false; if(ex.arrow) ex.arrow.visible=false; }
+  exPark=P; EXC=P.c; EXR=P.r; EX_SPOTS=P.spots; EX_ZONES=P.zones; EX_PATHS=P.paths; EX_LAKE=P.lake; exList=P.list;
+  if(!P.state) P.state=newExState(P.stampKey);
+  ex=P.state;
+  if(!P.island){ P.island=true; buildIsland(); }
+}
+const saveStamps=()=>{ try{ localStorage.setItem(exPark.stampKey,JSON.stringify(ex.stamps)); }catch(_){} };
 const isFound=a=>ex.stamps.found.includes(a.d.name);
 function signMesh(text,w,bg){
   const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d');
@@ -1524,7 +1692,7 @@ function buildIsland(){
   // entrance gate
   for(const x of [-6,6]){ add(isl,box(1.2,5.5,1.2),'#c9703f',[x,2.75,44]); add(isl,ICO0,'#5fb36a',[x,6,44],[1.1,0.9,1.1]); }
   add(isl,box(13.4,1.1,1.3),'#a85a30',[0,5.2,44]);
-  const gs=signMesh('공룡 박물관',10,'#ff8a4c'); gs.position.set(0,5.2,44.7); isl.add(gs);
+  const gs=signMesh(exPark.title,10,'#ff8a4c'); gs.position.set(0,5.2,44.7); isl.add(gs);
   for(const zn of EX_ZONES){ add(isl,box(0.25,2.4,0.25),'#8a5f3c',[zn.sign[0]-2.2,1.2,zn.sign[1]]); add(isl,box(0.25,2.4,0.25),'#8a5f3c',[zn.sign[0]+2.2,1.2,zn.sign[1]]);
     const sm=signMesh(zn.name,5.6,'#4f8a5a'); sm.position.set(zn.sign[0],2.5,zn.sign[1]+0.15); isl.add(sm); }
   // trees, kept away from dinosaurs, paths and the plaza
@@ -1535,9 +1703,12 @@ function buildIsland(){
     const a=rnd()*PI*2, r=12+rnd()*(EXR-14), x=Math.cos(a)*r, z=Math.sin(a)*r;
     if(spots.some(([sx,sz])=>Math.hypot(x-sx,z-sz)<12)||nearPath(x,z)||Math.hypot(x,z-52)<12||Math.hypot(x-EX_LAKE[0],z-EX_LAKE[1])<EX_LAKE[2]+3) continue;
     const t=new THREE.Group(); t.position.set(x,0,z); isl.add(t); placed++;
-    const era=z<-14&&x>-28?'j':(x<-22&&z<10?'t':'k');
-    if(era==='t'){ add(t,cyl(0.3,0.4,3.5,5),'#8a6a4a',[0,1.75,0]); add(t,cone(1.8,4.5,6),'#6f9a55',[0,5,0]); }
-    else if(era==='j'||rnd()<0.4){ add(t,cyl(0.3,0.42,3.2,5),'#9b7653',[0,1.6,0]); add(t,cone(2.2,3.6,7),'#5fa267',[0,4.4,0]); add(t,cone(1.6,2.8,7),'#6fb574',[0,6.2,0]); }
+    const tk=exPark.tree(x,z);
+    if(tk==='tcone'){ add(t,cyl(0.3,0.4,3.5,5),'#8a6a4a',[0,1.75,0]); add(t,cone(1.8,4.5,6),'#6f9a55',[0,5,0]); }
+    else if(tk==='acacia'){ add(t,cyl(0.22,0.32,4.2,5),'#8a6a4a',[0,2.1,0],null,[0,0,0.08]); add(t,ICO1,'#7da84f',[0.3,4.5,0],[2.8,0.55,2.4]); }
+    else if(tk==='snow'){ add(t,cyl(0.3,0.42,2.4,5),'#8a6a4a',[0,1.2,0]); add(t,cone(2,3.4,7),'#3f7f5a',[0,3.6,0]); add(t,cone(1.2,1.6,7),'#ffffff',[0,5.2,0]); add(t,cone(2.02,0.5,7),'#ffffff',[0,2.2,0]); }
+    else if(tk==='round'){ add(t,cyl(0.28,0.36,2.4,5),'#9b7653',[0,1.2,0]); add(t,ICO1,'#79b866',[0,3.4,0],[1.8,1.6,1.8]); }
+    else if(tk==='cone'){ add(t,cyl(0.3,0.42,3.2,5),'#9b7653',[0,1.6,0]); add(t,cone(2.2,3.6,7),'#5fa267',[0,4.4,0]); add(t,cone(1.6,2.8,7),'#6fb574',[0,6.2,0]); }
     else { add(t,cyl(0.25,0.35,4.4,5),'#a88560',[0,2.2,0],null,[0,0,0.1]); for(let k=0;k<6;k++){ const q=k*PI/3; add(t,cone(0.55,2.6,4),'#5fae5a',[Math.cos(q)*1+0.45,4.4,Math.sin(q)*1],[1,1,0.3],[Math.sin(q)*1.25,0,-Math.cos(q)*1.25]); } }
     t.scale.setScalar(0.9+rnd()*0.6);
   }
@@ -1550,9 +1721,9 @@ function buildIsland(){
 }
 function buildExplore(){
   ex.built=true;
-  for(const d of DINOS){
+  for(const d of exList){
     const [x,z]=EX_SPOTS[d.name];
-    const a=makeActor(d,d.len,new V3(EXC.x+x,d.fly?5.5:0,EXC.z+z),true);
+    const a=makeActor(d,d.len,new V3(EXC.x+x,d.fly?5.5:0,EXC.z+z),d.byH?'h':true);
     a.wrap.rotation.y=x>0?PI:0; a.ex=true;
     a.wrap.scale.setScalar(1); a.wrap.updateMatrixWorld(true);
     const b=new THREE.Box3().setFromObject(a.inner); a.h=b.max.y-b.min.y; a.len=d.len; a.wrap.scale.setScalar(0.001);
@@ -1560,7 +1731,7 @@ function buildExplore(){
     const el=document.createElement('div'); el.className='tag'; el.hidden=true; document.body.appendChild(el); ex.tags.push(el);
   }
 }
-buildIsland();
+setPark(DINO_PARK);
 function exWalk(x,z,dino){
   const dx=x-EXC.x, dz=z-EXC.z, r=Math.hypot(dx,dz);
   if(r>EXR-3){ x=EXC.x+dx/r*(EXR-3); z=EXC.z+dz/r*(EXR-3); }
@@ -1568,7 +1739,7 @@ function exWalk(x,z,dino){
 }
 function walkToDino(a){
   const p=a.wrap.position, stand=2.2+a.len*0.42;
-  const v=new V3(kid.x-p.x,0,kid.z-p.z); if(v.length()<0.1) v.set(0,0,1); v.normalize(); v.z+=1.2; v.normalize();
+  const v=new V3(Math.sign(kid.x-p.x)||1,0,0.45); v.normalize();
   exWalk(p.x+v.x*stand,p.z+v.z*stand,a);
 }
 function exWho(){ return [names.big,names.small].filter(Boolean).map(call).join(', '); }
@@ -1580,8 +1751,8 @@ function discover(a){
   el.hidden=false; el.style.animation='none'; void el.offsetWidth; el.style.animation=''; clearTimeout(banner.t); banner.t=setTimeout(()=>{ el.hidden=true; },2400);
   confetti(new V3(kid.x,1.6,kid.z)); sfx('hatch');
   const dur=roar(d.len);
-  const all=ex.stamps.found.length===DINOS.length;
-  speak(`우와! ${josa(d.name,'을','를')} 발견했어요! 몸길이 ${d.size.replace('~','에서 ').replace('m','미터')}!`+(all?` 공룡을 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''), dur+0.1);
+  const all=ex.stamps.found.length===exList.length;
+  speak(`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''), dur+0.1);
   renderMode();
 }
 function arrive(a){
@@ -1596,7 +1767,7 @@ function exNearestUnfound(){
 }
 function exNext(){
   const u=exNearestUnfound();
-  if(u){ ex.target=null; walkToDino(u); speak('다음 공룡을 찾으러 가요!',0); renderMode(); return; }
+  if(u){ ex.target=null; walkToDino(u); speak(`다음 ${josa(exPark.thing,'을','를')} 찾으러 가요!`,0); renderMode(); return; }
   const i=ex.target?ex.actors.indexOf(ex.target):-1; walkToDino(ex.actors[(i+1)%ex.actors.length]);
 }
 function exHome(){ ex.target=null; exWalk(EXC.x,EXC.z+52); renderMode(); }
@@ -1730,7 +1901,7 @@ function setMode(m,sound){
     if(!ex.built) buildExplore();
     kid.move=null; baby.move=null;
     if(ex.kpos){ [kid.x,kid.z,baby.x,baby.z]=ex.kpos; } else { kid.x=EXC.x; kid.z=EXC.z+53; baby.x=kid.x-0.9; baby.z=kid.z+0.8; }
-    if(sound&&!ex.welcomed){ ex.welcomed=true; speak('공룡 박물관에 온 걸 환영해요! 땅을 누르면 걸어가요. 화살표를 따라 공룡을 찾아볼까?',0.2); }
+    if(sound&&!ex.welcomed){ ex.welcomed=true; speak(exPark.welcome,0.2); }
   }
   const [p,t]=modePose(m); camera.position.copy(p); controls.target.copy(t); tween=null; controls.update();
   if(m==='eggs'){ placeKids(NEST.x-4.0,1.0); if(sound) speak('알을 톡톡 두드려 봐!',0.1); }
@@ -1755,15 +1926,15 @@ function renderMode(){
   }
   if(mode==='explore'){
     if(!exT){
-      $('chips').innerHTML='<span class="chip sky">공룡 박물관 탐험</span>';
-      $('name').textContent=`찾은 공룡 ${ex.stamps.found.length} / ${DINOS.length}`;
-      $('fact').textContent='땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 공룡이 있어요!';
-      $('dots').innerHTML=DINOS.map(x=>`<i class="${ex.stamps.found.includes(x.name)?DIET[x.diet][1]||'meat':''} ${ex.stamps.fed.includes(x.name)?'fed':''}"></i>`).join('')+`<span style="margin-left:6px;font-family:var(--f-display);color:var(--muted);font-size:14px">${ex.stamps.found.length} / ${DINOS.length}</span>`;
+      $('chips').innerHTML=`<span class="chip sky">${exPark.title} 탐험</span>`;
+      $('name').textContent=`찾은 ${exPark.thing} ${ex.stamps.found.length} / ${exList.length}`;
+      $('fact').textContent=`땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 ${josa(exPark.thing,'이','가')} 있어요!`;
+      $('dots').innerHTML=exList.map(x=>`<i class="${ex.stamps.found.includes(x.name)?DIET[x.diet][1]||'meat':''} ${ex.stamps.fed.includes(x.name)?'fed':''}"></i>`).join('')+`<span style="margin-left:6px;font-family:var(--f-display);color:var(--muted);font-size:14px">${ex.stamps.found.length} / ${exList.length}</span>`;
     } else {
       const d=ex.target.d, di=DIET[d.diet], n=d.name;
       $('chips').innerHTML=`<span class="chip ${di[1]}">${di[0]}</span><span class="chip era">${d.era}</span>`;
       $('name').textContent=n; $('fact').textContent=d.fact;
-      $('len').textContent=`몸길이 ${d.size}`; $('cmp').textContent=cmpText(d.len); show('sizeRow',true);
+      $('len').textContent=d.sizeLabel||`몸길이 ${d.size}`; $('cmp').textContent=cmpText(d.len); show('sizeRow',true);
       $('belly').innerHTML=[0,1,2].map(k=>`<i class="${k<Math.min(3,ex.full[n]||0)?'on':''}"></i>`).join('');
       document.querySelectorAll('.food').forEach(b=>b.classList.toggle('hint',(ex.wrongs[n]||0)>=2&&okFood(d,b.dataset.food)));
     }
@@ -1882,6 +2053,7 @@ const tv=new V3(), bv=new V3();
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 function frame(){
   const t=clock.getElapsedTime(), amp=reduce?0.3:1, dt=Math.min(0.05,t-(frame.lt??t)); frame.lt=t;
+  if(park==='lobby'){ bedTick(dt); requestAnimationFrame(frame); return; }
   exploreFrame(t,dt); runFrame(t,dt); gameFrame(t,dt); bedTick(dt);
   for(const c of [kid,baby]){ const m=c.move; if(!m) continue; const k=Math.min(1,Math.max(0,(t-m.s)/1.0)), e=ease(k);
     c.x=m.x0+(m.x1-m.x0)*e; c.z=m.z0+(m.z1-m.z0)*e;
@@ -1919,7 +2091,27 @@ function frame(){
   });
   requestAnimationFrame(frame);
 }
+/* ---------- lobby: pick which museum to visit ---------- */
+let park='lobby';
+function openLobby(sound){
+  if(mode==='explore'&&ex) ex.kpos=[kid.x,kid.z,baby.x,baby.z];
+  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='아기 박물관';
+  if(sound) speak('어디로 구경 갈까?',0.1);
+}
+function enterPark(id){
+  const P=id==='zoo'?ZOO_PARK:DINO_PARK;
+  if(mode==='explore'&&ex&&park!=='lobby') ex.kpos=[kid.x,kid.z,baby.x,baby.z];
+  park=id; document.body.dataset.park=id; $('lobby').hidden=true; $('appTitle').textContent=P.h1;
+  setPark(P); setMode('explore',true);
+}
+document.querySelectorAll('.hall').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('soon')){ b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
+    speak(`${b.querySelector('b').textContent}${hasB(b.querySelector('b').textContent)?'은':'는'} 곧 열려요! 조금만 기다려 줘요.`,0); return; }
+  speak(b.querySelector('b').textContent,0); enterPark(b.dataset.park);
+}));
+$('homeBtn').onclick=()=>openLobby(true);
 setMode('explore',false);
+openLobby(false);
 requestAnimationFrame(frame);
 })();
 </script>

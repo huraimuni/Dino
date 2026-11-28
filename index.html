@@ -253,14 +253,18 @@ body:not([data-park="zoo"]):not([data-park="farm"]) .food[data-food="fruit"]{dis
   background:var(--wing); color:var(--chip-ink); font-family:var(--f-display); font-size:15px; cursor:pointer}
 .photo-btn svg{width:20px; height:20px}
 .photo-btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
-.photo-card{max-width:620px}
+.photo-card{max-width:620px; max-height:calc(100% - 8px); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain}
+#photoPanel{align-items:center}
 .photo-frame{display:grid; place-items:center; min-height:160px; border-radius:18px; background:var(--bg); overflow:hidden}
 .photo-frame img{display:block; max-width:100%; max-height:58vh; object-fit:contain}
 .photo-frame p{margin:0; padding:20px; text-align:center; color:var(--muted); font-size:15px; line-height:1.5}
 .photo-src{font-size:12px !important; margin:0 !important}
 .photo-src a{color:var(--wing)}
 body[data-park="world"] .modes{display:none}
-@media (orientation:landscape) and (max-height:520px){ .photo-btn{font-size:13px; padding:4px 10px} .photo-frame img{max-height:48vh} }
+@media (orientation:landscape) and (max-height:520px){ .photo-btn{font-size:13px; padding:4px 10px}
+  .name-card.photo-card{max-width:900px; display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-rows:auto 1fr auto auto; gap:6px 14px; padding:12px 16px}
+  .photo-card h3{grid-column:1/-1; font-size:20px} .photo-frame{grid-column:1; grid-row:2/5; min-height:0} .photo-frame img{max-height:70vh}
+  .photo-info{grid-column:2; grid-row:2; max-height:52vh; overflow-y:auto; font-size:14px} #photoSrc{grid-column:2} #photoNext{grid-column:2; justify-self:start} .photo-card .name-btns{grid-column:2} }
 body[data-park="sea"] #stage::after{content:""; position:absolute; inset:0; pointer-events:none;
   background:repeating-linear-gradient(105deg, rgba(255,255,255,.07) 0 34px, transparent 34px 130px), linear-gradient(rgba(60,170,230,.32), rgba(10,70,140,.42));
   animation:rays 9s ease-in-out infinite alternate}
@@ -539,7 +543,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 37</p>
+    <p class="played">버전 38</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -3230,7 +3234,7 @@ function updatePhotoBtn(){
   $('photoBtn').hidden=!s; if(s) $('photoLbl').textContent=s.dino?'화석·복원 사진 보기':'사진 보기';
 }
 /* toys: search Wikimedia Commons for photos of that exact toy, so every toy shows its own pictures */
-const PHOTO_Q={'토끼 인형':'stuffed rabbit toy','판다 인형':'panda plush toy','펭귄 인형':'penguin plush toy','사자 인형':'lion plush toy','강아지 인형':'dog plush toy',
+const PHOTO_Q={'병아리':'baby chick','강아지':'puppy dog','원숭이':'monkey','반짝 별':'night sky stars','여객기':'airliner landing','사파리 초원':'Maasai Mara savanna','양 목장':'sheep farm New Zealand','비행접시':'flying saucer toy','토끼 인형':'stuffed rabbit toy','판다 인형':'panda plush toy','펭귄 인형':'penguin plush toy','사자 인형':'lion plush toy','강아지 인형':'dog plush toy',
   '고양이 인형':'cat plush toy','유니콘 인형':'unicorn plush toy','공룡 인형':'dinosaur plush toy','코끼리 인형':'elephant plush toy','기린 인형':'giraffe plush toy',
   '곰 인형':'teddy bear','로봇':'toy robot','장난감 기차':'wooden toy train','블록 탑':'toy blocks','오뚝이':'roly-poly toy','흔들 목마':'rocking horse toy','고무 오리':'rubber duck toy'};
 const fileKey=u=>{ try{ u=decodeURIComponent(u); }catch(e){} return u.split('/').pop().replace(/^\d+px-/,'').replace(/[ _]+/g,'_').toLowerCase(); };
@@ -3254,7 +3258,9 @@ async function photoCands(t,dino,q){
     const src=d.originalimage&&d.originalimage.source||'', th=d.thumbnail&&d.thumbnail.source;
     if(th&&/\.jpe?g/i.test(src)&&!bad.test(src)&&!seen.has(fileKey(src))){ out.push(th.replace(/\/(\d+)px-/,'/960px-')); seen.add(fileKey(src)); } } }catch(e){}
   try{ const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(t)); if(r.ok){ const d=await r.json();
+    const kw=[...new Set((title+' '+t).toLowerCase().replace(/[()_,]/g,' ').split(/\s+/).filter(w=>w.length>3&&!/^(the|common|african|western|great|white|plains|lesser|blue|green|mount|tower|statue|family|toy|of)$/.test(w)).map(w=>w.replace(/s$/,'')))];
     for(const it of d.items||[]){ if(it.type!=='image'||!it.title) continue; const f=it.title.replace(/^File:/,''); if(!/\.jpe?g$/i.test(f)||bad.test(f)||seen.has(fileKey(f))) continue;
+      if(kw.length&&!kw.some(w=>f.toLowerCase().replace(/[_-]/g,' ').includes(w))) continue;
       const ss=it.srcset||[]; const best=ss[ss.length-1]||ss[0]; if(!best) continue; seen.add(fileKey(f)); out.push((best.src.startsWith('//')?'https:':'')+best.src); if(out.length>=8) break; } } }catch(e){}
   return photoCache[key]={list:out,page,title};
 }

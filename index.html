@@ -268,6 +268,11 @@ body:not([data-mode="explore"]) #dexBtn, body[data-park="lobby"] #dexBtn{display
 .dex-btns{display:flex; flex-wrap:wrap; gap:8px}
 @media (orientation:landscape) and (max-height:520px){ .dex-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:6px} .dex-item{min-height:48px; font-size:13px; padding:6px 4px} .dex-detail h4{font-size:22px} .dex-detail p{font-size:14px} }
 #photoPanel{z-index:13}
+.enword{align-self:center; border:none; border-radius:999px; padding:4px 14px; background:#fff3d6; color:#7a4a12; font-family:'Jua',var(--f-display); font-size:20px; letter-spacing:.3px; cursor:pointer; box-shadow:inset 0 0 0 2px #f5c76a}
+.enword span{font-size:15px}
+.dex-detail .enword{align-self:flex-start}
+.enword:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+@media (orientation:landscape) and (max-height:520px){ .enword{font-size:15px; padding:2px 10px} }
 #minimap{position:fixed; z-index:3; right:max(16px, env(safe-area-inset-right,0px)); top:calc(env(safe-area-inset-top,0px) + 74px);
   width:136px; height:136px; border-radius:50%; box-shadow:var(--shadow); cursor:pointer; touch-action:none; background:#5fb7d9}
 body:not([data-mode="explore"]) #minimap{display:none}
@@ -386,6 +391,7 @@ body[data-mode="run"] #fact{display:none}
     <div class="info" aria-live="polite">
       <div class="headrow"><div class="chips" id="chips"></div>
       <h2 id="name">공룡을 콕 눌러 보세요!</h2></div>
+      <button class="enword" id="enWord" type="button" hidden></button>
       <p id="fact">작은 공룡부터 큰 공룡까지 진짜 몸길이 비율로 줄을 섰어요.</p>
       <div class="size" id="sizeRow" hidden><span id="len"></span><span id="cmp"></span></div>
       <button class="photo-btn" id="photoBtn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="photoLbl">진짜 사진 보기</span></button>
@@ -432,6 +438,12 @@ body[data-mode="run"] #fact{display:none}
     <input id="nameBig" maxlength="8" autocomplete="off" placeholder="예: 하준">
     <label for="nameSmall">둘째 (2살)</label>
     <input id="nameSmall" maxlength="8" autocomplete="off" placeholder="예: 도윤">
+    <label>영어 공부</label>
+    <div class="seg" role="radiogroup" aria-label="영어 공부">
+      <label><input type="radio" name="engMode" value="ko"><span>한국어만</span></label>
+      <label><input type="radio" name="engMode" value="both"><span>한국어 + 영어</span></label>
+      <label><input type="radio" name="engMode" value="en"><span>영어만</span></label>
+    </div>
     <label>놀이 시간 (끝나면 공룡들이 잠자러 가요)</label>
     <div class="seg" role="radiogroup" aria-label="놀이 시간">
       <label><input type="radio" name="playMin" value="10"><span>10분</span></label>
@@ -440,7 +452,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 23</p>
+    <p class="played">버전 24</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -1710,6 +1722,29 @@ function roar(len){
     return dur;
   }catch(e){ return 0; }
 }
+const EN={"도리그나투스": "Dorygnathus", "벨로키랍토르": "Velociraptor", "트로오돈": "Troodon", "헤레라사우루스": "Herrerasaurus", "안킬로사우루스": "Ankylosaurus", "스티라코사우루스": "Styracosaurus", "딜로포사우루스": "Dilophosaurus", "케라토사우루스": "Ceratosaurus", "스테고사우루스": "Stegosaurus", "트리케라톱스": "Triceratops", "이구아노돈": "Iguanodon", "코리토사우루스": "Corythosaurus", "파라사우롤로푸스": "Parasaurolophus", "알로사우루스": "Allosaurus", "스피노사우루스": "Spinosaurus", "티라노사우루스": "Tyrannosaurus rex", "브라키오사우루스": "Brachiosaurus", "원숭이": "monkey", "치타": "cheetah", "사자": "lion", "얼룩말": "zebra", "타조": "ostrich", "코뿔소": "rhino", "악어": "crocodile", "하마": "hippo", "기린": "giraffe", "코끼리": "elephant", "고릴라": "gorilla", "침팬지": "chimpanzee", "여우원숭이": "lemur", "표범": "leopard", "하이에나": "hyena", "아프리카들개": "wild dog", "혹멧돼지": "warthog", "임팔라": "impala", "오릭스": "oryx", "누": "wildebeest", "아프리카물소": "buffalo", "미어캣": "meerkat", "플라밍고": "flamingo", "낙타": "camel", "거북이": "tortoise", "소방차": "fire truck", "경찰차": "police car", "구급차": "ambulance", "견인차": "tow truck", "굴착기": "excavator", "덤프트럭": "dump truck", "레미콘": "cement mixer", "크레인차": "crane truck", "지게차": "forklift", "버스": "bus", "택시": "taxi", "스쿨버스": "school bus", "스포츠카": "sports car", "아이스크림 트럭": "ice cream truck", "쓰레기차": "garbage truck", "트랙터": "tractor", "캠핑카": "camper van", "기차": "train", "점보 여객기": "jumbo jet", "여객기": "airplane", "초음속 여객기": "supersonic jet", "화물기": "cargo plane", "우주왕복선": "space shuttle", "경비행기": "small plane", "복엽기": "biplane", "글라이더": "glider", "헬리콥터": "helicopter", "구조 헬기": "rescue helicopter", "소방 비행기": "firefighting plane", "수상비행기": "seaplane", "열기구": "hot air balloon", "비행선": "airship", "드론": "drone", "곰 인형": "teddy bear", "토끼 인형": "bunny doll", "판다 인형": "panda doll", "펭귄 인형": "penguin doll", "사자 인형": "lion doll", "강아지 인형": "puppy doll", "고양이 인형": "kitty doll", "유니콘 인형": "unicorn", "공룡 인형": "dinosaur doll", "코끼리 인형": "elephant doll", "기린 인형": "giraffe doll", "고무 오리": "rubber duck", "로봇": "robot", "장난감 기차": "toy train", "블록 탑": "building blocks", "오뚝이": "roly-poly toy", "흔들 목마": "rocking horse", "흰동가리": "clownfish", "복어": "pufferfish", "해마": "seahorse", "해파리": "jellyfish", "문어": "octopus", "오징어": "squid", "가오리": "manta ray", "바다거북": "sea turtle", "돌고래": "dolphin", "상어": "shark", "범고래": "orca", "고래": "whale", "불가사리": "starfish", "게": "crab", "물범": "seal", "펭귄": "penguin", "젖소": "cow", "돼지": "pig", "양": "sheep", "염소": "goat", "말": "horse", "당나귀": "donkey", "알파카": "alpaca", "닭": "chicken", "병아리": "chick", "오리": "duck", "거위": "goose", "칠면조": "turkey", "토끼": "rabbit", "강아지": "puppy", "고양이": "cat", "태양": "the Sun", "수성": "Mercury", "금성": "Venus", "지구": "Earth", "달": "the Moon", "화성": "Mars", "목성": "Jupiter", "토성": "Saturn", "천왕성": "Uranus", "해왕성": "Neptune", "로켓": "rocket", "우주정거장": "space station", "인공위성": "satellite", "우주인": "astronaut", "탐사 로버": "rover", "무당벌레": "ladybug", "나비": "butterfly", "꿀벌": "honeybee", "잠자리": "dragonfly", "장수풍뎅이": "rhinoceros beetle", "사슴벌레": "stag beetle", "개미": "ant", "메뚜기": "grasshopper", "달팽이": "snail", "거미": "spider", "반딧불이": "firefly", "애벌레": "caterpillar", "매미": "cicada", "남산타워": "N Seoul Tower", "후지산": "Mount Fuji", "만리장성": "Great Wall", "타지마할": "Taj Mahal", "피라미드": "pyramids", "사파리 초원": "safari", "피사의 사탑": "Leaning Tower of Pisa", "에펠탑": "Eiffel Tower", "빅벤": "Big Ben", "자유의 여신상": "Statue of Liberty", "예수상": "Christ the Redeemer", "오페라 하우스": "Opera House", "나이아가라 폭포": "Niagara Falls", "치첸이트사": "Chichen Itza", "마추픽추": "Machu Picchu", "성 바실리 대성당": "Saint Basil's Cathedral", "파르테논 신전": "Parthenon", "사그라다 파밀리아": "Sagrada Familia", "풍차": "windmill", "노이슈반슈타인 성": "Neuschwanstein Castle", "왓 아룬 사원": "Wat Arun", "테이블 마운틴": "Table Mountain", "양 목장": "sheep farm"};
+let engMode='both';
+try{ const v=localStorage.getItem('engMode'); if(v) engMode=v; }catch(e){}
+const enOf=n=>EN[n]||'';
+const aOrAn=w=>/^[aeiou]/i.test(w)&&!/^(the |uni)/i.test(w)?'an '+w:(/^the /i.test(w)||/^[A-Z]/.test(w)?w:'a '+w);
+function speakParts(parts,delay){
+  if(!soundOn || !window.speechSynthesis) return;
+  setTimeout(()=>{ try{
+    speechSynthesis.cancel();
+    const vs=speechSynthesis.getVoices();
+    for(const [text,lang] of parts){ if(!text) continue;
+      const u=new SpeechSynthesisUtterance(text); u.lang=lang==='en'?'en-US':'ko-KR'; u.rate=lang==='en'?0.8:0.9; u.pitch=1.3;
+      const v=vs.find(v=>lang==='en'?/^en[-_]US/i.test(v.lang):/^ko/i.test(v.lang))||vs.find(v=>lang==='en'?/^en/i.test(v.lang):false); if(v) u.voice=v;
+      speechSynthesis.speak(u); }
+  }catch(e){} }, (delay||0)*1000);
+}
+/* say a thing's name the way the parent chose: Korean, Korean + English, or English only */
+function sayName(ko,delay,extraKo){
+  const en=enOf(ko);
+  if(engMode==='ko'||!en) return speakParts([[ko+(extraKo||''),'ko']],delay);
+  if(engMode==='en') return speakParts([[en[0].toUpperCase()+en.slice(1)+'!','en']],delay);
+  speakParts([[ko+(extraKo||''),'ko'],[en+'!','en']],delay);
+}
 function speak(text,delay){
   if(!soundOn || !window.speechSynthesis) return;
   setTimeout(()=>{ try{
@@ -1735,11 +1770,13 @@ function refreshNames(){
 }
 $('nameBtn').onclick=()=>{ $('nameBig').value=names.big; $('nameSmall').value=names.small;
   document.querySelectorAll('input[name="playMin"]').forEach(r=>r.checked=+r.value===limitMin);
+  document.querySelectorAll('input[name="engMode"]').forEach(r=>r.checked=r.value===engMode);
   $('played').textContent=`지금까지 논 시간: 약 ${Math.round(playSec/60)}분`; $('namePanel').hidden=false; };
 $('nameClose').onclick=()=>{ $('namePanel').hidden=true; };
 $('namePanel').addEventListener('click',e=>{ if(e.target.id==='namePanel') $('namePanel').hidden=true; });
 $('nameForm').addEventListener('submit',e=>{ e.preventDefault();
   names.big=$('nameBig').value.trim(); names.small=$('nameSmall').value.trim();
+  const em=document.querySelector('input[name="engMode"]:checked'); if(em){ engMode=em.value; try{ localStorage.setItem('engMode',engMode); }catch(_){} }
   const pm=document.querySelector('input[name="playMin"]:checked'); if(pm){ limitMin=+pm.value; warned=false; try{ localStorage.setItem('dinoPlayMin',String(limitMin)); }catch(_){} }
   try{ localStorage.setItem('dinoKidNames',JSON.stringify(names)); }catch(_){}
   $('namePanel').hidden=true; refreshNames(); });
@@ -1783,7 +1820,7 @@ function play(it){
     return; }
   const dur=roar(it.d.len);
   const hi=(names.big||names.small)?' '+[names.big,names.small].filter(Boolean).map(call).join(', ')+', 안녕!':'';
-  speak(it.d.name+hi, dur+0.05);
+  sayName(it.d.name,dur+0.05,hi);
 }
 function setFocus(i,sound){
   focus=i;
@@ -2569,17 +2606,19 @@ function discover(a){
   const t=clock.getElapsedTime(), d=a.d;
   ex.stamps.found.push(d.name); saveStamps();
   ex.target=a; a.hop=t;
-  const el=$('stageBanner'); $('bnStage').textContent='발견!'; $('bnTheme').textContent=d.name;
+  const el=$('stageBanner'); $('bnStage').textContent=engMode==='en'?'Found it!':'발견!'; $('bnTheme').textContent=d.name+(engMode!=='ko'&&enOf(d.name)?' · '+enOf(d.name):'');
   el.hidden=false; el.style.animation='none'; void el.offsetWidth; el.style.animation=''; clearTimeout(banner.t); banner.t=setTimeout(()=>{ el.hidden=true; },2400);
   confetti(new V3(kid.x,1.6,kid.z)); sfx('hatch');
   const dur=actorSound(a);
   const all=ex.stamps.found.length===exList.length;
-  speak(`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''), dur+0.1);
+  { const en=enOf(d.name);
+    if(engMode==='en'&&en) speakParts([[`Wow! You found ${aOrAn(en)}!`,'en']],dur+0.1);
+    else { const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''); speakParts([[ko,'ko'],engMode==='both'&&en?[`${en[0].toUpperCase()+en.slice(1)}!`,'en']:['','en']],dur+0.1); } }
   renderMode();
 }
 function arrive(a){
   ex.target=a; a.hop=clock.getElapsedTime();
-  if(isFound(a)){ actorSound(a); speak(a.d.name,0.6); }
+  if(isFound(a)){ actorSound(a); sayName(a.d.name,0.6); }
   renderMode();
 }
 function exNearestUnfound(){
@@ -2796,7 +2835,8 @@ function photoSubject(){
   return {t:w,l:d.name,dino:DINOS.includes(d)};
 }
 function updatePhotoBtn(){
-  const s=photoSubject(), key=s?s.t:'';
+  const s=photoSubject(), key=(s?s.t:'')+engMode;
+  { const en=s&&engMode!=='ko'?enOf(s.l):''; const b=$('enWord'); if(b.dataset.w!==en){ b.dataset.w=en; b.hidden=!en; b.innerHTML=en?`<span>🔊</span> ${en}`:''; } }
   if(key===updatePhotoBtn.k) return; updatePhotoBtn.k=key; photoSubj=s;
   $('photoBtn').hidden=!s; if(s) $('photoLbl').textContent=s.dino?'화석·복원 사진 보기':'진짜 사진 보기';
 }
@@ -2822,6 +2862,7 @@ async function showPhoto(){
   }catch(e){ fail(); }
 }
 $('photoBtn').addEventListener('click',showPhoto);
+$('enWord').addEventListener('click',()=>{ const w=$('enWord').dataset.w; if(w) speakParts([[w,'en']],0); });
 $('photoClose').onclick=()=>{ $('photoPanel').hidden=true; };
 $('photoPanel').addEventListener('click',e=>{ if(e.target.id==='photoPanel') $('photoPanel').hidden=true; });
 
@@ -2993,6 +3034,7 @@ function dexShow(i){
   $('dexTitle').textContent=d.name;
   $('dexBody').innerHTML=`<div class="dex-detail">
     <div class="chips" style="justify-content:flex-start">${di?`<span class="chip ${di[1]}">${di[0]}</span>`:''}${d.era?`<span class="chip era">${d.era}</span>`:''}</div>
+    ${engMode!=='ko'&&enOf(d.name)?`<button class="enword" type="button" data-w="${enOf(d.name)}"><span>🔊</span> ${enOf(d.name)}</button>`:''}
     <p>${d.fact}</p>
     <div class="dex-size">${d.sizeLabel||('몸길이 '+d.size)} <small style="font-family:var(--f-body);color:var(--muted);font-size:14px">${d.cmp&&d.cmp.trim()?d.cmp:cmpText(d.len)}</small></div>
     <div class="dex-btns">
@@ -3000,7 +3042,7 @@ function dexShow(i){
       <button class="btn primary" type="button" id="dexGo">만나러 가기</button>
       <button class="btn soft" type="button" id="dexBack">목록으로</button>
     </div></div>`;
-  speak(d.name,0);
+  sayName(d.name,0);
   $('dexPhoto').onclick=()=>{ const w=d.wiki||WIKI[d.name]; if(!w) return; photoSubj={t:w,l:d.name,dino:DINOS.includes(d)}; showPhoto(); };
   $('dexGo').onclick=()=>{ $('dexPanel').hidden=true; const a=ex.actors.filter(q=>q.d===d).sort((p,q)=>Math.hypot(p.wrap.position.x-kid.x,p.wrap.position.z-kid.z)-Math.hypot(q.wrap.position.x-kid.x,q.wrap.position.z-kid.z))[0];
     if(a){ ex.target=null; walkToDino(a); renderMode(); } };
@@ -3008,7 +3050,7 @@ function dexShow(i){
 }
 $('dexBtn').onclick=()=>{ if(!ex) return; dexList(); $('dexPanel').hidden=false; };
 $('dexClose').onclick=()=>{ $('dexPanel').hidden=true; };
-$('dexPanel').addEventListener('click',e=>{ if(e.target.id==='dexPanel'){ $('dexPanel').hidden=true; return; } const b=e.target.closest('.dex-item.found'); if(b) dexShow(+b.dataset.i); });
+$('dexPanel').addEventListener('click',e=>{ const ew=e.target.closest('.enword'); if(ew){ speakParts([[ew.dataset.w,'en']],0); return; } if(e.target.id==='dexPanel'){ $('dexPanel').hidden=true; return; } const b=e.target.closest('.dex-item.found'); if(b) dexShow(+b.dataset.i); });
 
 /* driving controls: steering wheel (drag or press a side), gas pedal (hold), arrow keys */
 {
@@ -3157,7 +3199,7 @@ function gameTap(cx,cy){
       if(kh){ let o=kh.object; while(o&&o!==kid.wrap&&o!==baby.wrap) o=o.parent; play(o===kid.wrap?kid:baby); return; } }
     const ah=ray.intersectObjects(ex.actors.map(a=>a.wrap),true)[0];
     if(ah){ let o=ah.object; while(o&&!o.userData.actor) o=o.parent; const a=o.userData.actor;
-      if(ex.target===a){ a.hop=clock.getElapsedTime(); actorSound(a); speak(a.d.name,0.6); } else { ex.target=null; walkToDino(a); renderMode(); } return; }
+      if(ex.target===a){ a.hop=clock.getElapsedTime(); actorSound(a); sayName(a.d.name,0.6); } else { ex.target=null; walkToDino(a); renderMode(); } return; }
     const gh=ray.intersectObject(ex.ground,false)[0];
     if(gh){ ex.target=null; exWalk(gh.point.x,gh.point.z); renderMode(); }
     return;

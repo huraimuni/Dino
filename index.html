@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#86c8ee">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="아기 공룡">
+<meta name="apple-mobile-web-app-title" content="딱알딱알">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -17,7 +17,7 @@ body{margin:0; font:14px/1.4 system-ui,-apple-system,sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>아기 공룡 친구들</title>
+<title>딱알딱알</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -311,7 +311,7 @@ body[data-mode="run"] #fact{display:none}
 
 <header class="top">
   <button class="btn" id="homeBtn" type="button" aria-label="박물관 고르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg><span class="lbl">홈</span></button>
-  <h1 id="appTitle">아기 박물관</h1>
+  <h1 id="appTitle">딱알딱알</h1>
   <nav class="modes" aria-label="놀이 고르기">
     <button class="mode" type="button" data-mode="explore" aria-pressed="false" aria-label="박물관 탐험">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5l6-2.2 6 2.2 6-2.2v13.4l-6 2.2-6-2.2-6 2.2z" style="fill:#cfe8b0"/><path d="M9 4.3v13.4M15 6.5v13.4"/><circle cx="17.6" cy="9.6" r="2.3" style="fill:#e2574c" stroke="none"/></svg>
@@ -2924,7 +2924,7 @@ function frame(){
 let park='lobby';
 function openLobby(sound){
   if(mode==='explore'&&ex) ex.kpos=[kid.x,kid.z,baby.x,baby.z];
-  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='아기 박물관'; syncKids();
+  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='딱알딱알'; syncKids();
   if(sound) speak('어디로 구경 갈까?',0.1);
 }
 function enterPark(id){

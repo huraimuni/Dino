@@ -214,7 +214,7 @@ body[data-mode="run"] #fact{display:none}
   .bed-in .moon{width:90px; height:90px} .zzz{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){ .zzz{animation:none} }
-#namePanel{position:fixed; inset:0; z-index:12; display:grid; place-items:center; background:rgba(25,18,35,.42);
+#namePanel,#fsHelp{position:fixed; inset:0; z-index:12; display:grid; place-items:center; background:rgba(25,18,35,.42);
   padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:16px}
 .name-card{background:var(--card); color:var(--ink); border-radius:26px; box-shadow:var(--shadow); padding:20px;
   width:100%; max-width:360px; display:flex; flex-direction:column; gap:8px; -webkit-user-select:text; user-select:text}
@@ -261,7 +261,7 @@ body[data-mode="run"] #fact{display:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg>
       <span class="lbl">처음으로</span>
     </button>
-    <button class="btn" id="fsBtn" type="button" aria-label="전체화면" hidden>
+    <button class="btn" id="fsBtn" type="button" aria-label="전체화면">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
       <span class="lbl" id="fsLbl">전체화면</span>
     </button>
@@ -332,6 +332,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
+    <p class="played">버전 13</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -346,6 +347,14 @@ body[data-mode="run"] #fact{display:none}
     <h2 id="bedTitle">공룡 친구들이 <span style="white-space:nowrap">코~ 잘</span> 시간이에요</h2>
     <p>오늘도 재미있었어요! 내일 또 만나요.</p>
     <button class="hold" id="moreBtn" type="button"><i id="holdFill"></i><span>꾹 누르고 있으면 5분 더 놀기 (어른용)</span></button>
+  </div>
+</div>
+
+<div id="fsHelp" hidden>
+  <div class="name-card" role="dialog" aria-labelledby="fsHelpTitle">
+    <h3 id="fsHelpTitle">전체화면으로 보려면</h3>
+    <p id="fsHelpText"></p>
+    <div class="name-btns"><button type="button" class="btn primary" id="fsHelpClose">알겠어요</button></div>
   </div>
 </div>
 
@@ -959,18 +968,32 @@ window.focusKid=b=>setFocus(b?-3:-2,false);
 $('allBtn').onclick=()=>setFocus(-1);
 {
   const de=document.documentElement, fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
-  if(document.fullscreenEnabled||document.webkitFullscreenEnabled){
-    const b=$('fsBtn'); b.hidden=false;
-    b.onclick=async()=>{
-      try{
-        if(fsEl()){ (document.exitFullscreen||document.webkitExitFullscreen).call(document); return; }
-        await (de.requestFullscreen? de.requestFullscreen({navigationUI:'hide'}) : de.webkitRequestFullscreen());
-        try{ await screen.orientation.lock('landscape'); }catch(_){}
-      }catch(e){}
-    };
-    const sync=()=>{ const on=!!fsEl(); b.classList.toggle('on',on); $('fsLbl').textContent=on?'작게':'전체화면'; b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면'); };
-    document.addEventListener('fullscreenchange',sync); document.addEventListener('webkitfullscreenchange',sync);
-  }
+  const b=$('fsBtn'), ua=navigator.userAgent;
+  const installed=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
+  if(installed) b.hidden=true;
+  const help=()=>{
+    const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    let t;
+    if(/KAKAOTALK/i.test(ua)) t='카카오톡 안에서는 전체화면이 안 돼요. 화면 구석의 ⋮ 메뉴에서 "다른 브라우저로 열기"를 누른 다음, 그 브라우저에서 "홈 화면에 추가"를 해 주세요.';
+    else if(/NAVER|Instagram|FBAN|FBAV|Line\//i.test(ua)) t='이 앱 안에서는 전체화면이 안 돼요. 메뉴에서 "다른 브라우저로 열기"를 누른 다음, "홈 화면에 추가"를 해 주세요.';
+    else if(ios) t='아이폰과 아이패드는 웹페이지 전체화면을 지원하지 않아요. 사파리 아래쪽 공유 버튼(네모에 화살표)을 누르고 "홈 화면에 추가"를 누르세요. 홈 화면에 생긴 공룡 아이콘으로 열면 전체화면이 돼요.';
+    else t='이 브라우저는 버튼으로 전체화면이 안 돼요. 브라우저 메뉴(⋮)에서 "홈 화면에 추가" 또는 "앱 설치"를 누르세요. 홈 화면에 생긴 공룡 아이콘으로 열면 항상 전체화면으로 열려요.';
+    $('fsHelpText').textContent=t; $('fsHelp').hidden=false;
+  };
+  $('fsHelpClose').onclick=()=>{ $('fsHelp').hidden=true; };
+  $('fsHelp').addEventListener('click',e=>{ if(e.target.id==='fsHelp') $('fsHelp').hidden=true; });
+  b.onclick=async()=>{
+    if(fsEl()){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(_){} return; }
+    try{
+      if(de.requestFullscreen) await de.requestFullscreen({navigationUI:'hide'});
+      else if(de.webkitRequestFullscreen) de.webkitRequestFullscreen();
+    }catch(_){}
+    await new Promise(r=>setTimeout(r,450));
+    if(fsEl()){ try{ await screen.orientation.lock('landscape'); }catch(_){} }
+    else help();
+  };
+  const sync=()=>{ const on=!!fsEl(); b.classList.toggle('on',on); $('fsLbl').textContent=on?'작게':'전체화면'; b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면'); };
+  document.addEventListener('fullscreenchange',sync); document.addEventListener('webkitfullscreenchange',sync);
 }
 $('soundBtn').onclick=e=>{ soundOn=!soundOn; e.currentTarget.setAttribute('aria-pressed',soundOn); if(!soundOn && window.speechSynthesis) speechSynthesis.cancel(); };
 

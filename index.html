@@ -1486,7 +1486,7 @@ function frame(){
     const px=Math.abs(tv.y-bv.y)*H/2, on=!it.d.kid && dinoItems[focus]===it;
     const show=tv.z<1 && tv.x>-1.1 && tv.x<1.1 && tv.y<1 && tv.y>-1 && (px>30||on||(it.d.kid&&focus!==-1));
     if(el.hidden===show) el.hidden=!show;
-    if(show){ el.style.transform=`translate(${(tv.x+1)/2*W}px,${(1-tv.y)/2*H}px) translate(-50%,-110%)`; el.classList.toggle('on',on||(it.d.kid&&focus===(it.d.baby?-3:-2))); }
+    if(show){ el.style.transform=`translate(${(tv.x+1)/2*W}px,${(1-tv.y)/2*H}px) translate(-50%,-110%)`; el.classList.toggle('on',!!(on||(it.d.kid&&focus===(it.d.baby?-3:-2)))); }
   });
   requestAnimationFrame(frame);
 }

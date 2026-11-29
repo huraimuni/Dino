@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#86c8ee">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="딱알 탐험">
+<meta name="apple-mobile-web-app-title" content="딱알 영어">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -17,7 +17,7 @@ body{margin:0; font:14px/1.4 system-ui,-apple-system,sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>딱알 탐험</title>
+<title>딱알 영어 탐험</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
@@ -207,24 +207,27 @@ body[data-mode="eggs"] .nav{visibility:hidden}
 .stg.cur{background:var(--accent); color:var(--accent-ink); box-shadow:none} .stg.cur small{color:var(--accent-ink)}
 .stg:disabled{opacity:.35; cursor:default}
 .stg:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
-#lobby{position:fixed; inset:0; z-index:2; overflow-y:auto; background:linear-gradient(#9fd8f5,#e9f7ff 60%,#d9f0c8);
+#lobby{position:fixed; inset:0; z-index:2; overflow-y:auto; box-sizing:border-box; background:linear-gradient(#9fd8f5,#e9f7ff 60%,#d9f0c8);
   padding-top:calc(env(safe-area-inset-top,0px) + 78px); padding-bottom:calc(env(safe-area-inset-bottom,0px) + 20px);
   padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
-.lobby-in{max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:14px}
+.lobby-in{max-width:1200px; height:100%; margin:0 auto; display:flex; flex-direction:column; gap:10px}
+.lobby-title small{font-family:'Jua',var(--f-display); font-size:.62em; color:#5f5470; margin-left:6px}
 .lobby-title{margin:0; text-align:center; font-family:var(--f-display); font-weight:400; color:#33293d; font-size:clamp(26px,5vw,38px)}
-.halls{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.halls{flex:1; min-height:0; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); gap:12px}
 .hall{position:relative; border:none; border-radius:28px; background:var(--hc); color:#33293d; cursor:pointer;
-  padding:16px 10px 14px; display:flex; flex-direction:column; align-items:center; gap:6px; box-shadow:0 6px 0 rgba(40,30,60,.12), 0 10px 24px rgba(40,30,60,.12)}
-.hall svg{width:min(120px,22vw); height:min(120px,22vw)}
-.hall b{font-family:var(--f-display); font-weight:400; font-size:clamp(18px,3.4vw,26px)}
+  padding:8px 6px; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; box-shadow:0 6px 0 rgba(40,30,60,.12), 0 10px 24px rgba(40,30,60,.12)}
+.hall svg{width:auto; height:min(110px,16vh,13vw); aspect-ratio:1; flex:none}
+.hall small{font-family:'Jua',var(--f-display); font-size:clamp(11px,1.5vw,15px); color:#5f5470; line-height:1.1; text-align:center}
+.hall.game{box-shadow:0 6px 0 rgba(40,30,60,.12), 0 10px 24px rgba(40,30,60,.12), inset 0 0 0 3px rgba(255,255,255,.75)}
+.hall b{font-family:var(--f-display); font-weight:400; font-size:clamp(15px,2.2vw,24px); line-height:1.15; text-align:center; word-break:keep-all}
 .hall i{position:absolute; top:10px; right:10px; font-style:normal; font-family:var(--f-display); font-size:12px; background:#ffffff; color:#7a6f86; padding:2px 8px; border-radius:999px}
 .hall.soon svg{opacity:.75}
 .hall:active{transform:translateY(3px); box-shadow:0 3px 0 rgba(40,30,60,.12)}
 .hall:focus-visible{outline:3px solid #ff8a4c; outline-offset:3px}
 .hall.wiggle{animation:wiggle .5s}
 @keyframes wiggle{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
-@media (max-width:560px){ .halls{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (orientation:landscape) and (max-height:520px){ #lobby{padding-top:calc(env(safe-area-inset-top,0px) + 56px)} .halls{gap:10px} .hall{padding:8px 6px; border-radius:22px} .hall svg{width:64px; height:64px} .lobby-title{font-size:22px} }
+@media (orientation:portrait){ .halls{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px} .hall svg{height:min(90px,9vh,22vw)} .hall b{font-size:clamp(15px,4.2vw,22px)} .hall small{font-size:clamp(11px,3vw,14px)} }
+@media (orientation:landscape) and (max-height:520px){ #lobby{padding-top:calc(env(safe-area-inset-top,0px) + 56px)} .halls{gap:10px} .hall{padding:4px; border-radius:20px} .hall svg{height:min(64px,15vh)} .lobby-title{font-size:20px} .hall b{font-size:15px} .hall small{font-size:11px} .hall i{top:5px; right:5px; font-size:10px; padding:1px 6px} }
 body[data-park="lobby"] .modes, body[data-park="lobby"] .card, body[data-park="lobby"] #homeBtn, body[data-park="lobby"] #minimap, body[data-park="lobby"] .tag, body[data-park="lobby"] #stageBanner{display:none!important}
 body:not([data-park="dino"]) .mode:not([data-mode="explore"]){display:none}
 body:not([data-park="zoo"]):not([data-park="farm"]) .food[data-food="fruit"]{display:none}
@@ -426,7 +429,7 @@ body[data-mode="run"] #fact{display:none}
 
 <header class="top">
   <button class="btn" id="homeBtn" type="button" aria-label="박물관 고르기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg><span class="lbl">홈</span></button>
-  <h1 id="appTitle">딱알 탐험</h1>
+  <h1 id="appTitle">딱알 영어 탐험</h1>
   <nav class="modes" aria-label="놀이 고르기">
     <button class="mode" type="button" data-mode="explore" aria-pressed="false" aria-label="박물관 탐험">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 6.5l6-2.2 6 2.2 6-2.2v13.4l-6 2.2-6-2.2-6 2.2z" style="fill:#cfe8b0"/><path d="M9 4.3v13.4M15 6.5v13.4"/><circle cx="17.6" cy="9.6" r="2.3" style="fill:#e2574c" stroke="none"/></svg>
@@ -538,6 +541,11 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="engMode" value="both"><span>한국어 + 영어</span></label>
       <label><input type="radio" name="engMode" value="en"><span>영어만</span></label>
     </div>
+    <label>영어 반복 듣기</label>
+    <div class="seg" role="radiogroup" aria-label="영어 반복 듣기">
+      <label><input type="radio" name="engRep" value="3"><span>여러 번 (추천)</span></label>
+      <label><input type="radio" name="engRep" value="1"><span>한 번만</span></label>
+    </div>
     <label>목소리 확인</label>
     <div class="seg"><button type="button" class="btn soft" id="vTestKo">🔊 한국어 듣기</button><button type="button" class="btn soft" id="vTestEn">🔊 English</button></div>
     <p class="played" id="vInfo"></p>
@@ -549,7 +557,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 42</p>
+    <p class="played">버전 43</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -605,18 +613,22 @@ body[data-mode="run"] #fact{display:none}
 
 <div id="lobby" hidden>
   <div class="lobby-in">
-    <h2 class="lobby-title">어디로 구경 갈까?</h2>
+    <h2 class="lobby-title">어디로 갈까? <small>Where shall we go?</small></h2>
     <div class="halls">
-      <button class="hall" type="button" data-park="dino" style="--hc:#c4e6a8"><svg viewBox="0 0 64 64"><path d="M13 49c4.3-2.7 7-7.4 7-14.3 0-8.8 5.9-14.9 14.4-14.9h6.9c5.3 0 9 3.7 9 8.3s-3.2 6.9-7.5 6.9H40c-.5 8-4.3 13-10.7 15.5l2.7 6.7h-6.4l-2.4-5.6-6.1 1.3z" fill="#5fae5a"/><circle cx="43" cy="26.7" r="2.6" fill="#22202a"/><circle cx="44" cy="25.7" r=".9" fill="#fff"/></svg><b>공룡 박물관</b></button>
-      <button class="hall" type="button" data-park="zoo" style="--hc:#ffe2a6"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#d9822b"/><circle cx="32" cy="34" r="15" fill="#f2c26b"/><circle cx="26.5" cy="31" r="2.4" fill="#22202a"/><circle cx="37.5" cy="31" r="2.4" fill="#22202a"/><ellipse cx="32" cy="38.5" rx="3.4" ry="2.4" fill="#7a4a2a"/><circle cx="18" cy="18" r="5" fill="#f2c26b"/><circle cx="46" cy="18" r="5" fill="#f2c26b"/></svg><b>사파리</b></button>
-      <button class="hall" type="button" data-park="car" style="--hc:#c3e0f7"><svg viewBox="0 0 64 64"><path d="M18 31l6-10h16l7 10z" fill="#e2574c"/><rect x="7" y="30" width="50" height="15" rx="6" fill="#e2574c"/><rect x="25" y="23" width="14" height="7" rx="2" fill="#d6eefa"/><circle cx="19" cy="46" r="6" fill="#33293d"/><circle cx="45" cy="46" r="6" fill="#33293d"/><circle cx="19" cy="46" r="2.2" fill="#c9c3d0"/><circle cx="45" cy="46" r="2.2" fill="#c9c3d0"/></svg><b>자동차 마을</b></button>
-      <button class="hall" type="button" data-park="toy" style="--hc:#ffd6e0"><svg viewBox="0 0 64 64"><circle cx="20" cy="17" r="7" fill="#b07a4f"/><circle cx="44" cy="17" r="7" fill="#b07a4f"/><circle cx="32" cy="49" r="13" fill="#c48a5a"/><circle cx="32" cy="27" r="14" fill="#c48a5a"/><ellipse cx="32" cy="31.5" rx="6" ry="4.5" fill="#efd3b0"/><circle cx="27" cy="24.5" r="2" fill="#22202a"/><circle cx="37" cy="24.5" r="2" fill="#22202a"/><path d="M26 45l6 4 6-4-6 9z" fill="#e2574c"/></svg><b>인형 가게</b></button>
-      <button class="hall" type="button" data-park="world" style="--hc:#cfdcff"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#6fb7e6"/><path d="M17 20c6 2 8 8 4 12s2 10 6 12M41 13c-2 6 6 8 10 6M37 40c4-2 10 0 12 4" stroke="#5fae5a" stroke-width="6" stroke-linecap="round" fill="none"/></svg><b>세계 여행</b></button>
-      <button class="hall" type="button" data-park="plane" style="--hc:#d9f1ff"><svg viewBox="0 0 64 64"><g transform="rotate(-25 32 32)"><path d="M8 34h46c4 0 6-2 6-3s-2-3-6-3H8l-2 3z" fill="#7aa7d9"/><path d="M26 30l10-16h5l-4 16zM26 34l10 16h5l-4-16zM10 30l-3-8h4l5 8z" fill="#5b8cc4"/></g></svg><b>비행기 공항</b></button>
-      <button class="hall" type="button" data-park="sea" style="--hc:#bfe6fb"><svg viewBox="0 0 64 64"><path d="M8 32c8-12 26-14 36-4l10-8v24l-10-8C34 46 16 44 8 32z" fill="#f2852e"/><path d="M22 22c2 6 2 14 0 20M32 22c2 6 2 14 0 20" stroke="#fff" stroke-width="4" fill="none"/><circle cx="14" cy="30" r="2.6" fill="#22202a"/><circle cx="50" cy="12" r="3" fill="none" stroke="#5fb7e6" stroke-width="2"/><circle cx="56" cy="20" r="2" fill="none" stroke="#5fb7e6" stroke-width="2"/></svg><b>바닷속 다이빙</b></button>
-      <button class="hall" type="button" data-park="farm" style="--hc:#d8f0c0"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="22" ry="18" fill="#f7f5f0"/><ellipse cx="24" cy="30" rx="6" ry="5" fill="#2a2622"/><ellipse cx="42" cy="42" rx="5" ry="4" fill="#2a2622"/><ellipse cx="32" cy="46" rx="11" ry="7" fill="#f6b3c2"/><circle cx="28" cy="46" r="1.8" fill="#c9687c"/><circle cx="36" cy="46" r="1.8" fill="#c9687c"/><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="40" cy="34" r="2.4" fill="#22202a"/><path d="M14 22l-4-8M50 22l4-8" stroke="#e9e2d6" stroke-width="4" stroke-linecap="round"/></svg><b>동물 농장</b></button>
-      <button class="hall" type="button" data-park="space" style="--hc:#d3cdf5"><svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="15" fill="#ecd29a"/><ellipse cx="30" cy="34" rx="26" ry="7" fill="none" stroke="#b48ce0" stroke-width="4" transform="rotate(-18 30 34)"/><circle cx="52" cy="12" r="2" fill="#f5c02e"/><circle cx="10" cy="14" r="1.6" fill="#f5c02e"/><circle cx="56" cy="50" r="1.6" fill="#f5c02e"/></svg><b>우주 탐험</b></button>
-      <button class="hall" type="button" data-park="bug" style="--hc:#ffe9b8"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="17" fill="#e2463a"/><path d="M32 19v34" stroke="#22202a" stroke-width="2.5"/><circle cx="32" cy="18" r="8" fill="#22202a"/><circle cx="24" cy="32" r="3.4" fill="#22202a"/><circle cx="40" cy="32" r="3.4" fill="#22202a"/><circle cx="25" cy="44" r="3" fill="#22202a"/><circle cx="39" cy="44" r="3" fill="#22202a"/><path d="M28 12l-4-6M36 12l4-6" stroke="#22202a" stroke-width="2.5" stroke-linecap="round"/></svg><b>곤충 숲</b></button>
+      <button class="hall" type="button" data-park="dino" style="--hc:#c4e6a8"><svg viewBox="0 0 64 64"><path d="M13 49c4.3-2.7 7-7.4 7-14.3 0-8.8 5.9-14.9 14.4-14.9h6.9c5.3 0 9 3.7 9 8.3s-3.2 6.9-7.5 6.9H40c-.5 8-4.3 13-10.7 15.5l2.7 6.7h-6.4l-2.4-5.6-6.1 1.3z" fill="#5fae5a"/><circle cx="43" cy="26.7" r="2.6" fill="#22202a"/><circle cx="44" cy="25.7" r=".9" fill="#fff"/></svg><b>공룡 박물관</b><small>Dinosaur Museum</small></button>
+      <button class="hall" type="button" data-park="zoo" style="--hc:#ffe2a6"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#d9822b"/><circle cx="32" cy="34" r="15" fill="#f2c26b"/><circle cx="26.5" cy="31" r="2.4" fill="#22202a"/><circle cx="37.5" cy="31" r="2.4" fill="#22202a"/><ellipse cx="32" cy="38.5" rx="3.4" ry="2.4" fill="#7a4a2a"/><circle cx="18" cy="18" r="5" fill="#f2c26b"/><circle cx="46" cy="18" r="5" fill="#f2c26b"/></svg><b>사파리</b><small>Safari</small></button>
+      <button class="hall" type="button" data-park="car" style="--hc:#c3e0f7"><svg viewBox="0 0 64 64"><path d="M18 31l6-10h16l7 10z" fill="#e2574c"/><rect x="7" y="30" width="50" height="15" rx="6" fill="#e2574c"/><rect x="25" y="23" width="14" height="7" rx="2" fill="#d6eefa"/><circle cx="19" cy="46" r="6" fill="#33293d"/><circle cx="45" cy="46" r="6" fill="#33293d"/><circle cx="19" cy="46" r="2.2" fill="#c9c3d0"/><circle cx="45" cy="46" r="2.2" fill="#c9c3d0"/></svg><b>자동차 마을</b><small>Car Town</small></button>
+      <button class="hall" type="button" data-park="toy" style="--hc:#ffd6e0"><svg viewBox="0 0 64 64"><circle cx="20" cy="17" r="7" fill="#b07a4f"/><circle cx="44" cy="17" r="7" fill="#b07a4f"/><circle cx="32" cy="49" r="13" fill="#c48a5a"/><circle cx="32" cy="27" r="14" fill="#c48a5a"/><ellipse cx="32" cy="31.5" rx="6" ry="4.5" fill="#efd3b0"/><circle cx="27" cy="24.5" r="2" fill="#22202a"/><circle cx="37" cy="24.5" r="2" fill="#22202a"/><path d="M26 45l6 4 6-4-6 9z" fill="#e2574c"/></svg><b>인형 가게</b><small>Toy Shop</small></button>
+      <button class="hall" type="button" data-park="world" style="--hc:#cfdcff"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#6fb7e6"/><path d="M17 20c6 2 8 8 4 12s2 10 6 12M41 13c-2 6 6 8 10 6M37 40c4-2 10 0 12 4" stroke="#5fae5a" stroke-width="6" stroke-linecap="round" fill="none"/></svg><b>세계 여행</b><small>World Trip</small></button>
+      <button class="hall" type="button" data-park="plane" style="--hc:#d9f1ff"><svg viewBox="0 0 64 64"><g transform="rotate(-25 32 32)"><path d="M8 34h46c4 0 6-2 6-3s-2-3-6-3H8l-2 3z" fill="#7aa7d9"/><path d="M26 30l10-16h5l-4 16zM26 34l10 16h5l-4-16zM10 30l-3-8h4l5 8z" fill="#5b8cc4"/></g></svg><b>비행기 공항</b><small>Airport</small></button>
+      <button class="hall" type="button" data-park="sea" style="--hc:#bfe6fb"><svg viewBox="0 0 64 64"><path d="M8 32c8-12 26-14 36-4l10-8v24l-10-8C34 46 16 44 8 32z" fill="#f2852e"/><path d="M22 22c2 6 2 14 0 20M32 22c2 6 2 14 0 20" stroke="#fff" stroke-width="4" fill="none"/><circle cx="14" cy="30" r="2.6" fill="#22202a"/><circle cx="50" cy="12" r="3" fill="none" stroke="#5fb7e6" stroke-width="2"/><circle cx="56" cy="20" r="2" fill="none" stroke="#5fb7e6" stroke-width="2"/></svg><b>바닷속 다이빙</b><small>Under the Sea</small></button>
+      <button class="hall" type="button" data-park="farm" style="--hc:#d8f0c0"><svg viewBox="0 0 64 64"><ellipse cx="32" cy="36" rx="22" ry="18" fill="#f7f5f0"/><ellipse cx="24" cy="30" rx="6" ry="5" fill="#2a2622"/><ellipse cx="42" cy="42" rx="5" ry="4" fill="#2a2622"/><ellipse cx="32" cy="46" rx="11" ry="7" fill="#f6b3c2"/><circle cx="28" cy="46" r="1.8" fill="#c9687c"/><circle cx="36" cy="46" r="1.8" fill="#c9687c"/><circle cx="25" cy="34" r="2.4" fill="#fff"/><circle cx="40" cy="34" r="2.4" fill="#22202a"/><path d="M14 22l-4-8M50 22l4-8" stroke="#e9e2d6" stroke-width="4" stroke-linecap="round"/></svg><b>동물 농장</b><small>Animal Farm</small></button>
+      <button class="hall" type="button" data-park="space" style="--hc:#d3cdf5"><svg viewBox="0 0 64 64"><circle cx="30" cy="34" r="15" fill="#ecd29a"/><ellipse cx="30" cy="34" rx="26" ry="7" fill="none" stroke="#b48ce0" stroke-width="4" transform="rotate(-18 30 34)"/><circle cx="52" cy="12" r="2" fill="#f5c02e"/><circle cx="10" cy="14" r="1.6" fill="#f5c02e"/><circle cx="56" cy="50" r="1.6" fill="#f5c02e"/></svg><b>우주 탐험</b><small>Space</small></button>
+      <button class="hall" type="button" data-park="bug" style="--hc:#ffe9b8"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="17" fill="#e2463a"/><path d="M32 19v34" stroke="#22202a" stroke-width="2.5"/><circle cx="32" cy="18" r="8" fill="#22202a"/><circle cx="24" cy="32" r="3.4" fill="#22202a"/><circle cx="40" cy="32" r="3.4" fill="#22202a"/><circle cx="25" cy="44" r="3" fill="#22202a"/><circle cx="39" cy="44" r="3" fill="#22202a"/><path d="M28 12l-4-6M36 12l4-6" stroke="#22202a" stroke-width="2.5" stroke-linecap="round"/></svg><b>곤충 숲</b><small>Bug Forest</small></button>
+      <button class="hall game" type="button" data-park="dino" data-go="eggs" style="--hc:#fff1c4"><svg viewBox="0 0 24 24" fill="none" stroke="#5a4a2a" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.5c4 0 7.2 6.3 7.2 11.2a7.2 7.2 0 0 1-14.4 0C4.8 8.8 8 2.5 12 2.5z" fill="#f6e3a6"/><path d="M6.8 12.5l2.6 2 2-2.6 2.2 2.6 2.6-2"/></svg><b>알 깨기</b><small>Hatch the Eggs</small><i>놀이</i></button>
+      <button class="hall game" type="button" data-park="dino" data-go="run" style="--hc:#d5f2c6"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18.5c1.6-1 2.6-2.8 2.6-5.4 0-3.3 2.2-5.6 5.4-5.6h2.6c2 0 3.4 1.4 3.4 3.1s-1.2 2.6-2.8 2.6H15c-.2 3-1.6 4.9-4 5.8l1 2.5H9.6l-.9-2.1-2.3.5z" fill="#7fc06a"/><circle cx="16.2" cy="10" r="1" fill="#1e2a38"/><path d="M1.5 9h3M1 12.5h3.5M2 16h2.5" stroke="#5a7a4a" stroke-width="1.6" stroke-linecap="round"/></svg><b>다이노 런</b><small>Dino Run</small><i>놀이</i></button>
+      <button class="hall game" type="button" data-park="dino" data-go="feed" style="--hc:#ffe0c9"><svg viewBox="0 0 24 24" fill="none"><ellipse cx="9.5" cy="9.5" rx="7" ry="5.8" transform="rotate(-40 9.5 9.5)" fill="#c9703f"/><path d="M13.5 13.5l5 5" stroke="#f4ead8" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="17.6" r="2" fill="#f4ead8"/><circle cx="17.6" cy="20" r="2" fill="#f4ead8"/></svg><b>밥 주기</b><small>Feed the Dinos</small><i>놀이</i></button>
+      <button class="hall game" type="button" data-park="dino" data-go="parade" style="--hc:#e3dcfb"><svg viewBox="0 0 24 24" fill="none" stroke="#4a3f6a" stroke-width="1.8" stroke-linejoin="round"><path d="M3 5.5h6.5A2.5 2.5 0 0 1 12 8v12a2 2 0 0 0-2-2H3zM21 5.5h-6.5A2.5 2.5 0 0 0 12 8v12a2 2 0 0 1 2-2h7z" fill="#fff"/></svg><b>공룡 줄서기</b><small>Dino Parade</small><i>놀이</i></button>
     </div>
   </div>
 </div>
@@ -1937,7 +1949,7 @@ const aOrAn=w=>/^[aeiou]/i.test(w)&&!/^(the |uni)/i.test(w)?'an '+w:(/^the /i.te
 function speakParts(parts,delay){
   if(!soundOn || !window.speechSynthesis) return;
   const go=()=>{ try{
-    speechSynthesis.cancel();
+    seqId++; speechSynthesis.cancel();
     const vs=speechSynthesis.getVoices();
     const hold=subHold; subHold=false; const real=parts.filter(q=>q[0]);
     real.forEach(([text,lang],qi)=>{
@@ -2001,7 +2013,7 @@ function subKaraoke(u,text){
 /* tap the big English words to hear them again slowly, then the child repeats */
 function subReplay(){
   const el=$('subtitle'); const en=el.dataset.en; if(!en||!soundOn||!window.speechSynthesis) return;
-  speechSynthesis.cancel(); el.classList.remove('echo'); clearTimeout(subT);
+  seqId++; speechSynthesis.cancel(); el.classList.remove('echo'); clearTimeout(subT);
   const u=new SpeechSynthesisUtterance(en); u.lang='en-US'; u.rate=0.6; u.pitch=1.3;
   const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang)); if(v) u.voice=v;
   subKaraoke(u,en);
@@ -2030,7 +2042,7 @@ function sayPh(key,delay,koOverride){
 function speak(text,delay){
   if(!soundOn || !window.speechSynthesis) return;
   const go=()=>{ try{
-    speechSynthesis.cancel();
+    seqId++; speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=0.9; u.pitch=1.3;
     const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)); if(v) u.voice=v;
     speechSynthesis.speak(u);
@@ -2054,6 +2066,7 @@ function refreshNames(){
 $('nameBtn').onclick=()=>{ $('nameBig').value=names.big; $('nameSmall').value=names.small;
   document.querySelectorAll('input[name="playMin"]').forEach(r=>r.checked=+r.value===limitMin);
   document.querySelectorAll('input[name="engMode"]').forEach(r=>r.checked=r.value===engMode);
+  document.querySelectorAll('input[name="engRep"]').forEach(r=>r.checked=+r.value===engRep);
   showVoiceInfo(); xDraft=JSON.parse(JSON.stringify(extraKids)); xRender();
   $('played').textContent=`지금까지 논 시간: 약 ${Math.round(playSec/60)}분`; $('namePanel').hidden=false; };
 $('nameClose').onclick=()=>{ $('namePanel').hidden=true; };
@@ -2063,6 +2076,7 @@ $('nameForm').addEventListener('submit',e=>{ e.preventDefault();
   const xNew=xDraft.filter(k=>k.name||k.age).map(k=>({name:k.name||'친구',age:k.age||3,look:k.look||'boy',color:k.color||'#2f7bd0'}));
   if(JSON.stringify(xNew)!==JSON.stringify(extraKids)){ try{ localStorage.setItem('extraKids',JSON.stringify(xNew)); }catch(_){} setTimeout(()=>location.reload(),300); }
   const em=document.querySelector('input[name="engMode"]:checked'); if(em){ engMode=em.value; try{ localStorage.setItem('engMode',engMode); }catch(_){} }
+  const er=document.querySelector('input[name="engRep"]:checked'); if(er){ engRep=+er.value; try{ localStorage.setItem('engRep',engRep); }catch(_){} }
   const pm=document.querySelector('input[name="playMin"]:checked'); if(pm){ limitMin=+pm.value; warned=false; try{ localStorage.setItem('dinoPlayMin',String(limitMin)); }catch(_){} }
   try{ localStorage.setItem('dinoKidNames',JSON.stringify(names)); }catch(_){}
   $('namePanel').hidden=true; refreshNames(); });
@@ -2227,6 +2241,7 @@ function makeActor(d,size,pos,byLen){
   const a={actT:-1,d,P,wrap,inner,s,phase:rnd()*6,blinkAt:1,hop:-1,chomp:-1,shake:-1,popT:clock.getElapsedTime(),outT:-1,baseY:pos.y};
   wrap.userData.actor=a; actors.push(a); return a;
 }
+function actorMove(a,k){ if(a&&k) a.mv={k,t0:clock.getElapsedTime(),dur:k==='drive'?2.4:2.2}; }
 function removeActor(a){
   scene.remove(a.wrap); const i=actors.indexOf(a); if(i>=0) actors.splice(i,1);
   a.wrap.traverse(m=>{ if(m.isMesh && !SHARED.has(m.geometry)) m.geometry.dispose(); });
@@ -2850,6 +2865,112 @@ const ACT_LBL={launch:'🚀 발사!',hover:'🚁 날아올라!',beam:'🛸 삐�
 const ACT_SAY={launch:['3, 2, 1, 발사! 슝~','3, 2, 1, blast off!'],hover:['붕~ 하늘로 떠올라요!','Up, up and away!'],beam:['삐용삐용! 외계인 친구가 인사해요!','Beep beep! Hello, friend!'],
   rise:['둥실둥실 하늘 높이!','Up we go!'],spray:['쏴아~ 물을 뿌려요!','Splash!'],smoke:['칙칙폭폭!','Choo choo!'],spin:['빙글빙글!','Round and round!'],dig:['영차! 땅을 파요!','Dig, dig, dig!'],
   spout:['푸우~ 물을 뿜어요!','Whoosh!'],leap:['점프!','Jump!'],zoom:['슝~ 날아가요!','Zoom!'],jet:['부웅~ 엔진 소리!','Vroom!']};
+/* ---------- what each creature or thing is doing, in English ---------- */
+const VB={walk:['walking','걸어가요','워킹','walk'],run:['running','달려요','러닝','walk'],runfast:['running very fast','아주 빨리 달려요','러닝 베리 패스트','walk'],
+  roar:['roaring','어흥 소리쳐요','로어링','roar'],eat:['eating','냠냠 먹어요','이팅','eat'],grass:['eating grass','풀을 먹어요','이팅 그래스','eat'],leaves:['eating leaves','나뭇잎을 먹어요','이팅 리브즈','eat'],
+  banana:['eating a banana','바나나를 먹어요','이팅 어 버내너','eat'],carrot:['eating a carrot','당근을 먹어요','이팅 어 캐럿','eat'],drink:['drinking water','물을 마셔요','드링킹 워터','eat'],
+  sleep:['sleeping','쿨쿨 자요','슬리핑','rest'],rest:['resting','쉬고 있어요','레스팅','rest'],fly:['flying','하늘을 날아요','플라잉','float'],fly2:['flying high','높이 날아요','플라잉 하이','float'],
+  swim:['swimming','헤엄쳐요','스위밍','float'],dive:['diving','풍덩 잠수해요','다이빙','float'],jump:['jumping','껑충 뛰어요','점핑','hop'],hop:['hopping','깡충깡충 뛰어요','하핑','hop'],
+  climb:['climbing','기어올라요','클라이밍','hop'],dig:['digging','땅을 파요','디깅','eat'],splash:['splashing','첨벙첨벙해요','스플래싱','wiggle'],stomp:['stomping','쿵쿵 걸어요','스톰핑','stomp'],
+  wag:['wagging its tail','꼬리를 흔들어요','왜깅 잇츠 테일','wiggle'],flap:['flapping its wings','날개를 파닥여요','플래핑 잇츠 윙즈','hop'],look:['looking around','두리번거려요','루킹 어라운드','look'],
+  play:['playing','신나게 놀아요','플레잉','hop'],smile:['smiling','방긋 웃어요','스마일링','wiggle'],wave:['waving hello','안녕 하고 인사해요','웨이빙 헬로','wiggle'],roll:['rolling','데굴데굴 굴러요','롤링','spin'],
+  crawl:['crawling','기어가요','크롤링','walk'],spin:['spinning','빙글빙글 돌아요','스피닝','spin'],glow:['glowing','반짝반짝 빛나요','글로잉','glow'],shine:['shining','환하게 빛나요','샤이닝','glow'],
+  twinkle:['twinkling','반짝반짝 빛나요','트윙클링','glow'],sing:['singing','노래해요','싱잉','wiggle'],buzz:['buzzing','윙윙거려요','버징','float'],hide:['hiding','쏙 숨어요','하이딩','look'],
+  tall:['standing tall','우뚝 서 있어요','스탠딩 톨','glow'],neck:['stretching its neck','목을 쭉 뻗어요','스트레칭 잇츠 넥','roar'],spray:['spraying water','물을 뿌려요','스프레잉 워터','wiggle'],
+  honk:['honking','빵빵 울려요','홍킹','hop'],drive:['driving','부릉부릉 달려요','드라이빙','drive'],fast:['going fast','쌩쌩 달려요','고잉 패스트','drive'],carry:['carrying things','짐을 날라요','캐링 띵즈','drive'],
+  lift:['lifting boxes','상자를 들어 올려요','리프팅 박시즈','hop'],dump:['dumping sand','모래를 쏟아요','덤핑 샌드','wiggle'],takeoff:['taking off','하늘로 떠올라요','테이킹 오프','float'],
+  land:['landing','사뿐히 내려앉아요','랜딩','float'],waterland:['landing on the water','물 위에 내려앉아요','랜딩 온 더 워터','float'],blast:['blasting off','슝 하고 발사해요','블래스팅 오프','hop'],
+  float:['floating','둥둥 떠다녀요','플로팅','float'],up:['going up','위로 올라가요','고잉 업','float'],sun:['going around the Sun','태양 주위를 돌아요','고잉 어라운드 더 썬','spin'],
+  earth:['going around the Earth','지구 주위를 돌아요','고잉 어라운드 디 어스','spin'],bounce:['bouncing','통통 튀어요','바운싱','hop'],wobble:['wobbling','오뚝오뚝 흔들려요','워블링','wiggle'],
+  rock:['rocking','흔들흔들해요','라킹','wiggle'],dance:['dancing','춤을 춰요','댄싱','wiggle'],hug:['waiting for a hug','안아 주길 기다려요','웨이팅 포 어 허그','wiggle'],beep:['beeping','삐삐 소리를 내요','비핑','hop'],
+  egg:['laying an egg','알을 낳아요','레잉 언 에그','rest'],peck:['pecking','콕콕 쪼아요','페킹','eat'],laugh:['laughing','깔깔 웃어요','래핑','wiggle'],pinch:['pinching','집게로 집어요','핀칭','eat'],
+  ink:['squirting ink','먹물을 쏴요','스쿼팅 잉크','hop'],puff:['puffing up','몸을 빵빵하게 부풀려요','퍼핑 업','glow'],glide:['gliding','미끄러지듯 날아요','글라이딩','float'],sunbathe:['sunbathing','햇볕을 쬐어요','선베이딩','rest'],
+  web:['spinning a web','거미줄을 쳐요','스피닝 어 웹','wiggle'],honey:['making honey','꿀을 만들어요','메이킹 허니','float'],food:['carrying food','먹이를 날라요','캐링 푸드','walk'],
+  tow:['towing a car','고장 난 차를 끌고 가요','토잉 어 카','drive'],mix:['mixing cement','시멘트를 빙글빙글 섞어요','믹싱 시멘트','wiggle'],trash:['picking up trash','쓰레기를 치워요','피킹 업 트래시','drive'],
+  icecream:['selling ice cream','아이스크림을 팔아요','셀링 아이스크림','hop'],school:['going to school','학교에 가요','고잉 투 스쿨','drive'],farmwork:['working on the farm','농장에서 일해요','워킹 온 더 팜','drive'],
+  chug:['chugging along','칙칙폭폭 달려요','처깅 얼롱','drive'],race:['racing','경주해요','레이싱','drive'],flash:['flashing its lights','불빛을 번쩍여요','플래싱 잇츠 라이츠','glow'],
+  rescue:['helping people','사람들을 도와줘요','헬핑 피플','drive'],fire:['putting out a fire','불을 꺼요','푸팅 아웃 어 파이어','wiggle'],camp:['going camping','캠핑을 가요','고잉 캠핑','drive'],
+  burn:['burning bright','이글이글 타올라요','버닝 브라이트','glow'],explore:['exploring','탐험해요','익스플로링','drive'],photo:['taking pictures','사진을 찍어요','테이킹 픽처스','glow'],
+  zoom:['zooming','슝 날아가요','주밍','float'],hover:['hovering','공중에 둥실 떠 있어요','하버링','float'],superfast:['flying super fast','아주 아주 빨리 날아요','플라잉 수퍼 패스트','float'],
+  loop:['doing a loop','빙글 재주를 넘어요','두잉 어 루프','spin'],swing:['swinging','나무에 매달려 흔들흔들해요','스윙잉','wiggle'],chest:['beating its chest','가슴을 쿵쿵 쳐요','비팅 잇츠 체스트','stomp'],
+  mud:['rolling in the mud','진흙에서 뒹굴어요','롤링 인 더 머드','wiggle'],yawn:['yawning','하암 하품해요','야닝','roar'],gallop:['galloping','다그닥다그닥 달려요','갤러핑','walk'],
+  hum:['humming','흥얼흥얼 노래해요','허밍','wiggle'],feathers:['showing its feathers','깃털을 활짝 펴요','쇼잉 잇츠 페더즈','glow'],paddle:['paddling','물장구를 쳐요','패들링','wiggle'],
+  purr:['purring','가르랑거려요','퍼링','rest'],stretch:['stretching','기지개를 켜요','스트레칭','glow'],clap:['clapping','박수를 쳐요','클래핑','hop'],waddle:['waddling','뒤뚱뒤뚱 걸어요','와들링','wiggle'],
+  slide:['sliding on the ice','얼음 위를 쭉 미끄러져요','슬라이딩 온 디 아이스','drive'],side:['walking sideways','옆으로 걸어요','워킹 사이드웨이즈','drive'],slow:['moving slowly','느릿느릿 움직여요','무빙 슬로울리','walk'],
+  wiggle:['wiggling','꼬물꼬물 움직여요','위글링','wiggle'],push:['pushing','힘껏 밀어요','푸싱','walk'],oneleg:['standing on one leg','한 발로 서 있어요','스탠딩 온 원 레그','rest'],
+  call:['calling its friends','친구들을 불러요','콜링 잇츠 프렌즈','roar'],squeak:['squeaking','삑삑 소리를 내요','스퀴킹','hop']};
+const DO={
+  '도리그나투스':['fly','glide'],'람포링쿠스':['fly','dive'],'프테라노돈':['glide','fly'],'케찰코아틀루스':['fly2','glide'],'이크티오사우루스':['swim','dive'],'플레시오사우루스':['swim','neck'],
+  '엘라스모사우루스':['swim','neck'],'모사사우루스':['swim','dive'],'벨로키랍토르':['runfast','look'],'트로오돈':['look','run'],'헤레라사우루스':['run','roar'],'안킬로사우루스':['walk','grass'],
+  '스티라코사우루스':['grass','stomp'],'딜로포사우루스':['call','run'],'케라토사우루스':['roar','walk'],'스테고사우루스':['walk','leaves'],'트리케라톱스':['grass','stomp'],'이구아노돈':['leaves','walk'],
+  '코리토사우루스':['call','leaves'],'파라사우롤로푸스':['call','leaves'],'알로사우루스':['roar','run'],'스피노사우루스':['swim','roar'],'티라노사우루스':['roar','stomp'],'브라키오사우루스':['neck','leaves'],
+  '원숭이':['swing','banana'],'치타':['runfast','rest'],'사자':['roar','sleep'],'얼룩말':['grass','run'],'타조':['runfast','look'],'코뿔소':['grass','mud'],'악어':['sunbathe','swim'],'하마':['yawn','mud'],
+  '기린':['leaves','neck'],'코끼리':['spray','drink'],'고릴라':['chest','eat'],'침팬지':['play','laugh'],'여우원숭이':['jump','sunbathe'],'표범':['climb','sleep'],'하이에나':['laugh','walk'],
+  '아프리카들개':['run','play'],'혹멧돼지':['dig','mud'],'임팔라':['jump','run'],'오릭스':['grass','walk'],'누':['run','grass'],'아프리카물소':['grass','mud'],'미어캣':['tall','look'],
+  '플라밍고':['oneleg','walk'],'낙타':['walk','rest'],'거북이':['slow','eat'],
+  '소방차':['fire','flash'],'경찰차':['flash','drive'],'구급차':['rescue','flash'],'견인차':['tow','drive'],'굴착기':['dig','lift'],'덤프트럭':['dump','carry'],'레미콘':['mix','drive'],
+  '크레인차':['lift','tall'],'지게차':['lift','carry'],'버스':['drive','honk'],'택시':['drive','honk'],'스쿨버스':['school','honk'],'스포츠카':['race','fast'],'아이스크림 트럭':['icecream','drive'],
+  '쓰레기차':['trash','drive'],'트랙터':['farmwork','drive'],'캠핑카':['camp','drive'],'기차':['chug','fast'],
+  '점보 여객기':['fly2','takeoff'],'여객기':['takeoff','land'],'초음속 여객기':['superfast','fly2'],'화물기':['carry','fly2'],'우주왕복선':['blast','fly2'],'경비행기':['fly2','land'],'복엽기':['loop','fly2'],
+  '글라이더':['glide','fly2'],'헬리콥터':['hover','fly2'],'구조 헬기':['rescue','hover'],'소방 비행기':['fire','fly2'],'수상비행기':['waterland','fly2'],'열기구':['up','float'],'비행선':['float','fly2'],'드론':['hover','photo'],
+  '곰 인형':['hug','dance'],'토끼 인형':['hop','smile'],'판다 인형':['roll','smile'],'펭귄 인형':['waddle','dance'],'사자 인형':['roar','smile'],'강아지 인형':['wag','play'],'고양이 인형':['play','stretch'],
+  '유니콘 인형':['dance','shine'],'공룡 인형':['stomp','roar'],'코끼리 인형':['spray','smile'],'기린 인형':['neck','dance'],'고무 오리':['float','squeak'],'로봇':['beep','dance'],'장난감 기차':['chug','spin'],
+  '블록 탑':['tall','wobble'],'오뚝이':['wobble','smile'],'흔들 목마':['rock','smile'],
+  '흰동가리':['hide','swim'],'복어':['puff','swim'],'해마':['swim','hide'],'해파리':['float','glow'],'문어':['ink','wave'],'오징어':['swim','ink'],'가오리':['glide','swim'],'바다거북':['swim','rest'],
+  '돌고래':['jump','play'],'상어':['swim','look'],'범고래':['jump','swim'],'고래':['sing','swim'],'불가사리':['rest','slow'],'게':['side','pinch'],'물범':['clap','swim'],'펭귄':['waddle','slide'],
+  '젖소':['grass','rest'],'돼지':['mud','eat'],'양':['grass','rest'],'염소':['climb','eat'],'말':['gallop','grass'],'당나귀':['walk','eat'],'알파카':['hum','eat'],'닭':['peck','egg'],'병아리':['peck','walk'],
+  '오리':['paddle','swim'],'거위':['honk','walk'],'칠면조':['feathers','walk'],'토끼':['hop','carrot'],'강아지':['wag','play'],'고양이':['purr','stretch'],
+  '태양':['shine','burn'],'수성':['spin','sun'],'금성':['spin','sun'],'지구':['spin','sun'],'달':['shine','earth'],'화성':['spin','sun'],'목성':['spin','sun'],'토성':['spin','sun'],'천왕성':['spin','sun'],
+  '해왕성':['spin','sun'],'로켓':['blast','fly2'],'우주정거장':['float','earth'],'인공위성':['earth','photo'],'우주인':['float','wave'],'혜성':['zoom','glow'],'소행성':['spin','float'],
+  '비행접시':['beep','hover'],'반짝 별':['twinkle','shine'],'탐사 로버':['explore','photo'],
+  '무당벌레':['crawl','fly'],'나비':['fly','flap'],'꿀벌':['buzz','honey'],'잠자리':['fly','hover'],'장수풍뎅이':['crawl','push'],'사슴벌레':['crawl','pinch'],'개미':['food','walk'],'메뚜기':['jump','hop'],
+  '달팽이':['slow','hide'],'거미':['web','crawl'],'반딧불이':['glow','fly'],'애벌레':['wiggle','leaves'],'매미':['sing','rest']};
+const DO_PARK={dino:['walk','roar'],zoo:['walk','eat'],car:['drive','honk'],plane:['fly2'],toy:['play'],sea:['swim'],farm:['walk','eat'],space:['float','spin'],bug:['crawl']};
+let engRep=3; try{ const v=+localStorage.getItem('engRep'); if(v===1||v===3) engRep=v; }catch(e){}
+function doList(d){ return DO[d.name]||DO_PARK[exPark&&exPark.id]||['walk']; }
+/* "The lion is roaring." with Korean meaning and Hangul pronunciation */
+function doLine(d,k){
+  const v=VB[k], en=enOf(d.name); if(!v||!en) return null;
+  const cap=/^[A-Z]/.test(en), the=/^the /i.test(en), subj=cap?en:the?'The'+en.slice(3):'The '+en, pr=prOf(d.name);
+  return {en:`${subj} is ${v[0]}.`,ko:`${josa(d.name,'이','가')} ${v[1]}`,pr:`${cap||the?'':'더 '}${pr} 이즈 ${v[2]}`,anim:v[3]};
+}
+const capWord=en=>en.replace(/^the /i,'').replace(/^./,c=>c.toUpperCase());
+/* play a list of lines one after another; each English line gets its own big subtitle */
+let seqId=0;
+function speakSeq(steps,delay){
+  const id=++seqId; if(!soundOn||!window.speechSynthesis){ const st=steps.find(s=>s.sub); if(st&&engMode!=='ko') subtitle(...st.sub); steps.forEach(s=>s.on&&s.on()); return; }
+  let i=0;
+  const next=()=>{ if(id!==seqId) return; const st=steps[i++];
+    if(!st){ const el=$('subtitle'); if(!el.hidden){ el.classList.add('echo'); clearTimeout(subT); subT=setTimeout(()=>{ el.hidden=true; },6000); } return; }
+    try{
+      if(st.sub&&engMode!=='ko') subtitle(...st.sub);
+      if(st.on) st.on();
+      const u=new SpeechSynthesisUtterance(st.t); u.lang=st.l==='en'?'en-US':'ko-KR'; u.rate=st.r||(st.l==='en'?0.8:0.9); u.pitch=1.3;
+      const vs=speechSynthesis.getVoices(); const v=vs.find(v=>st.l==='en'?/^en[-_]US/i.test(v.lang):/^ko/i.test(v.lang))||vs.find(v=>st.l==='en'?/^en/i.test(v.lang):false); if(v) u.voice=v;
+      if(st.l==='en'&&st.sub) subKaraoke(u,st.t);
+      let done=false; const fin=()=>{ if(done) return; done=true; clearTimeout(guard); setTimeout(next,st.gap||250); };
+      const guard=setTimeout(fin,1500+st.t.length*110/(u.rate||1));
+      u.onend=fin; u.onerror=fin; speechSynthesis.speak(u);
+    }catch(e){ setTimeout(next,300); } };
+  const go=()=>{ if(id!==seqId) return; try{ speechSynthesis.cancel(); }catch(e){} subHold=true; clearTimeout(subT); setTimeout(next,60); };
+  if(!delay) go(); else setTimeout(go,delay*1000);
+}
+/* build the English lesson for one creature: hear the word several times in different ways */
+function lessonSteps(a,intro,koLine,k){
+  const d=a.d, en=enOf(d.name), line=doLine(d,k), W=en?capWord(en):'', act=()=>{ if(line) actorMove(a,line.anim); };
+  if(engMode==='ko'||!en) return [{t:(koLine?koLine+' ':'')+(line?line.ko+'.':''),l:'ko',on:act}];
+  const S=[];
+  if(intro) S.push({t:intro[0],l:'en',sub:intro});
+  if(engRep===3){
+    S.push({t:W+'.',l:'en',r:0.6,sub:[W,d.name,prOf(d.name)],gap:500});
+    if(line) S.push({t:line.en,l:'en',sub:[line.en,line.ko,line.pr],on:act,gap:400});
+    const N=/^[A-Z]/.test(en)?en:en.replace(/^the /i,'');
+    S.push({t:`Can you say ${N}?`,l:'en',sub:[`Can you say ${N}?`,`따라 해 볼까요? ${d.name}!`,`캔 유 세이 ${prOf(d.name).replace(/^더 /,'')}?`],gap:2200});
+    S.push({t:W+'!',l:'en',r:0.75,sub:[W+'!',d.name,prOf(d.name)]});
+  } else if(line) S.push({t:line.en,l:'en',sub:[line.en,line.ko,line.pr],on:act});
+  if(engMode==='both') S.push({t:(koLine?koLine+' ':'')+(line?line.ko+'.':''),l:'ko'});
+  return S;
+}
 function doAct(a){
   const k=ACTS[a.d.name]; if(!k||a.actT>=0) return false;
   a.act=k; a.actT=clock.getElapsedTime(); a.actPT=0;
@@ -2991,18 +3112,22 @@ function discover(a){
   const dur=actorSound(a);
   const all=ex.stamps.found.length===exList.length;
   { const en=enOf(d.name);
-    if(en&&engMode!=='ko') subtitle(`Wow! You found ${aOrAn(en)}!`,`우와! ${josa(d.name,'을','를')} 찾았어요!`,`와우! 유 파운드 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}!`);
-    if(engMode==='en'&&en) speakParts([[`Wow! You found ${aOrAn(en)}!`,'en']],dur+0.1);
-    else { const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:''); speakParts(engMode==='both'&&en?[[`Wow! You found ${aOrAn(en)}!`,'en'],[ko,'ko']]:[[ko,'ko']],dur+0.1); } }
+    const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:'');
+    const intro=en?[`Wow! You found ${aOrAn(en)}!`,`우와! ${josa(d.name,'을','를')} 찾았어요!`,`와우! 유 파운드 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}!`]:null;
+    a.vi=0; speakSeq(lessonSteps(a,intro,ko,doList(d)[0]),dur+0.1); }
   renderMode();
+}
+/* meet a friend again: say what it is doing now, a different action each time */
+function describe(a,delay){
+  const d=a.d, L=doList(d); a.vi=((a.vi||0)+1)%Math.max(1,L.length);
+  const sy=SAYS[d.name], en=enOf(d.name);
+  let intro=null, ko='';
+  if(sy&&en){ const E=en.replace(/^the /,''); intro=[`The ${E} says ${sy[0]}!`,`${josa(d.name,'은','는')} ${sy[1]} 해요!`,`${/^더 /.test(prOf(d.name))?'':'더 '}${prOf(d.name)} 세즈 ${sy[2]}!`]; ko=intro[1]; }
+  speakSeq(lessonSteps(a,intro,ko,L[a.vi]),delay||0);
 }
 function arrive(a){
   ex.target=a; a.hop=clock.getElapsedTime();
-  if(isFound(a)){ actorSound(a);
-    const sy=SAYS[a.d.name], en=enOf(a.d.name);
-    if(sy&&en&&engMode!=='ko'){ const E=en.replace(/^the /,''), line=`The ${E} says ${sy[0]}!`, ko=`${josa(a.d.name,'은','는')} ${sy[1]} 해요!`;
-      subtitle(line,ko,`${/^더 /.test(prOf(a.d.name))?'':'더 '}${prOf(a.d.name)} 세즈 ${sy[2]}!`); speakParts(engMode==='en'?[[line,'en']]:[[line,'en'],[ko,'ko']],0.6); }
-    else sayName(a.d.name,0.6); }
+  if(isFound(a)){ actorSound(a); describe(a,0.6); }
   renderMode();
 }
 function exNearestUnfound(){
@@ -3848,7 +3973,7 @@ function gameTap(cx,cy){
       if(kh){ let o=kh.object; while(o&&o!==kid.wrap&&o!==baby.wrap) o=o.parent; play(o===kid.wrap?kid:baby); return; } }
     const ah=ray.intersectObjects(ex.actors.map(a=>a.wrap),true)[0];
     if(ah){ let o=ah.object; while(o&&!o.userData.actor) o=o.parent; const a=o.userData.actor;
-      if(ex.target===a){ if(!doAct(a)){ a.hop=clock.getElapsedTime(); actorSound(a); sayName(a.d.name,0.6); } } else { ex.target=null; walkToDino(a); renderMode(); } return; }
+      if(ex.target===a){ if(!doAct(a)){ actorSound(a); describe(a,0.6); } } else { ex.target=null; walkToDino(a); renderMode(); } return; }
     const gh=ray.intersectObject(ex.ground,false)[0];
     if(gh){ ex.target=null; exWalk(gh.point.x,gh.point.z); renderMode(); }
     return;
@@ -3893,6 +4018,21 @@ function gameFrame(t,dt){
     if(a.d.fly) y+=0.15*Math.sin(t*1.6+ph);
     if(a.hop>=0&&t>=a.hop){ const q=(t-a.hop)/0.9; if(q>1) a.hop=-1; else { y+=Math.abs(Math.sin(q*PI*2))*0.35; lift=0.4*Math.sin(q*PI); } }
     if(a.actT>=0) y+=actFrame(a,t,dt);
+    if(a.mv){ const m=a.mv, q=(t-m.t0)/m.dur;
+      if(q>1||q<0){ if(q>1){ a.wrap.rotation.z=0; a.inner.scale.set(a.s,a.s,a.s); a.mv=null; } }
+      else { const env=Math.sin(q*PI);
+        if(m.k==='hop') y+=Math.abs(Math.sin(q*PI*4))*(0.25+0.12*a.len)*env;
+        else if(m.k==='walk'||m.k==='stomp'){ for(const l of P.legs||[]) l.g.rotation.z=0.5*Math.sin(t*(m.k==='stomp'?7:10)+l.ph)*env; y+=Math.abs(Math.sin(t*(m.k==='stomp'?7:10)))*0.05*(m.k==='stomp'?3:1)*env; if(m.k==='stomp'&&Math.sin(t*7)<-0.98) a.shake=t; }
+        else if(m.k==='eat'){ if(a.chomp<0) a.chomp=t; lift-=0.25*env; }
+        else if(m.k==='roar'){ lift+=0.45*env; if(a.chomp<0) a.chomp=t; }
+        else if(m.k==='spin'){ a.wrap.rotation.y+=dt*PI*2/m.dur; }
+        else if(m.k==='wiggle'){ a.wrap.rotation.z=0.14*Math.sin(q*PI*10)*env; }
+        else if(m.k==='float'){ y+=Math.sin(q*PI)*(0.4+0.08*a.len); }
+        else if(m.k==='glow'){ const k=1+0.12*Math.sin(q*PI*6)*env; a.inner.scale.set(a.s*k,a.s*k,a.s*k); }
+        else if(m.k==='look'){ if(a.shake<0) a.shake=t; }
+        else if(m.k==='rest'){ const k=1+0.05*Math.sin(q*PI*4); a.inner.scale.set(a.s,a.s*k,a.s); }
+        else if(m.k==='drive'){ a.wrap.position.x+=Math.cos(a.wrap.rotation.y)*Math.cos(q*PI*2)*dt*1.5; a.wrap.position.z-=Math.sin(a.wrap.rotation.y)*Math.cos(q*PI*2)*dt*1.5; y+=Math.abs(Math.sin(t*12))*0.03; }
+      } }
     a.wrap.position.y=y;
     if(P.tail) P.tail.rotation.y=0.3*amp*Math.sin(t*1.9+ph);
     if(P.head){
@@ -3978,7 +4118,7 @@ function frame(){
 let park='lobby';
 function openLobby(sound){
   if(mode==='explore'&&ex) ex.kpos=[kid.x,kid.z,baby.x,baby.z];
-  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='딱알 탐험'; syncKids();
+  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='딱알 영어 탐험'; syncKids();
   if(sound) speak('어디로 구경 갈까?',0.1);
 }
 function enterPark(id){
@@ -3992,7 +4132,9 @@ function enterPark(id){
 document.querySelectorAll('.hall').forEach(b=>b.addEventListener('click',()=>{
   if(b.classList.contains('soon')){ b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
     speak(`${b.querySelector('b').textContent}${hasB(b.querySelector('b').textContent)?'은':'는'} 곧 열려요! 조금만 기다려 줘요.`,0); return; }
-  speak(b.querySelector('b').textContent,0); enterPark(b.dataset.park);
+  const ko=b.querySelector('b').textContent, en=(b.querySelector('small')||{}).textContent;
+  if(en&&engMode!=='ko'){ subtitle(en+'!',ko,''); speakParts(engMode==='en'?[[en+'!','en']]:[[en+'!','en'],[ko,'ko']],0); } else speak(ko,0);
+  enterPark(b.dataset.park); if(b.dataset.go) setMode(b.dataset.go,false);
 }));
 $('homeBtn').onclick=()=>openLobby(true);
 setMode('explore',false);

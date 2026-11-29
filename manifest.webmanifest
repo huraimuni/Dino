@@ -1,6 +1,6 @@
 {
-  "name": "딱알 탐험",
-  "short_name": "딱알 탐험",
+  "name": "딱알 영어 탐험",
+  "short_name": "딱알 영어",
   "start_url": "./",
   "display": "fullscreen",
   "orientation": "landscape",

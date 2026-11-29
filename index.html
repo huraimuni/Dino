@@ -465,6 +465,26 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 </head>
 <body>
 
+<script>
+/* Phones held upright: run the app inside a frame turned sideways, so it is always landscape */
+if(!window.__shell)(function(){
+  var q=new URLSearchParams(location.search);
+  if(q.has('inner')||window.top!==window||!/^https?:$/.test(location.protocol)||!/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
+  if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)) return;
+  window.__shell=true;
+  var st=document.createElement('style');
+  st.textContent='html.shell,html.shell body{margin:0;height:100%;overflow:hidden;background:#8fd0f5} html.shell body>*:not(#shellFrame){display:none!important} #shellFrame{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#8fd0f5}';
+  document.head.appendChild(st); document.documentElement.classList.add('shell');
+  var f=document.createElement('iframe'); f.id='shellFrame'; f.title='딱알 영어 탐험';
+  f.allow='fullscreen; autoplay; screen-wake-lock'; f.setAttribute('allowfullscreen','');
+  q.set('inner','1'); f.src=location.pathname+'?'+q.toString()+location.hash;
+  function fit(){ var W=innerWidth,H=innerHeight;
+    if(H>W){ f.style.width=H+'px'; f.style.height=W+'px'; f.style.transform='translate('+W+'px,0) rotate(90deg)'; }
+    else { f.style.width=W+'px'; f.style.height=H+'px'; f.style.transform='none'; } }
+  fit(); addEventListener('resize',fit); addEventListener('orientationchange',function(){ setTimeout(fit,250); });
+  (document.body||document.documentElement).appendChild(f);
+})();
+</script>
 
 <div id="splash" role="status" aria-live="polite">
   <div class="sp-icon"><svg viewBox="0 0 512 512" aria-hidden="true">
@@ -498,7 +518,7 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
   <div class="sp-err">인터넷이 느리거나 끊겼어요. 연결을 확인하고 다시 해 주세요.<br><button type="button" onclick="location.reload()">다시 열기</button></div>
 </div>
 <script>
-(function(){ var t0=Date.now(), tips=['<b>Hello!</b> 같이 탐험 가자!','<b>Let\'s go!</b> 출발해요!','<b>Wow!</b> 무엇을 만날까요?','<b>Look!</b> 친구들이 기다려요!'], k=0, w=8;
+if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hello!</b> 같이 탐험 가자!','<b>Let\'s go!</b> 출발해요!','<b>Wow!</b> 무엇을 만날까요?','<b>Look!</b> 친구들이 기다려요!'], k=0, w=8;
   var bar=document.getElementById('spBar'), tip=document.getElementById('spTip');
   var iv=setInterval(function(){ w+=(92-w)*0.12; if(bar) bar.style.width=w+'%'; k++; if(k%6===0&&tip) tip.innerHTML=tips[(k/6)%tips.length]; },250);
   window.__splashDone=function(){ clearInterval(iv); if(bar) bar.style.width='100%'; var wait=Math.max(0,1200-(Date.now()-t0));
@@ -642,7 +662,7 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 44</p>
+    <p class="played">버전 45</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -730,8 +750,8 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-if(!window.THREE&&window.__splashFail) window.__splashFail();
-(function(){
+if(!window.__shell&&!window.THREE&&window.__splashFail) window.__splashFail();
+if(!window.__shell)(function(){
 if(!window.THREE || !THREE.OrbitControls){ document.getElementById('fail').hidden=false; return; }
 const PI=Math.PI, V3=THREE.Vector3;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2225,7 +2245,8 @@ $('prev').onclick=()=>setFocus(focus<=0?-1:focus-1,true);
 window.focusKid=b=>setFocus(b?-3:-2,false);
 $('allBtn').onclick=()=>setFocus(-1);
 {
-  const de=document.documentElement, fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  let D=document; try{ if(window.parent!==window&&window.parent.__shell) D=window.parent.document; }catch(_){}
+  const de=D.documentElement, fsEl=()=>D.fullscreenElement||D.webkitFullscreenElement;
   const b=$('fsBtn'), ua=navigator.userAgent;
   const installed=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone===true;
   if(installed) b.hidden=true;
@@ -2241,7 +2262,7 @@ $('allBtn').onclick=()=>setFocus(-1);
   $('fsHelpClose').onclick=()=>{ $('fsHelp').hidden=true; };
   $('fsHelp').addEventListener('click',e=>{ if(e.target.id==='fsHelp') $('fsHelp').hidden=true; });
   b.onclick=async()=>{
-    if(fsEl()){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(_){} return; }
+    if(fsEl()){ try{ (D.exitFullscreen||D.webkitExitFullscreen).call(D); }catch(_){} return; }
     try{
       if(de.requestFullscreen) await de.requestFullscreen({navigationUI:'hide'});
       else if(de.webkitRequestFullscreen) de.webkitRequestFullscreen();
@@ -2251,7 +2272,7 @@ $('allBtn').onclick=()=>setFocus(-1);
     else help();
   };
   const sync=()=>{ const on=!!fsEl(); b.classList.toggle('on',on); $('fsLbl').textContent=on?'작게':'전체화면'; b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면'); };
-  document.addEventListener('fullscreenchange',sync); document.addEventListener('webkitfullscreenchange',sync);
+  D.addEventListener('fullscreenchange',sync); D.addEventListener('webkitfullscreenchange',sync);
 }
 $('soundBtn').onclick=e=>{ soundOn=!soundOn; e.currentTarget.setAttribute('aria-pressed',soundOn); if(!soundOn && window.speechSynthesis) speechSynthesis.cancel(); };
 
@@ -4238,7 +4259,7 @@ window.__appReady=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ if
 <script>
 /* ---------- 부모님 게시판: posts are stored in Supabase (free). Fill in the two values below. ---------- */
 const BOARD={url:'', key:''};
-(function(){
+if(!window.__shell)(function(){
 const $=id=>document.getElementById(id), body=$('bdBody');
 const CATS=[['all','전체'],['free','자유 이야기'],['tip','영어 공부 팁'],['brag','우리 아이 자랑'],['idea','앱 건의']];
 const catName=c=>(CATS.find(x=>x[0]===c)||[,''])[1];

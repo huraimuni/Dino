@@ -512,6 +512,8 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 .rp-sents{display:flex; flex-direction:column; gap:4px} .rp-s{border:none; background:#fff; border-radius:12px; padding:6px 10px; text-align:left; font:inherit; cursor:pointer; color:var(--ink)} .rp-s small{color:var(--muted)}
 .rp-note{font-size:12px!important}
 @media (orientation:landscape) and (max-height:520px){ .cs-node{width:56px; height:64px} .cs-node b{font-size:20px} .cs-top h3{font-size:20px} .rp-stats{grid-template-columns:repeat(6,minmax(0,1fr))} .rp-stats b{font-size:20px} }
+.cs-sec{margin:6px 4px 0; font-family:'Jua',var(--f-display); font-weight:400; font-size:21px} .cs-sec small{font-size:13px; color:#5f5470}
+.cs-node.k-ex{background:#f3e9ff}
 </style>
 </head>
 <body>
@@ -540,41 +542,45 @@ if(!window.__shell)(function(){
 <div id="splash" role="status" aria-live="polite">
   <div class="sp-icon"><svg viewBox="0 0 512 512" aria-hidden="true">
   <defs>
-    <radialGradient id="spbgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".62" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffb84a"/></radialGradient>
-    <radialGradient id="spbodyG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#9ef0b0"/><stop offset="1" stop-color="#43c47a"/></radialGradient>
+    <radialGradient id="spbgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#f2fbff"/><stop offset=".6" stop-color="#a9e1ff"/><stop offset="1" stop-color="#6cc0f0"/></radialGradient>
+    <radialGradient id="spbodyG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffb72e"/></radialGradient>
     <radialGradient id="spshellG" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e7d6"/></radialGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#spbgG)"/>
   <g fill="#ffffff" opacity=".7"><path d="M84 112l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/><path d="M430 300l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/><circle cx="440" cy="150" r="7"/><circle cx="70" cy="330" r="6"/></g>
   <!-- tail -->
-  <path d="M352 392c46 4 76-18 86-52 4 30-14 74-74 84z" fill="#43c47a"/>
+  <path d="M352 392c46 4 76-18 86-52 4 30-14 74-74 84z" fill="#ffaa22"/>
   <!-- body -->
   <ellipse cx="256" cy="320" rx="118" ry="92" fill="url(#spbodyG)"/>
-  <ellipse cx="256" cy="344" rx="70" ry="54" fill="#fff3c4"/>
+  <ellipse cx="256" cy="344" rx="70" ry="54" fill="#fff8e2"/>
   <!-- arms -->
-  <path d="M150 300c-24 2-40-10-40-26 14-2 32 4 44 12z" fill="#43c47a"/>
+  <path d="M150 300c-24 2-40-10-40-26 14-2 32 4 44 12z" fill="#ffaa22"/>
   
   <!-- bottom eggshell -->
   <path d="M118 360l30-26 28 28 28-28 28 28 28-28 28 28 28-28 28 28 30-26 4 30c0 74-62 118-142 118s-142-44-142-118z" fill="url(#spshellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
   <!-- back spikes peeking -->
-  <g fill="#ff9d5c"><path d="M378 168l40-6-22 34z"/><path d="M388 222l38 6-32 24z"/></g>
+  <g fill="#3fb0f2"><path d="M378 168l40-6-22 34z"/><path d="M388 222l38 6-32 24z"/></g>
   <!-- head -->
   <ellipse cx="256" cy="212" rx="138" ry="118" fill="url(#spbodyG)"/>
   <!-- eggshell hat -->
   <path d="M138 150c6-62 58-108 118-108s112 46 118 108l-26-18-26 22-26-22-28 22-26-22-26 22-26-22-26 22z" fill="url(#spshellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
   <g fill="#ffb3c7"><ellipse cx="206" cy="82" rx="12" ry="9"/><ellipse cx="300" cy="96" rx="9" ry="7"/></g><ellipse cx="252" cy="66" rx="7" ry="5" fill="#9bd7ff"/>
+  <!-- explorer scarf -->
+  <path d="M164 310q92 36 184 0l-2 26q-90 32-180 0z" fill="#ff5a4e"/>
+  <path d="M304 330l30 46-22 10-24-50z" fill="#ff5a4e"/>
+  <g fill="#ffffff"><circle cx="196" cy="330" r="5"/><circle cx="236" cy="338" r="5"/><circle cx="278" cy="338" r="5"/><circle cx="318" cy="328" r="5"/><circle cx="316" cy="362" r="4"/></g>
   <!-- eyes -->
   <g><ellipse cx="200" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="210" cy="200" r="12" fill="#fff"/><circle cx="190" cy="228" r="6" fill="#fff"/>
      <ellipse cx="312" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="322" cy="200" r="12" fill="#fff"/><circle cx="302" cy="228" r="6" fill="#fff"/></g>
   <!-- waving hand -->
-  <path d="M360 300Q396 284 414 236" fill="none" stroke="#43c47a" stroke-width="38" stroke-linecap="round"/><circle cx="416" cy="228" r="24" fill="#52cc85"/><path d="M402 210q-4-14 6-18M420 204q0-14 10-14M434 214q6-12 16-8" stroke="#43c47a" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M360 300Q396 284 414 236" fill="none" stroke="#ffaa22" stroke-width="38" stroke-linecap="round"/><circle cx="416" cy="228" r="24" fill="#ffc23d"/><path d="M402 210q-4-14 6-18M420 204q0-14 10-14M434 214q6-12 16-8" stroke="#ffaa22" stroke-width="9" stroke-linecap="round" fill="none"/>
   <!-- cheeks -->
   <ellipse cx="160" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/><ellipse cx="352" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/>
   <!-- mouth -->
   <path d="M226 262q30 36 60 0" fill="#ff6b7d" stroke="#2a2333" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M240 276q16 10 32 0" fill="#ffb0bd"/>
   <!-- nostrils -->
-  <circle cx="246" cy="246" r="3.5" fill="#2e8a55"/><circle cx="266" cy="246" r="3.5" fill="#2e8a55"/>
+  <circle cx="246" cy="246" r="3.5" fill="#b77712"/><circle cx="266" cy="246" r="3.5" fill="#b77712"/>
 </svg>
 </div>
   <h2>딱알 영어 탐험</h2>
@@ -727,7 +733,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 48</p>
+    <p class="played">버전 49</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -797,41 +803,45 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
   <div class="lobby-in">
     <h2 class="lobby-title"><svg viewBox="0 0 512 512" class="lobby-mascot" aria-hidden="true">
   <defs>
-    <radialGradient id="lbbgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".62" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffb84a"/></radialGradient>
-    <radialGradient id="lbbodyG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#9ef0b0"/><stop offset="1" stop-color="#43c47a"/></radialGradient>
+    <radialGradient id="lbbgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#f2fbff"/><stop offset=".6" stop-color="#a9e1ff"/><stop offset="1" stop-color="#6cc0f0"/></radialGradient>
+    <radialGradient id="lbbodyG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffb72e"/></radialGradient>
     <radialGradient id="lbshellG" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e7d6"/></radialGradient>
   </defs>
   
   <g fill="#ffffff" opacity=".7"><path d="M84 112l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/><path d="M430 300l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/><circle cx="440" cy="150" r="7"/><circle cx="70" cy="330" r="6"/></g>
   <!-- tail -->
-  <path d="M352 392c46 4 76-18 86-52 4 30-14 74-74 84z" fill="#43c47a"/>
+  <path d="M352 392c46 4 76-18 86-52 4 30-14 74-74 84z" fill="#ffaa22"/>
   <!-- body -->
   <ellipse cx="256" cy="320" rx="118" ry="92" fill="url(#lbbodyG)"/>
-  <ellipse cx="256" cy="344" rx="70" ry="54" fill="#fff3c4"/>
+  <ellipse cx="256" cy="344" rx="70" ry="54" fill="#fff8e2"/>
   <!-- arms -->
-  <path d="M150 300c-24 2-40-10-40-26 14-2 32 4 44 12z" fill="#43c47a"/>
+  <path d="M150 300c-24 2-40-10-40-26 14-2 32 4 44 12z" fill="#ffaa22"/>
   
   <!-- bottom eggshell -->
   <path d="M118 360l30-26 28 28 28-28 28 28 28-28 28 28 28-28 28 28 30-26 4 30c0 74-62 118-142 118s-142-44-142-118z" fill="url(#lbshellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
   <!-- back spikes peeking -->
-  <g fill="#ff9d5c"><path d="M378 168l40-6-22 34z"/><path d="M388 222l38 6-32 24z"/></g>
+  <g fill="#3fb0f2"><path d="M378 168l40-6-22 34z"/><path d="M388 222l38 6-32 24z"/></g>
   <!-- head -->
   <ellipse cx="256" cy="212" rx="138" ry="118" fill="url(#lbbodyG)"/>
   <!-- eggshell hat -->
   <path d="M138 150c6-62 58-108 118-108s112 46 118 108l-26-18-26 22-26-22-28 22-26-22-26 22-26-22-26 22z" fill="url(#lbshellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
   <g fill="#ffb3c7"><ellipse cx="206" cy="82" rx="12" ry="9"/><ellipse cx="300" cy="96" rx="9" ry="7"/></g><ellipse cx="252" cy="66" rx="7" ry="5" fill="#9bd7ff"/>
+  <!-- explorer scarf -->
+  <path d="M164 310q92 36 184 0l-2 26q-90 32-180 0z" fill="#ff5a4e"/>
+  <path d="M304 330l30 46-22 10-24-50z" fill="#ff5a4e"/>
+  <g fill="#ffffff"><circle cx="196" cy="330" r="5"/><circle cx="236" cy="338" r="5"/><circle cx="278" cy="338" r="5"/><circle cx="318" cy="328" r="5"/><circle cx="316" cy="362" r="4"/></g>
   <!-- eyes -->
   <g><ellipse cx="200" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="210" cy="200" r="12" fill="#fff"/><circle cx="190" cy="228" r="6" fill="#fff"/>
      <ellipse cx="312" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="322" cy="200" r="12" fill="#fff"/><circle cx="302" cy="228" r="6" fill="#fff"/></g>
   <!-- waving hand -->
-  <path d="M360 300Q396 284 414 236" fill="none" stroke="#43c47a" stroke-width="38" stroke-linecap="round"/><circle cx="416" cy="228" r="24" fill="#52cc85"/><path d="M402 210q-4-14 6-18M420 204q0-14 10-14M434 214q6-12 16-8" stroke="#43c47a" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M360 300Q396 284 414 236" fill="none" stroke="#ffaa22" stroke-width="38" stroke-linecap="round"/><circle cx="416" cy="228" r="24" fill="#ffc23d"/><path d="M402 210q-4-14 6-18M420 204q0-14 10-14M434 214q6-12 16-8" stroke="#ffaa22" stroke-width="9" stroke-linecap="round" fill="none"/>
   <!-- cheeks -->
   <ellipse cx="160" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/><ellipse cx="352" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/>
   <!-- mouth -->
   <path d="M226 262q30 36 60 0" fill="#ff6b7d" stroke="#2a2333" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M240 276q16 10 32 0" fill="#ffb0bd"/>
   <!-- nostrils -->
-  <circle cx="246" cy="246" r="3.5" fill="#2e8a55"/><circle cx="266" cy="246" r="3.5" fill="#2e8a55"/>
+  <circle cx="246" cy="246" r="3.5" fill="#b77712"/><circle cx="266" cy="246" r="3.5" fill="#b77712"/>
 </svg><span>어디로 갈까? <small>Where shall we go?</small></span></h2>
     <div class="halls">
       <button class="hall special" type="button" data-open="course" style="--hc:#ffe17a"><svg viewBox="0 0 64 64"><path d="M8 50l14-30 12 18 8-10 14 22z" fill="#7cc46a"/><path d="M8 50h48" stroke="#5a8f4a" stroke-width="3"/><path d="M30 14v24" stroke="#7a4a2a" stroke-width="3"/><path d="M30 14l14 5-14 5z" fill="#e2574c"/><circle cx="16" cy="44" r="3" fill="#fff"/><circle cx="26" cy="38" r="3" fill="#fff"/><circle cx="38" cy="42" r="3" fill="#fff"/><circle cx="48" cy="36" r="3" fill="#fff"/></svg><b>탐험 코스</b><small>Adventure Course</small><i>추천</i></button>
@@ -3093,11 +3103,12 @@ const ACT_SAY={launch:['3, 2, 1, 발사! 슝~','3, 2, 1, blast off!'],hover:['�
 const ALK={g:null,x:0,z:0,h:0,ph:0,hop:-1,wave:-1,talkTo:0,lastGuide:0,gi:0,park:null,greetAt:-1,tgt:null,arm:null,mouth:null,eyes:[],blinkAt:2};
 function buildAlkong(){
   const g=new THREE.Group(), inner=new THREE.Group(); g.add(inner); inner.scale.setScalar(0.85);
-  const G='#5fd38e', G2='#43c47a', CREAM='#fff3c4', SH='#fbf6ec';
+  const G='#ffd24d', G2='#ffad26', CREAM='#fff8e2', SH='#fbf6ec';
   add(inner,ICO1,G,[0,0.36,0],[0.3,0.32,0.28]);
   add(inner,ICO1,CREAM,[0.13,0.33,0],[0.19,0.22,0.2]);
   for(const s of [1,-1]) add(inner,ICO1,G2,[0.06,0.07,0.14*s],[0.13,0.08,0.1]);
   add(inner,cone(0.11,0.36,6),G2,[-0.32,0.24,0],null,[0,0,PI/2+0.45]);
+  { const sc=add(inner,new THREE.TorusGeometry(0.24,0.06,6,14),'#ff5a4e',[0.02,0.6,0],null,[PI/2,0,0]); add(inner,box(0.08,0.2,0.04),'#ff5a4e',[0.2,0.5,0.14],null,[0.2,0,0.4]); for(let i=0;i<5;i++){ const a=i/5*PI*2+0.3; add(inner,ICO0,'#ffffff',[0.02+Math.cos(a)*0.27,0.6,Math.sin(a)*0.27],[0.022,0.022,0.022]); } }
   const head=new THREE.Group(); head.position.set(0.02,0.8,0); inner.add(head); ALK.head=head;
   add(head,ICO2,G,[0,0,0],[0.37,0.33,0.37]);
   for(const s of [1,-1]){
@@ -3106,7 +3117,7 @@ function buildAlkong(){
     add(head,ICO1,'#ff8fa8',[0.27,-0.1,0.25*s],[0.03,0.05,0.075]);
   }
   ALK.mouth=add(head,ICO1,'#ff6b7d',[0.35,-0.11,0],[0.03,0.025,0.07]);
-  for(let i=0;i<3;i++) add(head,cone(0.06,0.14,4),'#ff9d5c',[-0.34+i*0.03,0.08-i*0.14,0],null,[0,0,PI/2+0.25]);
+  for(let i=0;i<3;i++) add(head,cone(0.06,0.14,4),'#3fb0f2',[-0.34+i*0.03,0.08-i*0.14,0],null,[0,0,PI/2+0.25]);
   add(head,new THREE.SphereGeometry(0.4,10,5,0,PI*2,0,PI*0.42),SH,[0,0.03,0]);
   for(let i=0;i<12;i++){ const a=i/12*PI*2; add(head,cone(0.055,0.11,4),SH,[Math.cos(a)*0.37,0.09,Math.sin(a)*0.37],null,[PI,0,0]); }
   add(head,ICO0,'#ffb3c7',[0.13,0.38,0.12],[0.04,0.02,0.04]); add(head,ICO0,'#9bd7ff',[-0.12,0.38,-0.08],[0.035,0.02,0.035]); add(head,ICO0,'#ffb3c7',[-0.05,0.36,0.24],[0.03,0.02,0.03]);
@@ -4060,18 +4071,121 @@ const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMon
 setInterval(()=>{ if(document.hidden||park==='lobby'&&$('quizPanel').hidden) return; const k=today(); LOG.d[k]=(LOG.d[k]||0)+0.5; logSave(); },30000);
 const mastered=n=>{ const w=LOG.w[n]; return !!w&&(w.c||0)>=2&&(w.c||0)>(w.x||0); };
 
+/* ---------- 알콩이 마을: everyday English (colors, numbers, food, body, feelings, greetings, weather, clothes) ---------- */
+// [en, 한국어, 발음, picture, example sentence, 뜻, 발음, example picture, question override]
+const LIFE_DATA=[
+ {id:'color',title:'색깔 놀이터',en:'Colors',q:'Where is {w}?',qk:'{k}은 어디 있을까?',qp:'웨어 이즈 {p}?',words:[
+  ['red','빨간색','레드',{c:'#e53935'},'The apple is red.','사과는 빨간색이에요.','디 애플 이즈 레드.','🍎'],
+  ['yellow','노란색','옐로우',{c:'#fdd835'},'The banana is yellow.','바나나는 노란색이에요.','더 버내너 이즈 옐로우.','🍌'],
+  ['green','초록색','그린',{c:'#43a047'},'The frog is green.','개구리는 초록색이에요.','더 프로그 이즈 그린.','🐸'],
+  ['blue','파란색','블루',{c:'#1e88e5'},'The whale is blue.','고래는 파란색이에요.','더 웨일 이즈 블루.','🐳'],
+  ['orange','주황색','오렌지',{c:'#fb8c00'},'The carrot is orange.','당근은 주황색이에요.','더 캐럿 이즈 오렌지.','🥕'],
+  ['purple','보라색','퍼플',{c:'#8e24aa'},'The grapes are purple.','포도는 보라색이에요.','더 그레이프스 아 퍼플.','🍇'],
+  ['pink','분홍색','핑크',{c:'#f48fb1'},'The pig is pink.','돼지는 분홍색이에요.','더 피그 이즈 핑크.','🐷'],
+  ['white','하얀색','화이트',{c:'#fafafa'},'The snowman is white.','눈사람은 하얀색이에요.','더 스노우맨 이즈 화이트.','⛄'],
+  ['black','검은색','블랙',{c:'#212121'},'The hat is black.','모자는 검은색이에요.','더 햇 이즈 블랙.','🎩'],
+  ['brown','갈색','브라운',{c:'#8d6e63'},'The bear is brown.','곰은 갈색이에요.','더 베어 이즈 브라운.','🐻']]},
+ {id:'number',title:'숫자 언덕',en:'Numbers',q:'Where is number {w}?',qk:'{k}는 어디 있을까?',qp:'웨어 이즈 {p}?',words:[
+  ['one','하나','원',{n:1},'I see one apple.','사과가 하나 있어요.','아이 씨 원 애플.',{e:'🍎',n:1}],
+  ['two','둘','투',{n:2},'I see two balloons.','풍선이 두 개 있어요.','아이 씨 투 벌룬즈.',{e:'🎈',n:2}],
+  ['three','셋','쓰리',{n:3},'I see three stars.','별이 세 개 있어요.','아이 씨 쓰리 스타즈.',{e:'⭐',n:3}],
+  ['four','넷','포',{n:4},'I see four fish.','물고기가 네 마리 있어요.','아이 씨 포 피쉬.',{e:'🐟',n:4}],
+  ['five','다섯','파이브',{n:5},'I see five ducks.','오리가 다섯 마리 있어요.','아이 씨 파이브 덕스.',{e:'🦆',n:5}],
+  ['six','여섯','식스',{n:6},'I see six eggs.','달걀이 여섯 개 있어요.','아이 씨 식스 에그즈.',{e:'🥚',n:6}],
+  ['seven','일곱','세븐',{n:7},'I see seven flowers.','꽃이 일곱 송이 있어요.','아이 씨 세븐 플라워즈.',{e:'🌸',n:7}],
+  ['eight','여덟','에잇',{n:8},'I see eight cars.','자동차가 여덟 대 있어요.','아이 씨 에잇 카즈.',{e:'🚗',n:8}],
+  ['nine','아홉','나인',{n:9},'I see nine balls.','공이 아홉 개 있어요.','아이 씨 나인 볼즈.',{e:'⚽',n:9}],
+  ['ten','열','텐',{n:10},'I see ten candies.','사탕이 열 개 있어요.','아이 씨 텐 캔디즈.',{e:'🍬',n:10}]]},
+ {id:'food',title:'냠냠 시장',en:'Yummy Food',q:'Where is the {w}?',qk:'{k}는 어디 있을까?',qp:'웨어 이즈 더 {p}?',words:[
+  ['apple','사과','애플',{e:'🍎'},'I like apples.','나는 사과가 좋아요.','아이 라이크 애플즈.','🍎'],
+  ['banana','바나나','버내너',{e:'🍌'},'I like bananas.','나는 바나나가 좋아요.','아이 라이크 버내너즈.','🍌'],
+  ['strawberry','딸기','스트로베리',{e:'🍓'},'I like strawberries.','나는 딸기가 좋아요.','아이 라이크 스트로베리즈.','🍓'],
+  ['grapes','포도','그레이프스',{e:'🍇'},'I like grapes.','나는 포도가 좋아요.','아이 라이크 그레이프스.','🍇','Where are the grapes?'],
+  ['watermelon','수박','워터멜론',{e:'🍉'},'Watermelon is yummy!','수박은 맛있어요!','워터멜론 이즈 야미!','🍉'],
+  ['milk','우유','밀크',{e:'🥛'},'I drink milk.','나는 우유를 마셔요.','아이 드링크 밀크.','🥛'],
+  ['bread','빵','브레드',{e:'🍞'},'I eat bread.','나는 빵을 먹어요.','아이 잇 브레드.','🍞'],
+  ['egg','달걀','에그',{e:'🥚'},'I eat an egg.','나는 달걀을 먹어요.','아이 잇 언 에그.','🥚'],
+  ['cookie','쿠키','쿠키',{e:'🍪'},'Can I have a cookie?','쿠키 먹어도 돼요?','캔 아이 해브 어 쿠키?','🍪'],
+  ['carrot','당근','캐럿',{e:'🥕'},'Rabbits like carrots.','토끼는 당근을 좋아해요.','래빗츠 라이크 캐럿츠.','🥕'],
+  ['ice cream','아이스크림','아이스크림',{e:'🍦'},'Ice cream is cold!','아이스크림은 차가워요!','아이스크림 이즈 콜드!','🍦'],
+  ['pizza','피자','피자',{e:'🍕'},'Pizza is yummy!','피자는 맛있어요!','피자 이즈 야미!','🍕']]},
+ {id:'body',title:'튼튼 체육관',en:'My Body',q:'Where is your {w}?',qk:'{k}는 어디 있을까?',qp:'웨어 이즈 유어 {p}?',tip:'아이와 같이 몸으로 따라 해 보세요!',words:[
+  ['eyes','눈','아이즈',{e:'👀'},'Close your eyes!','눈을 감아요!','클로즈 유어 아이즈!','👀','Where are your eyes?'],
+  ['nose','코','노우즈',{e:'👃'},'Touch your nose!','코를 만져요!','터치 유어 노우즈!','👃'],
+  ['mouth','입','마우쓰',{e:'👄'},'Open your mouth!','입을 크게 벌려요!','오픈 유어 마우쓰!','👄'],
+  ['ears','귀','이어즈',{e:'👂'},'Touch your ears!','귀를 만져요!','터치 유어 이어즈!','👂','Where are your ears?'],
+  ['hands','손','핸즈',{e:'👏'},'Clap your hands!','손뼉을 쳐요!','클랩 유어 핸즈!','👏','Where are your hands?'],
+  ['feet','발','핏',{e:'🦶'},'Stomp your feet!','발을 쿵쿵 굴러요!','스톰프 유어 핏!','🦶','Where are your feet?'],
+  ['teeth','이','티쓰',{e:'🦷'},'Brush your teeth!','이를 닦아요!','브러쉬 유어 티쓰!','🦷','Where are your teeth?'],
+  ['hair','머리카락','헤어',{e:'💇'},'Touch your hair!','머리카락을 만져요!','터치 유어 헤어!','💇']]},
+ {id:'feel',title:'마음 정원',en:'Feelings',q:'Who is {w}?',qk:'누가 {k}?',qp:'후 이즈 {p}?',words:[
+  ['happy','기뻐요','해피',{e:'😀'},"I'm happy!",'나는 기뻐요!','아임 해피!','😀'],
+  ['sad','슬퍼요','새드',{e:'😢'},"I'm sad.",'나는 슬퍼요.','아임 새드.','😢'],
+  ['angry','화나요','앵그리',{e:'😠'},"I'm angry!",'나는 화가 나요!','아임 앵그리!','😠'],
+  ['sleepy','졸려요','슬리피',{e:'😴'},"I'm sleepy.",'나는 졸려요.','아임 슬리피.','😴'],
+  ['scared','무서워요','스케어드',{e:'😨'},"I'm scared!",'나는 무서워요!','아임 스케어드!','😨'],
+  ['surprised','깜짝 놀라요','서프라이즈드',{e:'😲'},"Wow! I'm surprised!",'우와! 깜짝 놀랐어요!','와우! 아임 서프라이즈드!','😲'],
+  ['hungry','배고파요','헝그리',{e:'😋'},"I'm hungry!",'나는 배고파요!','아임 헝그리!','😋'],
+  ['silly','장난꾸러기','실리',{e:'😜'},"I'm silly!",'나는 장난꾸러기!','아임 실리!','😜']]},
+ {id:'hello',title:'인사 마을',en:'Hello & Daily Life',q:'Which one is "{w}"?',qk:'"{k}"는 어느 그림일까?',qp:'위치 원 이즈 "{p}"?',words:[
+  ['Hello','안녕','헬로우',{e:'👋'},'Hello, friend!','안녕, 친구야!','헬로우, 프렌드!','👋'],
+  ['Good morning','좋은 아침','굿 모닝',{e:'🌅'},'Good morning, Mom!','엄마, 좋은 아침이에요!','굿 모닝, 맘!','🌅'],
+  ['Good night','잘 자','굿 나잇',{e:'🌙'},'Good night! Sweet dreams!','잘 자! 좋은 꿈 꿔!','굿 나잇! 스윗 드림즈!','🌙'],
+  ['Thank you','고마워','땡큐',{e:'🎁'},'Thank you, Dad!','아빠, 고마워요!','땡큐, 대드!','🎁'],
+  ["I'm sorry",'미안해','아임 쏘리',{e:'🥺'},"I'm sorry.",'미안해요.','아임 쏘리.','🥺'],
+  ['I love you','사랑해','아이 러브 유',{e:'❤️'},'I love you, Mom!','엄마, 사랑해요!','아이 러브 유, 맘!','❤️'],
+  ["Let's eat",'잘 먹겠습니다','렛츠 잇',{e:'🍽️'},"Let's eat! Yummy!",'잘 먹겠습니다! 냠냠!','렛츠 잇! 야미!','🍽️'],
+  ['Wash your hands','손 씻기','워쉬 유어 핸즈',{e:'🧼'},'Wash your hands!','손을 씻어요!','워쉬 유어 핸즈!','🧼'],
+  ['Bath time','목욕 시간','배쓰 타임',{e:'🛁'},"It's bath time!",'목욕할 시간이에요!','잇츠 배쓰 타임!','🛁']]},
+ {id:'weather',title:'날씨 전망대',en:'Weather',q:'Which one is {w}?',qk:'어느 날씨가 "{k}"일까?',qp:'위치 원 이즈 {p}?',words:[
+  ['sunny','맑아요','써니',{e:'☀️'},"It's sunny today!",'오늘은 맑아요!','잇츠 써니 투데이!','☀️'],
+  ['rainy','비가 와요','레이니',{e:'🌧️'},"It's rainy. Take an umbrella!",'비가 와요. 우산을 챙겨요!','잇츠 레이니. 테이크 언 엄브렐라!','☔'],
+  ['snowy','눈이 와요','스노위',{e:'❄️'},"It's snowy! Let's make a snowman!",'눈이 와요! 눈사람 만들자!','잇츠 스노위! 렛츠 메이크 어 스노우맨!','⛄'],
+  ['cloudy','흐려요','클라우디',{e:'☁️'},"It's cloudy.",'구름이 많아요.','잇츠 클라우디.','☁️'],
+  ['windy','바람이 불어요','윈디',{e:'🌬️'},"It's windy!",'바람이 불어요!','잇츠 윈디!','🪁'],
+  ['rainbow','무지개','레인보우',{e:'🌈'},'Look! A rainbow!','저기 봐! 무지개야!','룩! 어 레인보우!','🌈','Where is the rainbow?'],
+  ['hot','더워요','핫',{e:'🥵'},"It's hot!",'더워요!','잇츠 핫!','🍧'],
+  ['cold','추워요','콜드',{e:'🥶'},"It's cold!",'추워요!','잇츠 콜드!','🧤']]},
+ {id:'clothes',title:'옷장 탐험',en:'Clothes',q:'Where is the {w}?',qk:'{k}은 어디 있을까?',qp:'웨어 이즈 더 {p}?',words:[
+  ['shirt','티셔츠','셔츠',{e:'👕'},'Put on your shirt!','티셔츠를 입어요!','풋 온 유어 셔츠!','👕'],
+  ['pants','바지','팬츠',{e:'👖'},'Put on your pants!','바지를 입어요!','풋 온 유어 팬츠!','👖','Where are the pants?'],
+  ['dress','원피스','드레스',{e:'👗'},'What a pretty dress!','예쁜 원피스네요!','왓 어 프리티 드레스!','👗'],
+  ['hat','모자','햇',{e:'🧢'},'Put on your hat!','모자를 써요!','풋 온 유어 햇!','🧢'],
+  ['socks','양말','싹스',{e:'🧦'},'Put on your socks!','양말을 신어요!','풋 온 유어 싹스!','🧦','Where are the socks?'],
+  ['shoes','신발','슈즈',{e:'👟'},'Put on your shoes!','신발을 신어요!','풋 온 유어 슈즈!','👟','Where are the shoes?'],
+  ['coat','외투','코트',{e:'🧥'},"It's cold. Wear your coat!",'추워요. 외투를 입어요!','잇츠 콜드. 웨어 유어 코트!','🧥'],
+  ['gloves','장갑','글러브즈',{e:'🧤'},'Put on your gloves!','장갑을 껴요!','풋 온 유어 글러브즈!','🧤','Where are the gloves?'],
+  ['scarf','목도리','스카프',{e:'🧣'},'Wear your scarf!','목도리를 해요!','웨어 유어 스카프!','🧣']]}
+];
+const LIFE=LIFE_DATA.map(R=>{ const list=R.words.map(w=>{ const name=EN[w[1]]&&EN[w[1]]!==w[0]?w[1]+'('+w[0]+')':w[1]; EN[name]=w[0]; PRON[name]=w[2];
+    return {name,en:w[0],pr:w[2],pic:w[3],ex:[w[4],w[5],w[6],w[7]],q:w[8],len:1,life:true,region:R}; });
+  return {id:R.id,title:R.title,h1:R.title,list,life:true,data:R}; });
+const picCache={};
+function picURL(p){
+  const key=JSON.stringify(p); if(picCache[key]) return picCache[key];
+  const c=document.createElement('canvas'); c.width=c.height=220; const x=c.getContext('2d');
+  const EMO='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+  const grid=(n,draw)=>{ const cols=n<=3?n:n<=4?2:n<=6?3:n<=9?3:4, rows=Math.ceil(n/cols), cell=Math.min(200/cols,200/rows);
+    for(let i=0;i<n;i++){ const r=Math.floor(i/cols), k=i%cols, inRow=Math.min(cols,n-r*cols); draw(110+(k-(inRow-1)/2)*cell,110+(r-(rows-1)/2)*cell,cell); } };
+  if(typeof p==='string') p={e:p};
+  if(p.c){ x.beginPath(); x.arc(110,110,82,0,Math.PI*2); x.fillStyle=p.c; x.fill(); x.lineWidth=6; x.strokeStyle='rgba(0,0,0,.15)'; x.stroke(); x.beginPath(); x.arc(84,82,18,0,Math.PI*2); x.fillStyle='rgba(255,255,255,.45)'; x.fill(); }
+  else if(p.n&&!p.e){ const cols=['#ff6b6b','#ffb347','#ffd93d','#6bcb77','#4d96ff','#9b5de5','#f15bb5','#00bbf9','#fb8500','#8ac926']; grid(p.n,(cx,cy,cell)=>{ x.beginPath(); x.arc(cx,cy,cell*0.36,0,Math.PI*2); x.fillStyle=cols[(cx*7+cy)%cols.length|0]; x.fill(); }); }
+  else if(p.n){ grid(p.n,(cx,cy,cell)=>{ x.font=`${Math.floor(cell*0.78)}px ${EMO}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(p.e,cx,cy+cell*0.04); }); }
+  else { x.font=`150px ${EMO}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(p.e,110,118); }
+  return picCache[key]=c.toDataURL('image/png');
+}
 /* ---------- 알콩이 탐험 코스: step-by-step lessons, region by region ---------- */
 const COURSE_PARKS=[FARM_PARK,ZOO_PARK,SEA_PARK,BUG_PARK,TOY_PARK,CAR_PARK,AIR_PARK,SPACE_PARK,DINO_PARK];
 const REGION_EN={farm:'Animal Farm',zoo:'Safari',sea:'Under the Sea',bug:'Bug Forest',toy:'Toy Shop',car:'Car Town',plane:'Airport',space:'Space',dino:'Dinosaur Museum'};
-const KIND={word:['단어 탐험','Words','👀'],act:['행동 탐험','Actions','🏃'],size:['크기 대장','Big & Small','📏'],boss:['보스 탐험','Boss','👑']};
+const KIND={ex:['문장 탐험','Sentences','💬'],word:['단어 탐험','Words','👀'],act:['행동 탐험','Actions','🏃'],size:['크기 대장','Big & Small','📏'],boss:['보스 탐험','Boss','👑']};
 let COURSE=null;
 function buildCourse(){
-  COURSE=COURSE_PARKS.map(P=>{
+  COURSE=[...COURSE_PARKS,...LIFE].map(P=>{
     const L=P.list.filter(d=>enOf(d.name)), ch=[];
     for(let i=0;i<L.length;i+=5) ch.push(L.slice(i,i+5));
     if(ch.length>1&&ch[ch.length-1].length<3) ch[ch.length-2].push(...ch.pop());
-    const st=[]; ch.forEach(c=>{ st.push({kind:'word',items:c}); st.push({kind:'act',items:c}); });
-    if(!['bug','space'].includes(P.id)) st.push({kind:'size',items:L}); st.push({kind:'boss',items:L});
+    const st=[]; ch.forEach(c=>{ st.push({kind:'word',items:c}); st.push({kind:P.life?'ex':'act',items:c}); });
+    if(!P.life&&!['bug','space'].includes(P.id)) st.push({kind:'size',items:L}); st.push({kind:'boss',items:L});
     st.forEach((s,i)=>{ s.id=P.id+'-'+i; s.n=i+1; s.park=P; });
     return {park:P,stages:st};
   });
@@ -4091,13 +4205,20 @@ function makeQs(st){
     return {type:'sent',ans:d,verb:verbOf(d),opts:pick3(d,P)}; };
   if(st.kind==='word') shuffle(L).slice(0,5).forEach(d=>out.push(word(d,L)));
   if(st.kind==='act') shuffle(L).slice(0,5).forEach(d=>out.push(act(d,L)));
-  if(st.kind==='boss') shuffle(L).slice(0,6).forEach((d,i)=>out.push(i%2?act(d,L):word(d,L)));
+  const ex=(d,pool)=>({type:'ex',ans:d,opts:pick3(d,pool.length>=3?pool:st.park.list)});
+  if(st.kind==='ex') shuffle(L).slice(0,5).forEach(d=>out.push(ex(d,L)));
+  if(st.kind==='boss') shuffle(L).slice(0,6).forEach((d,i)=>out.push(i%2?(st.park.life?ex(d,L):act(d,L)):word(d,L)));
   if(st.kind==='size'){ for(let k=0;k<40&&out.length<5;k++){ const [a,b]=shuffle(L).slice(0,2); if(!a||!b) break; const big=a.len>=b.len?a:b, sm=big===a?b:a;
       if(big.len/Math.max(0.01,sm.len)<1.8||out.some(q=>q.opts.includes(a)&&q.opts.includes(b))) continue;
       const wantBig=out.length%2===0; out.push({type:wantBig?'big':'small',ans:wantBig?big:sm,opts:shuffle([a,b])}); } }
   return out;
 }
+const LIFE_PR={'Where is {w}?':'웨어 이즈 {p}?','Where is number {w}?':'웨어 이즈 넘버 {p}?','Where is the {w}?':'웨어 이즈 더 {p}?','Where are the {w}?':'웨어 아 더 {p}?','Where is your {w}?':'웨어 이즈 유어 {p}?','Where are your {w}?':'웨어 아 유어 {p}?','Who is {w}?':'후 이즈 {p}?','Which one is "{w}"?':'위치 원 이즈 "{p}"?','Which one is {w}?':'위치 원 이즈 {p}?'};
 function qText(q){
+  if(q.ans.life){ const d=q.ans, R=d.region;
+    if(q.type==='ex') return {en:d.ex[0],ko:d.ex[1],pr:d.ex[2]};
+    const tpl=d.q?d.q.replace(d.en,'{w}'):R.q, ko=R.id==='feel'?`누가 ${d.name}?`:/hello|weather/.test(R.id)?`"${d.name}" 그림을 찾아볼까?`:`${josa(d.name,'은','는')} 어디 있을까?`;
+    return {en:tpl.replace('{w}',d.en),ko,pr:(LIFE_PR[tpl]||'{p}').replace('{p}',d.pr)}; }
   const d=q.ans, en=enOf(d.name), N=en.replace(/^the /i,''), pr=prOf(d.name).replace(/^더 /,'');
   if(q.type==='word') return {en:`Where is the ${N}?`,ko:`${josa(d.name,'은','는')} 어디 있을까?`,pr:`웨어 이즈 더 ${pr}?`};
   if(q.type==='act'){ const v=VB[q.verb]; return {en:`Who is ${v[0]}?`,ko:`누가 ${v[1]}?`,pr:`후 이즈 ${v[2]}?`}; }
@@ -4114,23 +4235,24 @@ function courseAsk(){
   const q=CS.q=CS.qs[CS.i]; CS.lock=false; if(!q) return courseDone();
   const T=qText(q), st=CS.stage, K=KIND[st.kind];
   $('quizQ').innerHTML=`🔊 ${T.en}`; $('quizKo').innerHTML=`${T.ko} · <i>[${T.pr}]</i>`; courseDots();
-  $('quizOpts').innerHTML=q.opts.map((d,i)=>`<button class="quiz-opt" type="button" data-i="${i}" aria-label="${d.name}"><img alt="" src="${thumb(d)}"><span></span></button>`).join('');
+  $('quizOpts').innerHTML=q.opts.map((d,i)=>`<button class="quiz-opt" type="button" data-i="${i}" aria-label="${d.name}"><img alt="" src="${q.type==='ex'?picURL(d.ex[3]):d.life?picURL(d.pic):thumb(d)}"><span></span></button>`).join('');
   $('quizOpts').classList.toggle('two',q.opts.length===2);
   $('quizOpts').querySelectorAll('.quiz-opt').forEach((b,i)=>b.onclick=()=>coursePick(b,q.opts[i]));
-  $('quizTip').textContent=`🗺️ ${st.park.title} ${st.n}단계 · ${K[0]} (${K[1]}) · ${CS.i+1} / ${CS.qs.length}`;
+  $('quizTip').textContent=`🗺️ ${st.park.title} ${st.n}단계 · ${K[0]} (${K[1]}) · ${CS.i+1} / ${CS.qs.length}`+(st.park.data&&st.park.data.tip?' · 👨‍👩‍👧 '+st.park.data.tip:'');
   speakParts([[T.en,'en']],0.2);
 }
 function coursePick(b,d){
   if(CS.lock) return; const q=CS.q, en=enOf(d.name);
   if(d===q.ans){ CS.lock=true; b.classList.add('right'); b.querySelector('span').textContent=`${en} [${prOf(d.name)}]`; sfx('hatch'); alkQuiz(true); logWord(d.name,'c');
     const P=QUIZ_YAY[(CS.i)%QUIZ_YAY.length]; let line;
-    if(q.type==='act'||q.type==='sent'){ const L=doLine(d,q.verb); line=L.en; logSent(line); }
+    if(d.life){ line=q.type==='ex'?d.ex[0]:`${d.en.replace(/^./,c=>c.toUpperCase())}! ${d.ex[0]}`; logSent(d.ex[0]); }
+    else if(q.type==='act'||q.type==='sent'){ const L=doLine(d,q.verb); line=L.en; logSent(line); }
     else if(q.type==='big') line=`The ${en.replace(/^the /i,'')} is big!`; else if(q.type==='small') line=`The ${en.replace(/^the /i,'')} is small!`;
     else line=`It's ${aOrAn(en)}!`;
     speakSeq([{t:P[0]+' '+line,l:'en'}],0);
     setTimeout(()=>{ if($('quizPanel').hidden||!CS.on) return; CS.i++; courseAsk(); },2300);
   } else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.querySelector('span').textContent=`${en} [${prOf(d.name)}]`;
-    CS.wrong++; sfx('nope'); alkQuiz(false); logWord(q.ans.name,'x'); speakSeq([{t:`Oops! That's ${aOrAn(en)}. Try again!`,l:'en'}],0); }
+    CS.wrong++; sfx('nope'); alkQuiz(false); logWord(q.ans.name,'x'); speakSeq([{t:d.life?'Oops! Try again!':`Oops! That's ${aOrAn(en)}. Try again!`,l:'en'}],0); }
 }
 function courseDone(){
   const st=CS.stage, stars=CS.wrong<=1?3:CS.wrong<=3?2:1; LOG.st[st.id]=Math.max(LOG.st[st.id]||0,stars); logSave();
@@ -4148,7 +4270,7 @@ function openCourse(){
   if(!COURSE) buildCourse(); CS.on=false; $('quizPanel').hidden=true;
   const tot=COURSE.reduce((s,r)=>s+r.stages.length,0), got=COURSE.reduce((s,r)=>s+r.stages.filter(x=>LOG.st[x.id]).length,0), stars=Object.values(LOG.st).reduce((a,b)=>a+b,0);
   $('csSum').textContent=`${got} / ${tot} 단계 · ★ ${stars}`;
-  $('csMapBody').innerHTML=COURSE.map((r,ri)=>`<section class="cs-region"><h4>${r.park.title} <small>${REGION_EN[r.park.id]}</small></h4><div class="cs-path">${r.stages.map((s,i)=>{ const op=stageOpen(r,i), sv=LOG.st[s.id]||0, K=KIND[s.kind];
+  $('csMapBody').innerHTML=COURSE.map((r,ri)=>`${ri===0?'<h3 class="cs-sec">🧭 탐험 지역 <small>Adventure Lands</small></h3>':r.park.life&&!COURSE[ri-1].park.life?'<h3 class="cs-sec">🏡 알콩이 마을 · 생활 영어 <small>Alkong Town</small></h3>':''}<section class="cs-region"><h4>${r.park.title} <small>${r.park.life?r.park.data.en:REGION_EN[r.park.id]}</small></h4><div class="cs-path">${r.stages.map((s,i)=>{ const op=stageOpen(r,i), sv=LOG.st[s.id]||0, K=KIND[s.kind];
       return `<button type="button" class="cs-node k-${s.kind}${op?'':' lock'}${sv?' done':''}" data-r="${ri}" data-i="${i}" ${op?'':'disabled'} aria-label="${r.park.title} ${s.n}단계 ${K[0]}"><b>${op?K[2]:'🔒'}</b><span>${s.n}</span><i>${sv?'★'.repeat(sv):''}</i></button>`; }).join('')}</div></section>`).join('');
   $('csMapBody').querySelectorAll('.cs-node:not(.lock)').forEach(b=>b.onclick=()=>courseStart(COURSE[+b.dataset.r].stages[+b.dataset.i]));
   { const el=$('csAlk'), m=document.querySelector('.lobby-mascot'); if(!el.firstChild&&m) el.innerHTML=m.outerHTML.replace('lobby-mascot','cs-alk-svg').replace(/lb(bgG|bodyG|shellG)/g,'cs$1').replace('<svg','<svg style="width:100%;height:100%"'); }

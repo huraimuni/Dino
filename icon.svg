@@ -1,38 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <radialGradient id="bgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".62" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffb84a"/></radialGradient>
-    <radialGradient id="bodyG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#9ef0b0"/><stop offset="1" stop-color="#43c47a"/></radialGradient>
+    <radialGradient id="bgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#f2fbff"/><stop offset=".6" stop-color="#a9e1ff"/><stop offset="1" stop-color="#6cc0f0"/></radialGradient>
+    <radialGradient id="bodyG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#ffb72e"/></radialGradient>
     <radialGradient id="shellG" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e7d6"/></radialGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bgG)"/>
   <g fill="#ffffff" opacity=".7"><path d="M84 112l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/><path d="M430 300l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/><circle cx="440" cy="150" r="7"/><circle cx="70" cy="330" r="6"/></g>
   <!-- tail -->
-  <path d="M352 392c46 4 76-18 86-52 4 30-14 74-74 84z" fill="#43c47a"/>
+  <path d="M352 392c46 4 76-18 86-52 4 30-14 74-74 84z" fill="#ffaa22"/>
   <!-- body -->
   <ellipse cx="256" cy="320" rx="118" ry="92" fill="url(#bodyG)"/>
-  <ellipse cx="256" cy="344" rx="70" ry="54" fill="#fff3c4"/>
+  <ellipse cx="256" cy="344" rx="70" ry="54" fill="#fff8e2"/>
   <!-- arms -->
-  <path d="M150 300c-24 2-40-10-40-26 14-2 32 4 44 12z" fill="#43c47a"/>
+  <path d="M150 300c-24 2-40-10-40-26 14-2 32 4 44 12z" fill="#ffaa22"/>
   
   <!-- bottom eggshell -->
   <path d="M118 360l30-26 28 28 28-28 28 28 28-28 28 28 28-28 28 28 30-26 4 30c0 74-62 118-142 118s-142-44-142-118z" fill="url(#shellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
   <!-- back spikes peeking -->
-  <g fill="#ff9d5c"><path d="M378 168l40-6-22 34z"/><path d="M388 222l38 6-32 24z"/></g>
+  <g fill="#3fb0f2"><path d="M378 168l40-6-22 34z"/><path d="M388 222l38 6-32 24z"/></g>
   <!-- head -->
   <ellipse cx="256" cy="212" rx="138" ry="118" fill="url(#bodyG)"/>
   <!-- eggshell hat -->
   <path d="M138 150c6-62 58-108 118-108s112 46 118 108l-26-18-26 22-26-22-28 22-26-22-26 22-26-22-26 22z" fill="url(#shellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
   <g fill="#ffb3c7"><ellipse cx="206" cy="82" rx="12" ry="9"/><ellipse cx="300" cy="96" rx="9" ry="7"/></g><ellipse cx="252" cy="66" rx="7" ry="5" fill="#9bd7ff"/>
+  <!-- explorer scarf -->
+  <path d="M164 310q92 36 184 0l-2 26q-90 32-180 0z" fill="#ff5a4e"/>
+  <path d="M304 330l30 46-22 10-24-50z" fill="#ff5a4e"/>
+  <g fill="#ffffff"><circle cx="196" cy="330" r="5"/><circle cx="236" cy="338" r="5"/><circle cx="278" cy="338" r="5"/><circle cx="318" cy="328" r="5"/><circle cx="316" cy="362" r="4"/></g>
   <!-- eyes -->
   <g><ellipse cx="200" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="210" cy="200" r="12" fill="#fff"/><circle cx="190" cy="228" r="6" fill="#fff"/>
      <ellipse cx="312" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="322" cy="200" r="12" fill="#fff"/><circle cx="302" cy="228" r="6" fill="#fff"/></g>
   <!-- waving hand -->
-  <path d="M360 300Q396 284 414 236" fill="none" stroke="#43c47a" stroke-width="38" stroke-linecap="round"/><circle cx="416" cy="228" r="24" fill="#52cc85"/><path d="M402 210q-4-14 6-18M420 204q0-14 10-14M434 214q6-12 16-8" stroke="#43c47a" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M360 300Q396 284 414 236" fill="none" stroke="#ffaa22" stroke-width="38" stroke-linecap="round"/><circle cx="416" cy="228" r="24" fill="#ffc23d"/><path d="M402 210q-4-14 6-18M420 204q0-14 10-14M434 214q6-12 16-8" stroke="#ffaa22" stroke-width="9" stroke-linecap="round" fill="none"/>
   <!-- cheeks -->
   <ellipse cx="160" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/><ellipse cx="352" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/>
   <!-- mouth -->
   <path d="M226 262q30 36 60 0" fill="#ff6b7d" stroke="#2a2333" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M240 276q16 10 32 0" fill="#ffb0bd"/>
   <!-- nostrils -->
-  <circle cx="246" cy="246" r="3.5" fill="#2e8a55"/><circle cx="266" cy="246" r="3.5" fill="#2e8a55"/>
+  <circle cx="246" cy="246" r="3.5" fill="#b77712"/><circle cx="266" cy="246" r="3.5" fill="#b77712"/>
 </svg>

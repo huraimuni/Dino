@@ -1,24 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#c9ecff"/></linearGradient></defs>
-  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
-  <circle cx="70" cy="86" r="34" fill="#ffd34d"/>
-  <path d="M0 380 Q130 320 256 360 T512 350 V512 H0Z" fill="#8fcf6a"/>
-  <path d="M0 430 Q150 390 300 420 T512 410 V512 H0Z" fill="#6fb85a"/>
-  <!-- dino -->
-  <path d="M120 420c30-18 46-50 46-96 0-62 42-106 104-106h54c44 0 74 30 74 70 0 38-28 60-62 60h-28c-4 52-30 84-74 100l20 46h-40l-18-40-50 14z" fill="#5fb65a"/>
-  <path d="M168 300c18-8 34 4 30 22-4 16-22 22-36 14" fill="#4f9e4c"/>
-  <circle cx="330" cy="268" r="24" fill="#22202a"/><circle cx="338" cy="259" r="9" fill="#fff"/><circle cx="322" cy="278" r="4" fill="#fff"/>
-  <ellipse cx="372" cy="306" rx="20" ry="11" fill="#ff9fb2"/>
-  <path d="M340 322q18 12 34 0" stroke="#22202a" stroke-width="6" fill="none" stroke-linecap="round"/>
-  <!-- explorer hat -->
-  <ellipse cx="298" cy="214" rx="116" ry="26" fill="#d9c28a"/>
-  <path d="M222 212c4-56 40-84 80-84s72 28 76 84z" fill="#ecdcae"/>
-  <path d="M224 196h152v18H224z" fill="#7a5a3a"/>
-  <!-- binoculars -->
-  <g transform="translate(176 360)"><rect x="0" y="0" width="36" height="46" rx="10" fill="#33293d"/><rect x="42" y="0" width="36" height="46" rx="10" fill="#33293d"/><rect x="30" y="12" width="18" height="14" fill="#33293d"/><circle cx="18" cy="40" r="11" fill="#9fd8ff"/><circle cx="60" cy="40" r="11" fill="#9fd8ff"/></g>
-  <!-- ABC speech bubble -->
-  <path d="M292 34h186a26 26 0 0 1 26 26v66a26 26 0 0 1-26 26h-40l-38 40 6-40h-114a26 26 0 0 1-26-26V60a26 26 0 0 1 26-26z" fill="#ffffff" stroke="#33293d" stroke-width="8" stroke-linejoin="round"/>
-  <g font-family="Arial Rounded MT Bold, Arial Black, Arial, sans-serif" font-weight="900" font-size="92" text-anchor="middle">
-    <text x="322" y="128" fill="#e2463a">A</text><text x="385" y="128" fill="#2f7fd8">B</text><text x="446" y="128" fill="#f29a1e">C</text>
-  </g>
+  <defs>
+    <radialGradient id="bgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#fff6c9"/><stop offset=".62" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffb84a"/></radialGradient>
+    <radialGradient id="bodyG" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#9ef0b0"/><stop offset="1" stop-color="#43c47a"/></radialGradient>
+    <radialGradient id="shellG" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1e7d6"/></radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgG)"/>
+  <g fill="#ffffff" opacity=".7"><path d="M84 112l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/><path d="M430 300l6 13 13 6-13 6-6 13-6-13-13-6 13-6z"/><circle cx="440" cy="150" r="7"/><circle cx="70" cy="330" r="6"/></g>
+  <!-- tail -->
+  <path d="M352 392c46 4 76-18 86-52 4 30-14 74-74 84z" fill="#43c47a"/>
+  <!-- body -->
+  <ellipse cx="256" cy="320" rx="118" ry="92" fill="url(#bodyG)"/>
+  <ellipse cx="256" cy="344" rx="70" ry="54" fill="#fff3c4"/>
+  <!-- arms -->
+  <path d="M150 300c-24 2-40-10-40-26 14-2 32 4 44 12z" fill="#43c47a"/>
+  
+  <!-- bottom eggshell -->
+  <path d="M118 360l30-26 28 28 28-28 28 28 28-28 28 28 28-28 28 28 30-26 4 30c0 74-62 118-142 118s-142-44-142-118z" fill="url(#shellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
+  <!-- back spikes peeking -->
+  <g fill="#ff9d5c"><path d="M378 168l40-6-22 34z"/><path d="M388 222l38 6-32 24z"/></g>
+  <!-- head -->
+  <ellipse cx="256" cy="212" rx="138" ry="118" fill="url(#bodyG)"/>
+  <!-- eggshell hat -->
+  <path d="M138 150c6-62 58-108 118-108s112 46 118 108l-26-18-26 22-26-22-28 22-26-22-26 22-26-22-26 22z" fill="url(#shellG)" stroke="#c9b48f" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="#ffb3c7"><ellipse cx="206" cy="82" rx="12" ry="9"/><ellipse cx="300" cy="96" rx="9" ry="7"/></g><ellipse cx="252" cy="66" rx="7" ry="5" fill="#9bd7ff"/>
+  <!-- eyes -->
+  <g><ellipse cx="200" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="210" cy="200" r="12" fill="#fff"/><circle cx="190" cy="228" r="6" fill="#fff"/>
+     <ellipse cx="312" cy="214" rx="30" ry="36" fill="#2a2333"/><circle cx="322" cy="200" r="12" fill="#fff"/><circle cx="302" cy="228" r="6" fill="#fff"/></g>
+  <!-- waving hand -->
+  <path d="M360 300Q396 284 414 236" fill="none" stroke="#43c47a" stroke-width="38" stroke-linecap="round"/><circle cx="416" cy="228" r="24" fill="#52cc85"/><path d="M402 210q-4-14 6-18M420 204q0-14 10-14M434 214q6-12 16-8" stroke="#43c47a" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- cheeks -->
+  <ellipse cx="160" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/><ellipse cx="352" cy="262" rx="24" ry="14" fill="#ff8fa8" opacity=".75"/>
+  <!-- mouth -->
+  <path d="M226 262q30 36 60 0" fill="#ff6b7d" stroke="#2a2333" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M240 276q16 10 32 0" fill="#ffb0bd"/>
+  <!-- nostrils -->
+  <circle cx="246" cy="246" r="3.5" fill="#2e8a55"/><circle cx="266" cy="246" r="3.5" fill="#2e8a55"/>
 </svg>

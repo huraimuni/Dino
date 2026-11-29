@@ -420,9 +420,93 @@ body[data-mode="run"] #fact{display:none}
   .nav{width:52px; height:52px}
   #fact{font-size:14px}
 }
+#splash{position:fixed; inset:0; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  background:linear-gradient(#8fd0f5,#e9f7ff 62%,#cfeab8); color:#33293d; text-align:center; transition:opacity .5s ease; padding:24px; box-sizing:border-box}
+#splash.out{opacity:0; pointer-events:none}
+#splash .sp-icon{width:min(150px,30vmin); height:min(150px,30vmin); border-radius:24%; box-shadow:0 10px 30px rgba(40,30,60,.2); animation:spbob 1.6s ease-in-out infinite}
+#splash .sp-icon svg{width:100%; height:100%; display:block}
+@keyframes spbob{50%{transform:translateY(-8px) rotate(-2deg)}}
+#splash h2{margin:0; font-family:'Jua',var(--f-display),sans-serif; font-weight:400; font-size:clamp(28px,6vmin,44px)}
+#splash .sp-bar{width:min(280px,60vw); height:14px; border-radius:999px; background:rgba(255,255,255,.75); overflow:hidden; box-shadow:inset 0 0 0 2px rgba(51,41,61,.12)}
+#splash .sp-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#ffb347,#ff8a4c); transition:width .4s ease}
+#splash .sp-tip{font-family:'Jua',sans-serif; font-size:clamp(16px,3.4vmin,22px); min-height:1.4em}
+#splash .sp-tip b{color:#e2574c; font-weight:400}
+#splash .sp-err{display:none; font-size:15px; max-width:420px} #splash.err .sp-err{display:block} #splash.err .sp-bar{display:none}
+#splash .sp-err button{margin-top:10px; font:inherit; font-family:'Jua',sans-serif; font-size:18px; border:none; border-radius:999px; padding:10px 22px; background:#ff8a4c; color:#fff}
+body:not([data-park="lobby"]) #boardBtn{display:none}
+#boardPanel{position:fixed; inset:0; z-index:13; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+#boardPanel[hidden]{display:none}
+.board-card{max-width:720px; max-height:calc(100% - 8px); overflow:auto}
+.bd-msg{text-align:center; padding:18px 6px; color:var(--muted); line-height:1.6}
+.bd-msg b{color:var(--ink); font-size:20px}
+.bd-tabs{display:flex; flex-wrap:wrap; gap:6px}
+.bd-tab,.bd-radio span{border:none; border-radius:999px; padding:6px 12px; background:#fff; box-shadow:inset 0 0 0 2px var(--line); font-family:var(--f-display); font-size:15px; color:var(--ink); cursor:pointer; display:inline-block}
+.bd-tab.on,.bd-radio input:checked+span{background:var(--accent); color:#fff; box-shadow:none}
+.bd-radio input{position:absolute; opacity:0; pointer-events:none}
+.btn.bd-go{position:static; width:auto; height:44px; padding:0 18px; background:var(--accent); color:#fff; border-radius:999px; font-family:var(--f-display); font-size:17px; transform:none}
+.bd-write{align-self:flex-end}
+.bd-list{display:flex; flex-direction:column; gap:8px}
+.bd-item{text-align:left; border:none; border-radius:16px; background:#fff; padding:10px 14px; display:flex; flex-direction:column; gap:3px; cursor:pointer; box-shadow:inset 0 0 0 2px var(--line); font:inherit; color:var(--ink)}
+.bd-item b{font-size:17px; font-weight:600} .bd-item small,.bd-post small,.bd-c small{color:var(--muted); font-size:13px}
+.bd-cat{align-self:flex-start; font-size:12px; background:#fff1c4; color:#7a4a12; border-radius:999px; padding:1px 8px; font-family:var(--f-display)}
+.bd-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap} .bd-row input{flex:1; min-width:0}
+.board-card textarea{font:inherit; font-size:16px; padding:10px 14px; border-radius:14px; border:2px solid var(--line); resize:vertical; background:#fff; color:var(--ink)}
+.bd-rule{font-size:13px!important; background:#fff7e0; border-radius:12px; padding:8px 12px; color:#7a5a1a!important}
+.bd-err{color:#d0453a!important; min-height:1em; font-size:14px}
+.bd-back{align-self:flex-start}
+.bd-post{background:#fff; border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:4px; box-shadow:inset 0 0 0 2px var(--line)}
+.bd-post h4{margin:0; font-size:20px} .bd-text{white-space:pre-wrap; line-height:1.6; margin-top:6px; word-break:break-word}
+.board-card h5{margin:6px 0 0; font-family:var(--f-display); font-weight:400; font-size:17px}
+.bd-comments{display:flex; flex-direction:column; gap:6px}
+.bd-c{background:#fff; border-radius:12px; padding:8px 12px; position:relative} .bd-c p{margin:2px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word}
+.bd-crep{position:absolute; top:6px; right:8px; border:none; background:none; cursor:pointer; opacity:.55; font-size:13px}
+.bd-cw #bdCN{flex:0 0 90px}
 </style>
 </head>
 <body>
+
+
+<div id="splash" role="status" aria-live="polite">
+  <div class="sp-icon"><svg viewBox="0 0 512 512" aria-hidden="true">
+  <defs><linearGradient id="splSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#c9ecff"/></linearGradient></defs>
+  <rect width="512" height="512" rx="112" fill="url(#splSky)"/>
+  <circle cx="70" cy="86" r="34" fill="#ffd34d"/>
+  <path d="M0 380 Q130 320 256 360 T512 350 V512 H0Z" fill="#8fcf6a"/>
+  <path d="M0 430 Q150 390 300 420 T512 410 V512 H0Z" fill="#6fb85a"/>
+  <!-- dino -->
+  <path d="M120 420c30-18 46-50 46-96 0-62 42-106 104-106h54c44 0 74 30 74 70 0 38-28 60-62 60h-28c-4 52-30 84-74 100l20 46h-40l-18-40-50 14z" fill="#5fb65a"/>
+  <path d="M168 300c18-8 34 4 30 22-4 16-22 22-36 14" fill="#4f9e4c"/>
+  <circle cx="330" cy="268" r="24" fill="#22202a"/><circle cx="338" cy="259" r="9" fill="#fff"/><circle cx="322" cy="278" r="4" fill="#fff"/>
+  <ellipse cx="372" cy="306" rx="20" ry="11" fill="#ff9fb2"/>
+  <path d="M340 322q18 12 34 0" stroke="#22202a" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- explorer hat -->
+  <ellipse cx="298" cy="214" rx="116" ry="26" fill="#d9c28a"/>
+  <path d="M222 212c4-56 40-84 80-84s72 28 76 84z" fill="#ecdcae"/>
+  <path d="M224 196h152v18H224z" fill="#7a5a3a"/>
+  <!-- binoculars -->
+  <g transform="translate(176 360)"><rect x="0" y="0" width="36" height="46" rx="10" fill="#33293d"/><rect x="42" y="0" width="36" height="46" rx="10" fill="#33293d"/><rect x="30" y="12" width="18" height="14" fill="#33293d"/><circle cx="18" cy="40" r="11" fill="#9fd8ff"/><circle cx="60" cy="40" r="11" fill="#9fd8ff"/></g>
+  <!-- ABC speech bubble -->
+  <path d="M292 34h186a26 26 0 0 1 26 26v66a26 26 0 0 1-26 26h-40l-38 40 6-40h-114a26 26 0 0 1-26-26V60a26 26 0 0 1 26-26z" fill="#ffffff" stroke="#33293d" stroke-width="8" stroke-linejoin="round"/>
+  <g font-family="Arial Rounded MT Bold, Arial Black, Arial, sans-serif" font-weight="900" font-size="92" text-anchor="middle">
+    <text x="322" y="128" fill="#e2463a">A</text><text x="385" y="128" fill="#2f7fd8">B</text><text x="446" y="128" fill="#f29a1e">C</text>
+  </g>
+</svg>
+</div>
+  <h2>딱알 영어 탐험</h2>
+  <div class="sp-bar"><i id="spBar"></i></div>
+  <div class="sp-tip" id="spTip"><b>Hello!</b> 같이 탐험 가자!</div>
+  <div class="sp-err">인터넷이 느리거나 끊겼어요. 연결을 확인하고 다시 해 주세요.<br><button type="button" onclick="location.reload()">다시 열기</button></div>
+</div>
+<script>
+(function(){ var t0=Date.now(), tips=['<b>Hello!</b> 같이 탐험 가자!','<b>Let\'s go!</b> 출발해요!','<b>Wow!</b> 무엇을 만날까요?','<b>Look!</b> 친구들이 기다려요!'], k=0, w=8;
+  var bar=document.getElementById('spBar'), tip=document.getElementById('spTip');
+  var iv=setInterval(function(){ w+=(92-w)*0.12; if(bar) bar.style.width=w+'%'; k++; if(k%6===0&&tip) tip.innerHTML=tips[(k/6)%tips.length]; },250);
+  window.__splashDone=function(){ clearInterval(iv); if(bar) bar.style.width='100%'; var wait=Math.max(0,1200-(Date.now()-t0));
+    setTimeout(function(){ var s=document.getElementById('splash'); if(!s) return; s.classList.add('out'); setTimeout(function(){ s.remove(); },600); },wait); };
+  window.__splashFail=function(){ clearInterval(iv); var s=document.getElementById('splash'); if(s) s.classList.add('err'); };
+  setTimeout(function(){ if(document.getElementById('splash')&&!window.__appReady) window.__splashFail(); },25000);
+})();
+</script>
 
 
 <div id="stage" aria-label="탐험 3D 장면"></div>
@@ -458,6 +542,7 @@ body[data-mode="run"] #fact{display:none}
     </button>
     <button class="btn" id="quizBtn" type="button" aria-label="영어 퀴즈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span class="lbl">퀴즈</span></button>
     <button class="btn" id="dexBtn" type="button" aria-label="찾은 친구 도감"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5.5h6.5A2.5 2.5 0 0 1 12 8v12a2 2 0 0 0-2-2H3zM21 5.5h-6.5A2.5 2.5 0 0 0 12 8v12a2 2 0 0 1 2-2h7z"/></svg><span class="lbl">도감</span></button>
+    <button class="btn" id="boardBtn" type="button" aria-label="부모님 게시판"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="lbl">게시판</span></button>
     <button class="btn" id="nameBtn" type="button" aria-label="부모님 설정">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15.5 14.6c3 .1 5.5 2.2 5.5 5.4"/></svg>
       <span class="lbl">설정</span>
@@ -557,7 +642,7 @@ body[data-mode="run"] #fact{display:none}
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 43</p>
+    <p class="played">버전 44</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -645,6 +730,7 @@ body[data-mode="run"] #fact{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
+if(!window.THREE&&window.__splashFail) window.__splashFail();
 (function(){
 if(!window.THREE || !THREE.OrbitControls){ document.getElementById('fail').hidden=false; return; }
 const PI=Math.PI, V3=THREE.Vector3;
@@ -4140,8 +4226,95 @@ $('homeBtn').onclick=()=>openLobby(true);
 setMode('explore',false);
 openLobby(false);
 requestAnimationFrame(frame);
+window.__appReady=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(window.__splashDone) window.__splashDone(); }));
 })();
 </script>
+<div id="boardPanel" hidden>
+  <div class="name-card board-card" role="dialog" aria-labelledby="bdTitle">
+    <div class="dex-head"><h3 id="bdTitle">부모님 게시판</h3><button type="button" class="btn soft" id="bdClose">닫기</button></div>
+    <div id="bdBody"></div>
+  </div>
+</div>
+<script>
+/* ---------- 부모님 게시판: posts are stored in Supabase (free). Fill in the two values below. ---------- */
+const BOARD={url:'', key:''};
+(function(){
+const $=id=>document.getElementById(id), body=$('bdBody');
+const CATS=[['all','전체'],['free','자유 이야기'],['tip','영어 공부 팁'],['brag','우리 아이 자랑'],['idea','앱 건의']];
+const catName=c=>(CATS.find(x=>x[0]===c)||[,''])[1];
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BAD=/(시발|씨발|ㅅㅂ|병신|ㅂㅅ|개새|좆|존나|지랄|미친놈|미친년|fuck|shit)/i;
+const PRIV=/(01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}|\d{6}[-\s]?[1-4]\d{6}|카톡\s*아이디|오픈\s*채팅|open\.kakao)/i;
+const ls={get:k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } },set:(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} }};
+let cat='all', posts=[], cur=null;
+const ago=s=>{ const d=(Date.now()-new Date(s))/1000; return d<60?'방금':d<3600?Math.floor(d/60)+'분 전':d<86400?Math.floor(d/3600)+'시간 전':d<86400*7?Math.floor(d/86400)+'일 전':new Date(s).toLocaleDateString('ko-KR'); };
+function api(path,opt){ opt=opt||{}; const h={'apikey':BOARD.key,'Content-Type':'application/json'}; if(!/^sb_publishable/.test(BOARD.key)) h.Authorization='Bearer '+BOARD.key; if(opt.prefer) h.Prefer=opt.prefer;
+  return fetch(BOARD.url.replace(/\/$/,'')+'/rest/v1/'+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined})
+    .then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.status===204?null:r.json().catch(()=>null); }); }
+function msg(t){ body.innerHTML=`<p class="bd-msg">${t}</p>`; }
+function gate(next){
+  if(sessionStorage.getItem('bdGate')) return next();
+  const a=6+Math.floor(Math.random()*9), b=5+Math.floor(Math.random()*9);
+  body.innerHTML=`<p class="bd-msg">부모님만 들어올 수 있어요.<br>정답을 입력해 주세요: <b>${a} + ${b} = ?</b></p><div class="bd-row"><input id="bdGateIn" inputmode="numeric" maxlength="3" aria-label="정답"><button type="button" class="btn bd-go" id="bdGateGo">확인</button></div>`;
+  const go=()=>{ if(+$('bdGateIn').value===a+b){ try{ sessionStorage.setItem('bdGate','1'); }catch(e){} next(); } else { $('bdGateIn').value=''; $('bdGateIn').placeholder='다시 해 볼까요?'; } };
+  $('bdGateGo').onclick=go; $('bdGateIn').onkeydown=e=>{ if(e.key==='Enter') go(); }; setTimeout(()=>$('bdGateIn').focus(),50);
+}
+function list(){
+  cur=null; $('bdTitle').textContent='부모님 게시판';
+  if(!BOARD.url||!BOARD.key){ msg('게시판을 준비하고 있어요. 곧 열려요! 🙂'); return; }
+  body.innerHTML=`<div class="bd-tabs">${CATS.map(c=>`<button type="button" class="bd-tab${c[0]===cat?' on':''}" data-c="${c[0]}">${c[1]}</button>`).join('')}</div>
+    <button type="button" class="btn bd-go bd-write" id="bdWrite">✏️ 글쓰기</button><div id="bdList" class="bd-list"><p class="bd-msg">불러오는 중…</p></div>`;
+  body.querySelectorAll('.bd-tab').forEach(b=>b.onclick=()=>{ cat=b.dataset.c; list(); });
+  $('bdWrite').onclick=write;
+  api('posts?select=id,created_at,cat,nick,title,likes,comments&order=created_at.desc&limit=50'+(cat==='all'?'':'&cat=eq.'+cat)).then(r=>{ posts=r||[];
+    $('bdList').innerHTML=posts.length?posts.map(p=>`<button type="button" class="bd-item" data-id="${p.id}"><span class="bd-cat">${esc(catName(p.cat))}</span><b>${esc(p.title)}</b><small>${esc(p.nick)} · ${ago(p.created_at)} · ♥ ${p.likes} · 💬 ${p.comments}</small></button>`).join(''):'<p class="bd-msg">아직 글이 없어요. 첫 글을 남겨 주세요!</p>';
+    $('bdList').querySelectorAll('.bd-item').forEach(b=>b.onclick=()=>read(+b.dataset.id));
+  }).catch(()=>{ $('bdList').innerHTML='<p class="bd-msg">글을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'; });
+}
+function check(t){ if(BAD.test(t)) return '고운 말을 써 주세요.'; if(PRIV.test(t)) return '전화번호·주민번호·카톡 아이디 같은 개인정보는 올릴 수 없어요.'; return ''; }
+function write(){
+  $('bdTitle').textContent='글쓰기';
+  body.innerHTML=`<p class="bd-rule">아이 이름·얼굴 사진·사는 곳·연락처는 올리지 마세요. 광고와 나쁜 말은 안 돼요. 신고가 3번 쌓이면 글이 숨겨져요.</p>
+    <label>분류</label><div class="bd-tabs">${CATS.slice(1).map((c,i)=>`<label class="bd-radio"><input type="radio" name="bdCat" value="${c[0]}"${i?'':' checked'}><span>${c[1]}</span></label>`).join('')}</div>
+    <label for="bdNick">별명</label><input id="bdNick" maxlength="12" placeholder="예: 공룡맘" value="${esc(ls.get('bdNick')||'')}">
+    <label for="bdT">제목</label><input id="bdT" maxlength="60">
+    <label for="bdB">내용</label><textarea id="bdB" maxlength="2000" rows="6"></textarea>
+    <p class="bd-err" id="bdErr"></p>
+    <div class="bd-row"><button type="button" class="btn soft" id="bdCancel">취소</button><button type="button" class="btn bd-go" id="bdSend">올리기</button></div>`;
+  $('bdCancel').onclick=list;
+  $('bdSend').onclick=()=>{ const nick=$('bdNick').value.trim(), title=$('bdT').value.trim(), text=$('bdB').value.trim(), c=(body.querySelector('input[name="bdCat"]:checked')||{}).value||'free';
+    const err=!nick?'별명을 적어 주세요.':!title?'제목을 적어 주세요.':!text?'내용을 적어 주세요.':check(nick+' '+title+' '+text)||(Date.now()-(+ls.get('bdLast')||0)<60000?'글은 1분에 하나씩 올릴 수 있어요.':'');
+    if(err){ $('bdErr').textContent=err; return; }
+    $('bdSend').disabled=true; ls.set('bdNick',nick);
+    api('posts',{method:'POST',body:{cat:c,nick,title,body:text},prefer:'return=representation'}).then(r=>{ ls.set('bdLast',Date.now()); cat='all'; const p=r&&r[0]; p?read(p.id):list(); })
+      .catch(()=>{ $('bdSend').disabled=false; $('bdErr').textContent='올리지 못했어요. 잠시 뒤 다시 해 주세요.'; }); };
+}
+function read(id){
+  $('bdTitle').textContent='게시글'; body.innerHTML='<p class="bd-msg">불러오는 중…</p>';
+  Promise.all([api('posts?select=*&id=eq.'+id),api('comments?select=id,created_at,nick,body&post_id=eq.'+id+'&order=created_at.asc&limit=200')]).then(([pr,cm])=>{
+    const p=pr&&pr[0]; if(!p){ msg('글이 없어요. 지워졌거나 숨겨졌어요.'); return; } cur=p;
+    const liked=(ls.get('bdLiked')||'').split(',').includes(String(id));
+    body.innerHTML=`<button type="button" class="btn soft bd-back" id="bdBack">← 목록</button>
+      <article class="bd-post"><span class="bd-cat">${esc(catName(p.cat))}</span><h4>${esc(p.title)}</h4><small>${esc(p.nick)} · ${ago(p.created_at)}</small><div class="bd-text">${esc(p.body)}</div></article>
+      <div class="bd-row"><button type="button" class="btn soft" id="bdLike"${liked?' disabled':''}>♥ 좋아요 ${p.likes}</button><button type="button" class="btn soft bd-rep" id="bdRep">🚩 신고</button></div>
+      <h5>댓글 ${cm.length}</h5><div class="bd-comments">${cm.map(c=>`<div class="bd-c"><b>${esc(c.nick)}</b> <small>${ago(c.created_at)}</small><button type="button" class="bd-crep" data-id="${c.id}" aria-label="댓글 신고">🚩</button><p>${esc(c.body)}</p></div>`).join('')||'<p class="bd-msg">첫 댓글을 남겨 주세요.</p>'}</div>
+      <div class="bd-row bd-cw"><input id="bdCN" maxlength="12" placeholder="별명" value="${esc(ls.get('bdNick')||'')}"><input id="bdCB" maxlength="500" placeholder="댓글을 적어 주세요"><button type="button" class="btn bd-go" id="bdCS">등록</button></div><p class="bd-err" id="bdErr"></p>`;
+    $('bdBack').onclick=list;
+    $('bdLike').onclick=()=>{ $('bdLike').disabled=true; api('rpc/like_post',{method:'POST',body:{pid:id}}).then(()=>{ ls.set('bdLiked',(ls.get('bdLiked')||'')+','+id); $('bdLike').textContent='♥ 좋아요 '+(p.likes+1); }).catch(()=>{ $('bdLike').disabled=false; }); };
+    $('bdRep').onclick=()=>{ if(!confirm('이 글을 신고할까요? 신고가 3번 쌓이면 숨겨져요.')) return; api('rpc/report_post',{method:'POST',body:{pid:id}}).then(()=>{ $('bdRep').disabled=true; $('bdRep').textContent='신고했어요'; }).catch(()=>{}); };
+    body.querySelectorAll('.bd-crep').forEach(b=>b.onclick=()=>{ if(!confirm('이 댓글을 신고할까요?')) return; api('rpc/report_comment',{method:'POST',body:{cid:+b.dataset.id}}).then(()=>{ b.disabled=true; b.textContent='✓'; }).catch(()=>{}); });
+    $('bdCS').onclick=()=>{ const nick=$('bdCN').value.trim(), text=$('bdCB').value.trim();
+      const err=!nick?'별명을 적어 주세요.':!text?'댓글을 적어 주세요.':check(nick+' '+text)||(Date.now()-(+ls.get('bdLastC')||0)<15000?'댓글은 잠시 뒤에 다시 달 수 있어요.':'');
+      if(err){ $('bdErr').textContent=err; return; } $('bdCS').disabled=true; ls.set('bdNick',nick);
+      api('comments',{method:'POST',body:{post_id:id,nick,body:text}}).then(()=>{ ls.set('bdLastC',Date.now()); read(id); }).catch(()=>{ $('bdCS').disabled=false; $('bdErr').textContent='등록하지 못했어요.'; }); };
+  }).catch(()=>msg('글을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'));
+}
+$('boardBtn').onclick=()=>{ $('boardPanel').hidden=false; gate(list); };
+$('bdClose').onclick=()=>{ $('boardPanel').hidden=true; };
+$('boardPanel').addEventListener('click',e=>{ if(e.target.id==='boardPanel') $('boardPanel').hidden=true; });
+})();
+</script>
+
 
 </body>
 </html>

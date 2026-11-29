@@ -522,8 +522,13 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 /* Phones held upright: run the app inside a frame turned sideways, so it is always landscape */
 if(!window.__shell)(function(){
   var q=new URLSearchParams(location.search);
-  if(q.has('inner')||window.top!==window||!/^https?:$/.test(location.protocol)||!/github\.io$|^localhost$|^127\./.test(location.hostname)) return;
-  if(!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)) return;
+  if(q.has('inner')||window.top!==window||!/^https?:$/.test(location.protocol)) return;
+  var pref=null; try{ pref=localStorage.getItem('landMode'); }catch(e){}
+  if(q.has('land')){ pref='1'; try{ localStorage.setItem('landMode','1'); }catch(e){} }
+  if(q.has('portrait')){ pref='0'; try{ localStorage.setItem('landMode','0'); }catch(e){} }
+  var touch=window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+  if(pref==='0'||(pref!=='1'&&!touch)) return;
+  q.delete('land'); q.delete('portrait');
   window.__shell=true;
   var st=document.createElement('style');
   st.textContent='html.shell,html.shell body{margin:0;height:100%;overflow:hidden;background:#8fd0f5} html.shell body>*:not(#shellFrame){display:none!important} #shellFrame{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#8fd0f5}';
@@ -627,6 +632,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
       <span class="lbl">처음으로</span>
     </button>
+    <button class="btn" id="rotBtn" type="button" aria-label="화면 가로 세로 바꾸기" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="13" height="9" rx="2"/><path d="M19 13a6 6 0 0 0-6-8l2-2M13 5l2 2"/></svg><span class="lbl"><span id="rotLbl">가로로</span> 보기</span></button>
     <button class="btn" id="fsBtn" type="button" aria-label="전체화면">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="fs-in" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="fs-out" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
       <span class="lbl" id="fsLbl">전체화면</span>
@@ -694,7 +700,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
     <div class="rot-title" id="rotTitle">옆으로 돌려 주세요</div>
     <p class="rot-sub" id="rotHint">가로로 보면 공룡들이 더 크게 보여요.<br>화면이 안 돌아가면 화면 회전 잠금을 꺼 주세요.</p>
     <div class="rot-btns">
-      <button class="btn primary" id="lockBtn" type="button" hidden>가로 화면으로 열기</button>
+      <button class="btn primary" id="lockBtn" type="button">↻ 가로로 보기</button>
       <button class="btn ghost" id="keepBtn" type="button">세로로 볼게요</button>
     </div>
   </div>
@@ -733,7 +739,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 49</p>
+    <p class="played">버전 50</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -2406,14 +2412,23 @@ $('soundBtn').onclick=e=>{ soundOn=!soundOn; e.currentTarget.setAttribute('aria-
 /* landscape helpers */
 try{ if(sessionStorage.getItem('keepPortrait')) document.documentElement.classList.add('keep-portrait'); }catch(e){}
 $('keepBtn').onclick=()=>{ document.documentElement.classList.add('keep-portrait'); try{ sessionStorage.setItem('keepPortrait','1'); }catch(e){} };
-if(document.fullscreenEnabled && screen.orientation && screen.orientation.lock){
-  const lb=$('lockBtn'); lb.hidden=false;
-  lb.onclick=async()=>{
-    try{ await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); }
-    catch(e){ lb.hidden=true; try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(_){}
-      $('rotHint').textContent='휴대폰을 직접 옆으로 돌려 주세요. 화면이 안 돌아가면 화면 회전 잠금을 꺼 주세요.'; }
-  };
+/* 가로로 보기 / 세로로 보기: turn the whole app sideways on upright phones */
+const inShell=(()=>{ try{ return window.parent!==window&&!!window.parent.__shell; }catch(e){ return false; } })();
+function goLand(on){
+  try{ localStorage.setItem('landMode',on?'1':'0'); }catch(e){}
+  const W=inShell?window.parent:window;
+  if(/^https?:$/.test(W.location.protocol)&&W===window.top){ const u=new URL(W.location.href); u.searchParams.delete('inner'); u.searchParams.delete('land'); u.searchParams.delete('portrait'); u.searchParams.set(on?'land':'portrait','1'); W.location.href=u.toString(); return true; }
+  return false;
 }
+$('lockBtn').onclick=async()=>{
+  if(goLand(true)) return;
+  try{ await document.documentElement.requestFullscreen(); await screen.orientation.lock('landscape'); return; }catch(e){ try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(_){} }
+  $('rotHint').textContent='여기(앱 안 미리보기)에서는 자동으로 돌릴 수 없어요. 크롬이나 삼성 인터넷에서 huraimuni.github.io/Dino 를 열고 "가로로 보기"를 눌러 주세요.';
+};
+{ const b=$('rotBtn'), touch=matchMedia('(pointer:coarse)').matches;
+  const sync=()=>{ const port=innerHeight>innerWidth; b.hidden=!(touch&&(inShell||port)); $('rotLbl').textContent=inShell?'세로로':'가로로'; };
+  b.onclick=()=>{ if(inShell){ goLand(false); } else if(!goLand(true)) $('lockBtn').onclick(); };
+  sync(); addEventListener('resize',sync); }
 
 /* kid walks next to the dino you're looking at */
 function moveKid(x,z){ const t=clock.getElapsedTime();

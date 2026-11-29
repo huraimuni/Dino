@@ -463,6 +463,12 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 .bd-c{background:#fff; border-radius:12px; padding:8px 12px; position:relative} .bd-c p{margin:2px 0 0; color:var(--ink); white-space:pre-wrap; word-break:break-word}
 .bd-crep{position:absolute; top:6px; right:8px; border:none; background:none; cursor:pointer; opacity:.55; font-size:13px}
 .bd-cw #bdCN{flex:0 0 90px}
+#subtitle .sub-ava{position:absolute; left:-14px; top:-16px; width:54px; height:54px; border-radius:50%; background:#fff3c4; box-shadow:0 3px 8px rgba(0,0,0,.25); display:grid; place-items:center; animation:avabob 1s ease-in-out infinite}
+#subtitle .sub-ava svg{width:48px; height:48px}
+@keyframes avabob{50%{transform:translateY(-3px) rotate(-4deg)}}
+@media (orientation:landscape) and (max-height:520px){ #subtitle .sub-ava{width:42px; height:42px; left:-10px; top:-12px} #subtitle .sub-ava svg{width:38px; height:38px} }
+.quiz-alk{width:64px; height:64px; flex:none} .quiz-alk.yay{animation:alkyay .9s ease} @keyframes alkyay{30%{transform:translateY(-14px) rotate(-8deg)}60%{transform:translateY(0) rotate(6deg)}}
+.quiz-alk.oops{animation:alkoops .6s ease} @keyframes alkoops{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 </style>
 </head>
 <body>
@@ -678,7 +684,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 46</p>
+    <p class="played">버전 47</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -709,7 +715,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
 
 <div id="quizPanel" hidden>
   <div class="quiz-card" role="dialog" aria-labelledby="quizQ">
-    <div class="quiz-top"><div class="quiz-stars" id="quizStars"></div><button type="button" class="btn soft" id="quizClose">그만하기</button></div>
+    <div class="quiz-top"><span class="quiz-alk" id="quizAlk" aria-hidden="true"></span><div class="quiz-stars" id="quizStars"></div><button type="button" class="btn soft" id="quizClose">그만하기</button></div>
     <button type="button" class="quiz-q" id="quizQ"></button>
     <div class="quiz-ko" id="quizKo"></div>
     <div class="quiz-opts" id="quizOpts"></div>
@@ -2108,11 +2114,11 @@ const aOrAn=w=>/^[aeiou]/i.test(w)&&!/^(the |uni)/i.test(w)?'an '+w:(/^the /i.te
 function speakParts(parts,delay){
   if(!soundOn || !window.speechSynthesis) return;
   const go=()=>{ try{
-    seqId++; speechSynthesis.cancel();
+    seqId++; seqBusy=false; speechSynthesis.cancel();
     const vs=speechSynthesis.getVoices();
     const hold=subHold; subHold=false; const real=parts.filter(q=>q[0]);
     real.forEach(([text,lang],qi)=>{
-      const u=new SpeechSynthesisUtterance(text); u.lang=lang==='en'?'en-US':'ko-KR'; u.rate=lang==='en'?0.8:0.9; u.pitch=1.3;
+      const u=new SpeechSynthesisUtterance(text); u.lang=lang==='en'?'en-US':'ko-KR'; u.rate=lang==='en'?0.8:0.9; u.pitch=lang==='en'?1.6:1.3; if(lang==='en') ALK.talkTo=clock.getElapsedTime()+1+text.length*0.1;
       const v=vs.find(v=>lang==='en'?/^en[-_]US/i.test(v.lang):/^ko/i.test(v.lang))||vs.find(v=>lang==='en'?/^en/i.test(v.lang):false); if(v) u.voice=v;
       if(lang==='en'&&hold) subKaraoke(u,text);
       if(hold&&qi===real.length-1){ const done=()=>{ $('subtitle').classList.add('echo'); clearTimeout(subT); subT=setTimeout(()=>{ $('subtitle').hidden=true; },6000); }; u.onend=done; u.onerror=done; clearTimeout(subT); subT=setTimeout(()=>{ $('subtitle').hidden=true; },15000); }
@@ -2172,8 +2178,8 @@ function subKaraoke(u,text){
 /* tap the big English words to hear them again slowly, then the child repeats */
 function subReplay(){
   const el=$('subtitle'); const en=el.dataset.en; if(!en||!soundOn||!window.speechSynthesis) return;
-  seqId++; speechSynthesis.cancel(); el.classList.remove('echo'); clearTimeout(subT);
-  const u=new SpeechSynthesisUtterance(en); u.lang='en-US'; u.rate=0.6; u.pitch=1.3;
+  seqId++; seqBusy=false; speechSynthesis.cancel(); el.classList.remove('echo'); clearTimeout(subT);
+  const u=new SpeechSynthesisUtterance(en); u.lang='en-US'; u.rate=0.6; u.pitch=1.6; ALK.talkTo=clock.getElapsedTime()+1+en.length*0.17; ALK.hop=clock.getElapsedTime();
   const v=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang)); if(v) u.voice=v;
   subKaraoke(u,en);
   const done=()=>{ el.classList.add('echo'); clearTimeout(subT); subT=setTimeout(()=>{ el.hidden=true; },6000); };
@@ -2185,7 +2191,8 @@ function subtitle(en,ko,pr){
   const el=$('subtitle'); if(!el||engMode==='ko') return; subHold=true;
   if(!el.dataset.wired){ el.dataset.wired='1'; el.addEventListener('click',e=>{ e.stopPropagation(); subReplay(); }); }
   const words=en.split(/\s+/).filter(Boolean); let pos=0;
-  el.innerHTML=`<b>${words.map(w=>{ const st=en.indexOf(w,pos); pos=st+w.length; return `<em data-s="${st}" data-e="${pos}">${w}</em>`; }).join('')}</b><span>${ko}${pr?` · <i>[${pr}]</i>`:''}</span><div class="sub-hint">👆 눌러서 천천히 듣고 따라 해요!</div>`;
+  if(!subtitle.ava){ const m=document.querySelector('.lobby-mascot'); subtitle.ava=m?m.outerHTML.replace('lobby-mascot','sub-ava-svg').replace(/lb(bgG|bodyG|shellG)/g,'av$1'):''; }
+  el.innerHTML=`<span class="sub-ava" aria-hidden="true">${subtitle.ava}</span><b>${words.map(w=>{ const st=en.indexOf(w,pos); pos=st+w.length; return `<em data-s="${st}" data-e="${pos}">${w}</em>`; }).join('')}</b><span>${ko}${pr?` · <i>[${pr}]</i>`:''}</span><div class="sub-hint">👆 눌러서 천천히 듣고 따라 해요!</div>`;
   el.dataset.en=en; el.classList.remove('echo'); el.hidden=false;
   el.style.animation='none'; void el.offsetWidth; el.style.animation='';
   clearTimeout(subT); subT=setTimeout(()=>{ if(!subHold) el.hidden=true; },4200);
@@ -2201,7 +2208,7 @@ function sayPh(key,delay,koOverride){
 function speak(text,delay){
   if(!soundOn || !window.speechSynthesis) return;
   const go=()=>{ try{
-    seqId++; speechSynthesis.cancel();
+    seqId++; seqBusy=false; speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=0.9; u.pitch=1.3;
     const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)); if(v) u.voice=v;
     speechSynthesis.speak(u);
@@ -3025,6 +3032,72 @@ const ACT_LBL={launch:'🚀 발사!',hover:'🚁 날아올라!',beam:'🛸 삐�
 const ACT_SAY={launch:['3, 2, 1, 발사! 슝~','3, 2, 1, blast off!'],hover:['붕~ 하늘로 떠올라요!','Up, up and away!'],beam:['삐용삐용! 외계인 친구가 인사해요!','Beep beep! Hello, friend!'],
   rise:['둥실둥실 하늘 높이!','Up we go!'],spray:['쏴아~ 물을 뿌려요!','Splash!'],smoke:['칙칙폭폭!','Choo choo!'],spin:['빙글빙글!','Round and round!'],dig:['영차! 땅을 파요!','Dig, dig, dig!'],
   spout:['푸우~ 물을 뿜어요!','Whoosh!'],leap:['점프!','Jump!'],zoom:['슝~ 날아가요!','Zoom!'],jet:['부웅~ 엔진 소리!','Vroom!']};
+/* ---------- 알콩이: the baby dino guide who walks with the kids ---------- */
+const ALK={g:null,x:0,z:0,h:0,ph:0,hop:-1,wave:-1,talkTo:0,lastGuide:0,gi:0,park:null,greetAt:-1,tgt:null,arm:null,mouth:null,eyes:[],blinkAt:2};
+function buildAlkong(){
+  const g=new THREE.Group(), inner=new THREE.Group(); g.add(inner); inner.scale.setScalar(0.85);
+  const G='#5fd38e', G2='#43c47a', CREAM='#fff3c4', SH='#fbf6ec';
+  add(inner,ICO1,G,[0,0.36,0],[0.3,0.32,0.28]);
+  add(inner,ICO1,CREAM,[0.13,0.33,0],[0.19,0.22,0.2]);
+  for(const s of [1,-1]) add(inner,ICO1,G2,[0.06,0.07,0.14*s],[0.13,0.08,0.1]);
+  add(inner,cone(0.11,0.36,6),G2,[-0.32,0.24,0],null,[0,0,PI/2+0.45]);
+  const head=new THREE.Group(); head.position.set(0.02,0.8,0); inner.add(head); ALK.head=head;
+  add(head,ICO2,G,[0,0,0],[0.37,0.33,0.37]);
+  for(const s of [1,-1]){
+    ALK.eyes.push(add(head,ICO1,'#2a2333',[0.31,0.02,0.13*s],[0.05,0.08,0.065]));
+    add(head,ICO0,'#ffffff',[0.355,0.06,0.115*s],[0.02,0.02,0.02],null,'basic');
+    add(head,ICO1,'#ff8fa8',[0.27,-0.1,0.25*s],[0.03,0.05,0.075]);
+  }
+  ALK.mouth=add(head,ICO1,'#ff6b7d',[0.35,-0.11,0],[0.03,0.025,0.07]);
+  for(let i=0;i<3;i++) add(head,cone(0.06,0.14,4),'#ff9d5c',[-0.34+i*0.03,0.08-i*0.14,0],null,[0,0,PI/2+0.25]);
+  add(head,new THREE.SphereGeometry(0.4,10,5,0,PI*2,0,PI*0.42),SH,[0,0.03,0]);
+  for(let i=0;i<12;i++){ const a=i/12*PI*2; add(head,cone(0.055,0.11,4),SH,[Math.cos(a)*0.37,0.09,Math.sin(a)*0.37],null,[PI,0,0]); }
+  add(head,ICO0,'#ffb3c7',[0.13,0.38,0.12],[0.04,0.02,0.04]); add(head,ICO0,'#9bd7ff',[-0.12,0.38,-0.08],[0.035,0.02,0.035]); add(head,ICO0,'#ffb3c7',[-0.05,0.36,0.24],[0.03,0.02,0.03]);
+  for(const s of [1,-1]){ const arm=new THREE.Group(); arm.position.set(0.06,0.5,0.27*s); inner.add(arm); add(arm,ICO1,G2,[0,-0.09,0],[0.065,0.13,0.065]); if(s===1) ALK.arm=arm; else ALK.arm2=arm; }
+  const sh=new THREE.Mesh(new THREE.CircleGeometry(0.32,16),new THREE.MeshBasicMaterial({color:'#3a3046',transparent:true,opacity:.14,depthWrite:false})); sh.rotation.x=-PI/2; scene.add(sh); ALK.sh=sh;
+  scene.add(g); ALK.g=g;
+}
+const ALK_GUIDE=[["Let's go this way!",'이쪽으로 가 보자!','렛츠 고 디스 웨이!'],['Follow me!','나를 따라와!','팔로우 미!'],['Who is over there?','저기 누가 있을까?','후 이즈 오버 데어?'],["Let's find more friends!",'친구를 더 찾아보자!','렛츠 파인드 모어 프렌즈!']];
+const ALK_NEAR=['Look! Something is over there!','저기 봐! 뭔가 있어!','룩! 썸띵 이즈 오버 데어!'];
+const ALK_HI=["Hi! I'm Alkong! Let's explore together!",'안녕! 나는 알콩이야! 같이 탐험하자!','하이! 아임 알콩! 렛츠 익스플로어 투게더!'];
+function alkSay(line,delay){ ALK.wave=clock.getElapsedTime()+(delay||0); ALK.lastGuide=clock.getElapsedTime();
+  speakSeq(engMode==='ko'?[{t:line[1],l:'ko'}]:[{t:line[0],l:'en',sub:line},...(engMode==='both'?[{t:line[1],l:'ko'}]:[])],delay||0); }
+function speechBusy(){ if(seqBusy) return true; try{ return window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending); }catch(e){ return false; } }
+function alkongFrame(t,dt){
+  const on=mode==='explore'&&park!=='lobby'&&!!exPark;
+  if(!ALK.g){ if(!on) return; buildAlkong(); }
+  ALK.g.visible=on; ALK.sh.visible=on&&!exPark.vehicle&&!exPark.space&&!exPark.scuba; if(!on){ ALK.park=null; return; }
+  const veh=!!exPark.vehicle, fly=veh||!!exPark.space||!!exPark.scuba, u=exNearestUnfound();
+  if(ALK.park!==exPark.id){ ALK.park=exPark.id; ALK.x=kid.x+2; ALK.z=kid.z+1; ALK.lastGuide=t; if(!alkongFrame.greeted){ alkongFrame.greeted=true; ALK.greetAt=t+3; } }
+  if(ALK.greetAt>0&&t>ALK.greetAt){ if(!speechBusy()){ ALK.greetAt=-1; alkSay(ALK_HI); } else ALK.greetAt=t+1; }
+  if(ex.target!==ALK.tgt){ ALK.tgt=ex.target; ALK.lastGuide=t; if(ex.target) ALK.hop=t; }
+  // stand a little ahead of the kids, toward the next friend to find
+  let dx=Math.cos(ex.heading), dz=-Math.sin(ex.heading);
+  if(u&&!ex.target&&!veh){ const vx=u.wrap.position.x-kid.x, vz=u.wrap.position.z-kid.z, L=Math.hypot(vx,vz)||1; dx=vx/L; dz=vz/L; }
+  const side=veh?2.9:1.15, ahead=veh?0.2:1.2, tx=kid.x+dx*ahead-dz*side, tz=kid.z+dz*ahead+dx*side;
+  const ddx=tx-ALK.x, ddz=tz-ALK.z, d=Math.hypot(ddx,ddz); let moving=false;
+  if(d>40){ ALK.x=tx; ALK.z=tz; }
+  else if(d>0.2){ const st=Math.min(d,Math.min(veh?16:9,1.4+d*2.8)*dt); ALK.x+=ddx/d*st; ALK.z+=ddz/d*st; ALK.ph+=st/0.3*PI; moving=true; ALK.h=Math.atan2(-ddz,ddx); }
+  else { const f=ex.target||u; if(f) ALK.h=Math.atan2(-(f.wrap.position.z-ALK.z),f.wrap.position.x-ALK.x); }
+  ALK.g.rotation.y=angLerp(ALK.g.rotation.y,ALK.h,Math.min(1,dt*6));
+  let y=fly?(veh?1.7:exPark.space?(kid.baseY||0)+0.4:1.1)+0.16*Math.sin(t*2.2):0;
+  if(!fly&&moving) y+=Math.abs(Math.sin(ALK.ph))*0.14;
+  if(ALK.hop>=0&&t>=ALK.hop){ const q=(t-ALK.hop)/0.8; if(q>1) ALK.hop=-1; else y+=Math.abs(Math.sin(q*PI*2))*0.32; }
+  ALK.g.position.set(ALK.x,y,ALK.z); ALK.sh.position.set(ALK.x,0.03,ALK.z);
+  let wz=0.25+0.08*Math.sin(t*2);
+  if(ALK.wave>=0&&t>=ALK.wave){ const q=(t-ALK.wave)/1.8; if(q>1) ALK.wave=-1; else wz=2.5+0.45*Math.sin(q*PI*9); }
+  ALK.arm.rotation.x+=(-wz-ALK.arm.rotation.x)*Math.min(1,dt*12); ALK.arm2.rotation.x=0.25+0.08*Math.sin(t*2+1);
+  if(fly){ ALK.arm.rotation.z=0; }
+  const talking=speechBusy()&&t<ALK.talkTo;
+  ALK.mouth.scale.set(0.03,talking?0.025+0.035*Math.abs(Math.sin(t*14)):0.025,0.07);
+  ALK.head.rotation.z=0.06*Math.sin(t*1.5)+(talking?0.05*Math.sin(t*7):0);
+  if(t>ALK.blinkAt+0.14) ALK.blinkAt=t+2+rnd()*3; const bl=t>ALK.blinkAt?0.15:1; ALK.eyes.forEach(e=>e.scale.y=0.08*bl);
+  // guide: when the kids have been looking around for a while, point the way
+  if(u&&!ex.target&&!speechBusy()&&t-ALK.lastGuide>16&&$('quizPanel').hidden&&$('photoPanel').hidden){
+    const near=Math.hypot(u.wrap.position.x-kid.x,u.wrap.position.z-kid.z)<(veh?30:16);
+    alkSay(near?ALK_NEAR:ALK_GUIDE[(ALK.gi++)%ALK_GUIDE.length]);
+  }
+}
 /* ---------- what each creature or thing is doing, in English ---------- */
 const VB={walk:['walking','걸어가요','워킹','walk'],run:['running','달려요','러닝','walk'],runfast:['running very fast','아주 빨리 달려요','러닝 베리 패스트','walk'],
   roar:['roaring','어흥 소리쳐요','로어링','roar'],eat:['eating','냠냠 먹어요','이팅','eat'],grass:['eating grass','풀을 먹어요','이팅 그래스','eat'],leaves:['eating leaves','나뭇잎을 먹어요','이팅 리브즈','eat'],
@@ -3096,16 +3169,16 @@ function doLine(d,k){
 }
 const capWord=en=>en.replace(/^the /i,'').replace(/^./,c=>c.toUpperCase());
 /* play a list of lines one after another; each English line gets its own big subtitle */
-let seqId=0;
+let seqId=0, seqBusy=false;
 function speakSeq(steps,delay){
-  const id=++seqId; if(!soundOn||!window.speechSynthesis){ const st=steps.find(s=>s.sub); if(st&&engMode!=='ko') subtitle(...st.sub); steps.forEach(s=>s.on&&s.on()); return; }
+  const id=++seqId; seqBusy=true; if(!soundOn||!window.speechSynthesis){ seqBusy=false; const st=steps.find(s=>s.sub); if(st&&engMode!=='ko') subtitle(...st.sub); steps.forEach(s=>s.on&&s.on()); return; }
   let i=0;
   const next=()=>{ if(id!==seqId) return; const st=steps[i++];
-    if(!st){ const el=$('subtitle'); if(!el.hidden){ el.classList.add('echo'); clearTimeout(subT); subT=setTimeout(()=>{ el.hidden=true; },6000); } return; }
+    if(!st){ seqBusy=false; const el=$('subtitle'); if(!el.hidden){ el.classList.add('echo'); clearTimeout(subT); subT=setTimeout(()=>{ el.hidden=true; },6000); } return; }
     try{
       if(st.sub&&engMode!=='ko') subtitle(...st.sub);
       if(st.on) st.on();
-      const u=new SpeechSynthesisUtterance(st.t); u.lang=st.l==='en'?'en-US':'ko-KR'; u.rate=st.r||(st.l==='en'?0.8:0.9); u.pitch=1.3;
+      const u=new SpeechSynthesisUtterance(st.t); u.lang=st.l==='en'?'en-US':'ko-KR'; u.rate=st.r||(st.l==='en'?0.8:0.9); u.pitch=st.l==='en'?1.6:1.3; if(st.l==='en') ALK.talkTo=clock.getElapsedTime()+1+st.t.length*0.1/u.rate;
       const vs=speechSynthesis.getVoices(); const v=vs.find(v=>st.l==='en'?/^en[-_]US/i.test(v.lang):/^ko/i.test(v.lang))||vs.find(v=>st.l==='en'?/^en/i.test(v.lang):false); if(v) u.voice=v;
       if(st.l==='en'&&st.sub) subKaraoke(u,st.t);
       let done=false; const fin=()=>{ if(done) return; done=true; clearTimeout(guard); setTimeout(next,st.gap||250); };
@@ -3875,6 +3948,7 @@ function thumb(d){
 }
 const quiz={n:0,stars:0,ans:null,lock:false};
 function quizAsk(){
+  alkQuizInit();
   const pool=exList.filter(d=>enOf(d.name));
   const found=pool.filter(d=>ex.stamps.found.includes(d.name));
   const base=found.length>=3&&rnd()<0.75?found:pool;
@@ -3897,14 +3971,20 @@ function quizPick(b,d){
   const en=enOf(d.name);
   if(d===quiz.ans){
     quiz.lock=true; b.classList.add('right'); b.querySelector('span').textContent=`${en} [${prOf(d.name)}]`; quiz.stars++; quiz.n++;
-    sfx('hatch'); speakParts(engMode==='ko'?[['딩동댕! '+d.name+'!','ko'],[en,'en']]:[[`Great job! It's ${aOrAn(en)}!`,'en']],0);
+    sfx('hatch'); alkQuiz(true);
+    { const P=QUIZ_YAY[(quiz.n-1)%QUIZ_YAY.length], line=`${P[0]} It's ${aOrAn(en)}!`;
+      speakSeq(engMode==='ko'?[{t:`${P[1]} ${d.name}!`,l:'ko'},{t:en,l:'en'}]:[{t:line,l:'en',sub:[line,`${P[1]} ${d.name}!`,`${P[2]} 잇츠 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}!`]}],0); }
     $('quizStars').innerHTML=[0,1,2,3,4].map(k=>k<quiz.stars?'★':'<span class="off">★</span>').join('');
     setTimeout(()=>{ if($('quizPanel').hidden) return; if(quiz.stars>=5){ quizDone(); } else quizAsk(); },2200);
   } else {
     b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.querySelector('span').textContent=`${en} [${prOf(d.name)}]`;
-    sfx('nope'); speakParts([[`That's ${aOrAn(en)}. Try again!`,'en']],0);
+    sfx('nope'); alkQuiz(false); { const line=`Oops! That's ${aOrAn(en)}. Try again!`; speakSeq([{t:line,l:'en',sub:[line,`앗! 그건 ${d.name}예요. 다시 해 볼까?`,`웁스! 댓츠 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}. 트라이 어게인!`]}],0); }
   }
 }
+const QUIZ_YAY=[['Great job!','딩동댕! 잘했어!','그레잇 잡!'],["Wow! You're so smart!",'우와! 정말 똑똑해!','와우! 유어 쏘 스마트!'],['Super!','최고야!','수퍼!'],['You got it!','맞았어!','유 갓 잇!'],['Awesome!','멋져!','어썸!']];
+function alkQuizInit(){ const el=$('quizAlk'); if(!el.firstChild){ const m=document.querySelector('.lobby-mascot'); if(m) el.innerHTML=m.outerHTML.replace('lobby-mascot','quiz-alk-svg').replace(/lb(bgG|bodyG|shellG)/g,'qz$1').replace('<svg','<svg style="width:100%;height:100%"'); }
+  return el; }
+function alkQuiz(ok){ const el=alkQuizInit(); el.classList.remove('yay','oops'); void el.offsetWidth; el.classList.add(ok?'yay':'oops'); ALK.hop=clock.getElapsedTime(); }
 function quizDone(){
   $('quizQ').innerHTML='🎉 You did it!';
   $('quizKo').innerHTML='다 맞혔어요! 최고예요! · <i>[유 디드 잇!]</i>';
@@ -4237,7 +4317,7 @@ const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
 function frame(){
   const t=clock.getElapsedTime(), amp=reduce?0.3:1, dt=Math.min(0.05,t-(frame.lt??t)); frame.lt=t;
   if(park==='lobby'){ bedTick(dt); requestAnimationFrame(frame); return; }
-  exploreFrame(t,dt); worldFrame(t,dt); runFrame(t,dt); gameFrame(t,dt); bedTick(dt); updatePhotoBtn();
+  exploreFrame(t,dt); alkongFrame(t,dt); worldFrame(t,dt); runFrame(t,dt); gameFrame(t,dt); bedTick(dt); updatePhotoBtn();
   for(const c of KIDS){ const m=c.move; if(!m) continue; const k=Math.min(1,Math.max(0,(t-m.s)/1.0)), e=ease(k);
     c.x=m.x0+(m.x1-m.x0)*e; c.z=m.z0+(m.z1-m.z0)*e;
     c.walk=k<1? Math.abs(Math.sin(k*PI*(c===baby?7:5)))*(c===baby?0.08:0.12) : 0; if(k>=1) c.move=null; }

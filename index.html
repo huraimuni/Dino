@@ -2120,7 +2120,7 @@ const DINOS=[
   {name:'모사사우루스',diet:'sea',era:'백악기',size:'12~17m',len:14,eats:['fish','meat'],fact:'바다의 왕이었던 커다란 바다 도마뱀이에요. 이빨이 아주 튼튼해요. 공룡은 아니에요!',build:()=>bMarine({c:'#4f6f8f',belly:'#cfdbe6',hr:0.42,snout:1.7,jaw:0.9,teeth:true,tail:2.2,fluke:true,body:1.3}),sea:true},
   {name:'브라키오사우루스',diet:'leaf',era:'쥐라기',size:'25~30m',len:27.5,fact:'목이 아주 길어서 높은 나무의 잎도 냠냠 먹었어요.',build:bBrachio},
 ];
-const DIET={sea:['바다 파충류','sky'],meat:['육식 공룡',''],leaf:['초식 공룡','leaf'],sky:['하늘을 나는 익룡','sky'],zmeat:['고기를 먹어요',''],zleaf:['풀을 먹어요','leaf'],zfish:['물고기를 먹어요','sky'],zfruit:['과일을 좋아해요','leaf'],zmix:['뭐든 잘 먹어요','sky'],car:['자동차','sky'],air:['하늘을 날아요','sky'],toy:['장난감','leaf'],bug:['곤충','leaf']};
+const DIET={sea:['바다 파충류','sky'],meat:['육식 공룡',''],leaf:['초식 공룡','leaf'],sky:['하늘을 나는 익룡','sky'],zmeat:['고기를 먹어요',''],zleaf:['풀을 먹어요','leaf'],zfish:['물고기를 먹어요','sky'],zfruit:['과일을 좋아해요','leaf'],zmix:['뭐든 잘 먹어요','sky'],car:['자동차','sky'],air:['하늘을 날아요','sky'],toy:['장난감','leaf'],bug:['곤충','leaf'],word:['영어 단어','leaf']};
 
 /* ---------- layout: true-length parade, small to big ---------- */
 const items=[], pickables=[];
@@ -3365,7 +3365,7 @@ function speakSeq(steps,delay){
 }
 /* build the English lesson for one creature: hear the word several times in different ways */
 function lessonSteps(a,intro,koLine,k){
-  const d=a.d, en=enOf(d.name), line=doLine(d,k), W=en?capWord(en):'', act=()=>{ if(line) actorMove(a,line.anim); };
+  const d=a.d, en=enOf(d.name), line=d.life?{en:d.ex[0],ko:d.ex[1].replace(/[.!?]$/,''),pr:d.ex[2],anim:null}:doLine(d,k), W=en?capWord(en):'', act=()=>{ if(line) actorMove(a,line.anim); };
   if(en&&engMode!=='ko'){ logWord(d.name,'h'); if(line) logSent(line.en); }
   if(engMode==='ko'||!en) return [{t:(koLine?koLine+' ':'')+(line?line.ko+'.':''),l:'ko',on:act}];
   const S=[];
@@ -3521,8 +3521,8 @@ function discover(a){
   const dur=actorSound(a);
   const all=ex.stamps.found.length===exList.length;
   { const en=enOf(d.name);
-    const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:'');
-    const intro=en?[`Wow! You found ${aOrAn(en)}!`,`우와! ${josa(d.name,'을','를')} 찾았어요!`,`와우! 유 파운드 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}!`]:null;
+    const ko=`우와! ${josa(d.name,'을','를')} 발견했어요!${d.life?'':' '+(d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터')))+'!'}`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:'');
+    const intro=en&&d.life?[`Wow! ${capWord(en)}!`,`우와! ${d.name}!`,`와우! ${prOf(d.name)}!`]:en?[`Wow! You found ${aOrAn(en)}!`,`우와! ${josa(d.name,'을','를')} 찾았어요!`,`와우! 유 파운드 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}!`]:null;
     a.vi=0; speakSeq(lessonSteps(a,intro,ko,doList(d)[0]),dur+0.1); }
   missionMeet(a); renderMode();
 }
@@ -3540,7 +3540,7 @@ function arrive(a){
   missionMeet(a); renderMode();
 }
 /* 찾기 탐험 중이면 이 장소의 미션 정보, 아니면 null */
-const exMission=()=>typeof CS!=='undefined'&&CS.find&&CS.find.stage.park===exPark?CS.find:null;
+const exMission=()=>typeof CS!=='undefined'&&CS.find&&exPark&&CS.find.stage.park.id===exPark.id?CS.find:null;
 function exNearestUnfound(){
   let best=null, bd=1e9; const M=exMission();
   for(const a of ex.actors){ if(M?(!M.tg.includes(a.d.name)||M.met.includes(a.d.name)):isFound(a)) continue; const d=Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z); if(d<bd){ bd=d; best=a; } }
@@ -4579,6 +4579,36 @@ function picURL(p){
   else { x.font=`150px ${EMO}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(p.e,110,118); }
   return picCache[key]=c.toDataURL('image/png');
 }
+/* ---------- 생활 영어 탐험 공원: 1·3·4권 단원도 2권처럼 3D 섬을 걸어 다니며 단어를 찾아요 ---------- */
+/* 그림마다 3D 모형이 있으면 그 모형, 색깔은 색 공, 나머지(글자·숫자·모양…)는 사방에 그림이 붙은 장난감 블록 */
+function lifeBlock(pic,edge){
+  const g=new THREE.Group(), cv=document.createElement('canvas'); cv.width=cv.height=256; const x=cv.getContext('2d'), tex=new THREE.CanvasTexture(cv);
+  const paint=img=>{ x.fillStyle=edge; x.fillRect(0,0,256,256); x.fillStyle='#fffdf7'; x.beginPath(); x.roundRect?x.roundRect(14,14,228,228,26):x.rect(14,14,228,228); x.fill(); if(img) x.drawImage(img,28,28,200,200); tex.needsUpdate=true; };
+  paint(null); const im=new Image(); im.onload=()=>paint(im); im.src=picURL(pic);
+  const side=new THREE.MeshBasicMaterial({map:tex}), cap=new THREE.MeshLambertMaterial({color:edge});
+  const m=new THREE.Mesh(new THREE.BoxGeometry(1.6,1.6,1.6),[side,side,cap,cap,side,side]); m.position.y=0.8; g.add(m);
+  return {g};
+}
+function lifeBall(c){ const g=new THREE.Group(); add(g,ICO2,c,[0,0.8,0],[0.8,0.8,0.8]); add(g,ICO0,'#ffffff',[-0.28,1.15,0.5],[0.16,0.12,0.1],null,'basic'); return {g}; }
+const LIFE_THEME={abc:['#b9e3a0','round','cone'],color:['#bfe8a8','bigflower','balloon'],number:['#a9d48f','cone','round'],food:['#e6d7a3','shelf','round'],
+  body:['#b4dc96','bush','round'],feel:['#c3e6a6','bigflower','round'],hello:['#b6dc9a','bldg','round'],weather:['#d8ecf6','snow','cone','#bfe2f5'],
+  family:['#b9df9c','bldg','round'],home:['#f1dcc4','shelf','balloon','#fde3ee'],kitchen:['#efe0c8','shelf','round','#fdf0dc'],play:['#a9d68c','balloon','round'],
+  shape:['#c6e7a8','bigflower','cone'],opp:['#b2db94','round','acacia'],pos:['#e9dcc0','shelf','bush','#f6ecd9'],move:['#addb90','round','bush'],
+  sound:['#94c97a','round','mush','#b9e3c9'],clothes:['#f3dfe8','shelf','balloon','#fde3ee']};
+const LIFE_PARK={};
+LIFE.forEach((R,i)=>{
+  const th=LIFE_THEME[R.id]||['#a9d48f','round','cone'], N=R.list.length, r=N>14?60:N>9?52:46, gz=r-12;
+  const list=R.list.map((w,k)=>{ const key=typeof w.pic==='string'&&PIC_MODEL[w.pic], creature=key&&key[0]==='@', base=creature&&ALL_THINGS().find(q=>q.name===key.slice(1));
+    const build=key?(creature?base.build:LP[key]):w.pic&&w.pic.c&&!w.pic.e&&!w.pic.n&&!w.pic.L&&!w.pic.sh?()=>lifeBall(w.pic.c):()=>lifeBlock(w.pic,['#ff8a65','#4fc3f7','#81c784','#ffd54f','#ba68c8','#f06292'][k%6]);
+    return Object.assign(Object.create(w),{build,len:creature?1.6:key?1.4:1.25,byH:!!key&&!creature,diet:'word',era:R.title,fact:`${w.ex[0]}  ${w.ex[1]}`,
+      sizeLabel:`${w.en} [${w.pr}]`,cmp:' ',snd:'squeak',still:!creature}); });
+  const herds=[]; for(let k=0;herds.length<N&&k<400;k++){ const a=k*2.39996+0.6, rad=10+(r-16)*Math.sqrt((k+0.5)/(N+4)); let x=Math.cos(a)*rad, z=Math.sin(a)*rad;
+    if(z>gz-20&&Math.abs(x)<11) continue; if(Math.abs(x)<4) x=4*Math.sign(x||1); if(Math.abs(z)<4) z=4*Math.sign(z||1);
+    if(herds.some(h=>Math.hypot(h.x-x,h.z-z)<6.5)) continue; const d=list[herds.length]; herds.push({name:d.name,x,z,still:d.still}); }
+  LIFE_PARK[R.id]={id:R.id,life:true,sky:th[3]||'#a8dcf6',c:new V3(-17000-(i%6)*1600,0,(Math.floor(i/6)-1)*1600),r,title:R.title,h1:R.title,thing:'단어',stampKey:'lifeStamps_'+R.id,list,feed:false,
+    welcome:`${R.title}에 온 걸 환영해요! 영어 단어 친구들을 찾아볼까?`,groundC:th[0],roadC:'#e8d3a4',roadW:3,gateZ:gz,startZ:gz+8,trees:N>14?55:40,spots:{},herds,
+    zones:[],paths:[[0,gz+8,0,-r+8],[-r+8,0,r-8,0]],lake:[0,0,0],tree:()=>rnd()<0.55?th[1]:th[2]};
+});
 /* ---------- 알콩이 탐험 코스: step-by-step lessons, region by region ---------- */
 const COURSE_PARKS=[FARM_PARK,ZOO_PARK,SEA_PARK,BUG_PARK,TOY_PARK,CAR_PARK,AIR_PARK,SPACE_PARK,DINO_PARK];
 const REGION_EN={farm:'Animal Farm',zoo:'Safari',sea:'Under the Sea',bug:'Bug Forest',toy:'Toy Shop',car:'Car Town',plane:'Airport',space:'Space',dino:'Dinosaur Museum'};
@@ -4592,9 +4622,9 @@ function buildCourse(){
     const st=[]; ch.forEach(c=>{ st.push({kind:'word',items:c}); st.push({kind:P.life?'ex':'act',items:c}); });
     if(!P.life&&!['bug','space'].includes(P.id)) st.push({kind:'size',items:L}); st.push({kind:'boss',items:L});
     st.forEach((s,i)=>{ s.id=P.id+'-'+i; s.park=P; });   // 예전 단계 번호(id)는 그대로 둬서 저장된 별이 안 바뀜
-    /* 행동 탐험 다음마다 '찾기 탐험'(직접 돌아다니며 만나기)을 끼움. 알콩이 마을(생활 영어)은 3D 장소가 없어서 뺌 */
+    /* 행동 탐험(생활 영어는 문장 단계) 다음마다 '찾기 탐험'(직접 돌아다니며 만나기)을 끼움 */
     const all=[]; let fk=0;
-    st.forEach(s=>{ all.push(s); if(!P.life&&s.kind==='act') all.push({kind:'find',items:s.items,id:P.id+'-f'+(fk++),park:P}); });
+    st.forEach(s=>{ all.push(s); if(s.kind==='act'||(P.life&&s.kind==='ex'&&LIFE_PARK[P.id])) all.push({kind:'find',items:s.items,id:P.id+'-f'+(fk++),park:P}); });
     all.forEach((s,i)=>{ s.n=i+1; });
     return {park:P,stages:all};
   });
@@ -4678,11 +4708,11 @@ function findStart(st){
   speakSeq([...(engMode!=='ko'?[{t:`Let's find ${tg.length} friends! Follow the orange arrow!`,l:'en'}]:[]),...(engMode!=='en'?[{t:`${th} ${['세','네'][tg.length-3]||tg.length}${['dino','zoo','sea','farm','bug'].includes(st.park.id)?'마리':'개'}를 찾아보자! 주황 화살표를 따라가요!`,l:'ko'}]:[])],1.2);
 }
 function missionMeet(a){
-  const M=CS.find; if(!M||exPark!==M.stage.park||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)) return;
+  const M=CS.find; if(!M||!exPark||exPark.id!==M.stage.park.id||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)) return;
   M.met.push(a.d.name);
   if(M.met.length<M.tg.length) return;
   const st=M.stage; CS.find=null;
-  setTimeout(()=>{ if(park==='lobby'||exPark!==st.park) return; CS.on=true; CS.stage=st; CS.wrong=0; CS.q=null; alkQuizInit(); $('quizPanel').hidden=false; courseDone(); },4500);
+  setTimeout(()=>{ if(park==='lobby'||!exPark||exPark.id!==st.park.id) return; CS.on=true; CS.stage=st; CS.wrong=0; CS.q=null; alkQuizInit(); $('quizPanel').hidden=false; courseDone(); },4500);
 }
 function courseDone(){
   const st=CS.stage, stars=CS.wrong<=1?3:CS.wrong<=3?2:1; LOG.st[st.id]=Math.max(LOG.st[st.id]||0,stars); logSave();
@@ -4860,14 +4890,14 @@ function homeRender(){
   L.querySelectorAll('.sr-bk').forEach(b=>b.onclick=()=>{ $('storyPanel').hidden=false; openBook(+b.dataset.b); });
 }
 function openUnit(u){
-  const m=unitMeta(u), info=UNIT_INFO[u]||['',''], n=m.region?m.region.stages.length:0;
+  const m=unitMeta(u), info=UNIT_INFO[u]||['',''], n=m.region?m.region.stages.length:0, go=m.park||(LIFE_PARK[u]&&u);
   $('unTitle').textContent=m.title; $('unEn').textContent=m.en;
-  $('unBody').innerHTML=`<div class="un-go">${m.park?`<button type="button" class="btn primary un-big" id="unExplore">${m.park==='world'?'세계 여행 떠나기':'3D 탐험 시작'}</button>`:''}${n?`<button type="button" class="btn ${m.park?'soft':'primary'} un-big" id="unCourse">단계 학습 ${n}단계</button>`:''}</div>
+  $('unBody').innerHTML=`<div class="un-go">${go?`<button type="button" class="btn primary un-big" id="unExplore">${go==='world'?'세계 여행 떠나기':'3D 탐험 시작'}</button>`:''}${n?`<button type="button" class="btn ${go?'soft':'primary'} un-big" id="unCourse">단계 학습 ${n}단계</button>`:''}</div>
     <h5>배우는 단어 <small>${m.words.length}개 · 누르면 들려요</small></h5><div class="un-words">${m.words.slice(0,40).map(w=>`<button type="button" class="un-w" data-en="${w.replace(/"/g,'')}">${w}</button>`).join('')}</div>
     ${info[0]?`<h5>문장 패턴</h5><button type="button" class="un-pat" data-en="${info[0].replace(/"/g,'')}">${info[0]}</button>`:''}
     ${info[1]?`<h5>발음·문법 포인트</h5><p class="un-tip">${info[1]}</p>`:''}`;
   $('unBody').querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>speakParts([[b.dataset.en,'en']],0));
-  if($('unExplore')) $('unExplore').onclick=()=>{ $('unitPanel').hidden=true; enterPark(m.park); };
+  if($('unExplore')) $('unExplore').onclick=()=>{ $('unitPanel').hidden=true; enterPark(go); };
   if($('unCourse')) $('unCourse').onclick=()=>{ $('unitPanel').hidden=true; openCourse(m.region.park.id); };
   $('unitPanel').hidden=false;
 }
@@ -5271,7 +5301,7 @@ function openLobby(sound){
 function enterPark(id){
   if(id==='world'){ if(mode==='explore'&&ex&&park!=='lobby') ex.kpos=[kid.x,kid.z,baby.x,baby.z];
     park='world'; document.body.dataset.park='world'; $('lobby').hidden=true; $('appTitle').textContent='세계 여행'; setMode('world',true); syncKids(); return; }
-  const P={zoo:ZOO_PARK,car:CAR_PARK,toy:TOY_PARK,plane:AIR_PARK,sea:SEA_PARK,farm:FARM_PARK,space:SPACE_PARK,bug:BUG_PARK}[id]||DINO_PARK;
+  const P={zoo:ZOO_PARK,car:CAR_PARK,toy:TOY_PARK,plane:AIR_PARK,sea:SEA_PARK,farm:FARM_PARK,space:SPACE_PARK,bug:BUG_PARK}[id]||LIFE_PARK[id]||DINO_PARK;
   if(mode==='explore'&&ex&&park!=='lobby') ex.kpos=[kid.x,kid.z,baby.x,baby.z];
   park=id; document.body.dataset.park=id; $('lobby').hidden=true; $('appTitle').textContent=P.h1;
   setPark(P); setMode('explore',true); syncKids();

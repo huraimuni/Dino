@@ -297,7 +297,7 @@ body:not([data-mode="explore"]) #dexBtn, body[data-park="lobby"] #dexBtn, body:n
 @media (orientation:landscape) and (max-height:520px){ .dex-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:6px} .dex-item{min-height:48px; font-size:13px; padding:6px 4px} .dex-detail h4{font-size:22px} .dex-detail p{font-size:14px} }
 #photoPanel{z-index:13}
 #name,#fact{cursor:pointer}
-#name::after{content:' 🔊'; font-size:.55em; vertical-align:middle; opacity:.6}
+#name::after{content:''; font-size:.55em; vertical-align:middle; opacity:.6}
 .enword{align-self:center; border:none; border-radius:999px; padding:4px 16px; background:#fff3d6; color:#7a4a12; font-family:'Jua',var(--f-display); font-size:28px; letter-spacing:.3px; cursor:pointer; box-shadow:inset 0 0 0 2px #f5c76a}
 .enword span{font-size:15px}
 .enword small{font-family:var(--f-body); font-size:.68em; color:#a0702a}
@@ -521,6 +521,45 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 .cs-card,.sb-card{min-height:0; max-height:100%}
 @media (orientation:portrait){ .sb-shelf{grid-template-columns:repeat(2,minmax(0,1fr))} .sb-cover{overflow:hidden} .sb-cover .sb-e{font-size:40px} .sb-cover .sb-alk svg{width:56px; height:56px} .sb-card h3{font-size:20px; white-space:nowrap} }
 .sb-book b{word-break:keep-all}
+
+.sr-row{flex:1; min-height:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+.sr-card{position:relative; border:none; border-radius:24px; background:#fffffff0; padding:10px 8px; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; color:#33293d; box-shadow:0 6px 0 rgba(40,30,60,.12),0 10px 24px rgba(40,30,60,.1); font:inherit; min-height:0; overflow:hidden}
+.sr-card.soon{opacity:.75} .sr-card.wiggle{animation:wiggle .5s}
+.sr-book{position:relative; width:min(92px,15vh); flex:none} .sr-cover{width:100%; height:auto; display:block}
+.sr-alk{position:absolute; left:50%; bottom:10%; transform:translateX(-50%); width:56%} .sr-alk svg{width:100%; height:auto; display:block}
+.sr-card b{font-family:'Jua',var(--f-display); font-weight:400; font-size:clamp(15px,2vw,21px); line-height:1.15; word-break:keep-all; text-align:center}
+.sr-card small{font-size:12px; color:#7a6f86}
+.sr-d{font-size:11.5px; color:#5f5470; text-align:center; line-height:1.3; word-break:keep-all}
+.sr-p{width:80%; height:8px; border-radius:999px; background:#eee6da; overflow:hidden; margin-top:auto; font-size:11px; color:#7a6f86; display:flex; align-items:center; justify-content:center}
+.sr-p i{display:block; height:100%; background:var(--sc); align-self:stretch; margin-right:auto}
+.sr-card.soon .sr-p{background:none; height:auto}
+.sr-extra{display:flex; gap:10px; justify-content:center; flex:none}
+.sr-x{border:none; border-radius:999px; background:#fffffff0; padding:6px 16px 6px 8px; display:flex; align-items:center; gap:6px; font-family:'Jua',var(--f-display); font-size:17px; color:#33293d; cursor:pointer; box-shadow:0 4px 0 rgba(40,30,60,.12)}
+.sr-x svg{width:34px; height:34px}
+.sr-head{display:flex; align-items:center; gap:10px} .sr-head .lobby-title{flex:1; justify-content:flex-start}
+.sr-back{position:static; width:auto; height:40px; padding:0 14px; transform:none; background:#ffffffd0}
+.sr-units{flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-bottom:12px}
+.sr-lv h4{margin:0 0 6px 4px; font-family:'Jua',var(--f-display); font-weight:400; font-size:17px; color:#33293d}
+.sr-ugrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px}
+.sr-unit{border:none; border-radius:20px; background:#fffffff0; padding:8px; display:flex; flex-direction:column; align-items:center; gap:1px; cursor:pointer; color:#33293d; box-shadow:0 5px 0 rgba(40,30,60,.12), inset 0 -6px 0 var(--sc); font:inherit}
+.sr-unit svg{width:52px; height:52px}
+.sr-ic{width:52px; height:52px; border-radius:16px; background:var(--sc); display:grid; place-items:center; font-family:'Jua',var(--f-display); font-size:30px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.sr-unit b{font-family:'Jua',var(--f-display); font-weight:400; font-size:16px; word-break:keep-all; text-align:center} .sr-unit small{font-size:11.5px; color:#7a6f86}
+.sr-st{font-size:12px; color:#c98a00; min-height:14px}
+.sr-games{grid-template-columns:repeat(4,minmax(0,1fr))!important; flex:none; height:min(260px,60vh)}
+#unitPanel{position:fixed; inset:0; z-index:13; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:12px}
+#unitPanel[hidden]{display:none}
+.un-card{max-width:640px; max-height:calc(100% - 8px); overflow:auto}
+.un-en{flex:1; color:var(--muted)}
+.un-go{display:flex; gap:10px; flex-wrap:wrap} .un-big{position:static; width:auto; height:54px; padding:0 22px; transform:none; font-family:'Jua',var(--f-display); font-size:20px; border-radius:999px; flex:1}
+.un-big.primary{background:var(--accent); color:#fff; border:none}
+.un-card h5{margin:8px 0 2px; font-family:'Jua',var(--f-display); font-weight:400; font-size:17px} .un-card h5 small{font-size:12px; color:var(--muted)}
+.un-words{display:flex; flex-wrap:wrap; gap:6px} .un-w{border:none; border-radius:10px; background:#fff3c4; padding:4px 10px; font:inherit; font-size:14px; cursor:pointer; color:var(--ink)}
+.un-pat{border:none; border-radius:12px; background:#e4f6ff; padding:8px 14px; font-family:'Jua',var(--f-display); font-size:20px; cursor:pointer; color:var(--ink); align-self:flex-start}
+.un-tip{font-size:14px!important; background:#fff7e0; border-radius:12px; padding:8px 12px; color:#5a4a2a!important}
+.cs-node b{font-size:15px!important}
+@media (orientation:portrait){ .sr-row{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr)} .sr-book{width:min(80px,10vh)} .sr-games{grid-template-columns:repeat(2,minmax(0,1fr))!important; height:auto} }
+@media (orientation:landscape) and (max-height:520px){ .sr-book{width:min(70px,17vh)} .sr-card{padding:6px} .sr-x{font-size:15px; padding:4px 12px 4px 6px} .sr-x svg{width:28px; height:28px} .sr-unit svg,.sr-ic{width:40px; height:40px} .sr-ic{font-size:24px} }
 </style>
 <script>
 /* Phones held upright: run the app inside a frame turned sideways, so it is always landscape */
@@ -733,7 +772,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
       <label><input type="radio" name="engRep" value="1"><span>한 번만</span></label>
     </div>
     <label>목소리 확인</label>
-    <div class="seg"><button type="button" class="btn soft" id="vTestKo">🔊 한국어 듣기</button><button type="button" class="btn soft" id="vTestEn">🔊 English</button></div>
+    <div class="seg"><button type="button" class="btn soft" id="vTestKo">한국어 듣기</button><button type="button" class="btn soft" id="vTestEn">English 듣기</button></div>
     <p class="played" id="vInfo"></p>
     <label>놀이 시간 (끝나면 친구들이 잠자러 가요)</label>
     <div class="seg" role="radiogroup" aria-label="놀이 시간">
@@ -743,7 +782,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 52</p>
+    <p class="played">버전 53</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -783,19 +822,25 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
 </div>
 <div id="coursePanel" hidden>
   <div class="cs-card" role="dialog" aria-labelledby="csTitle">
-    <div class="cs-top"><span class="quiz-alk" id="csAlk" aria-hidden="true"></span><h3 id="csTitle">알콩이 탐험 코스 <small>Adventure Course</small></h3><span class="cs-sum" id="csSum"></span><button type="button" class="btn soft" id="csStory">📖 그림책</button><button type="button" class="btn soft" id="csReport">📒 학습 기록</button><button type="button" class="btn soft" id="csClose">닫기</button></div>
+    <div class="cs-top"><span class="quiz-alk" id="csAlk" aria-hidden="true"></span><h3 id="csTitle">알콩이 탐험 코스 <small>Adventure Course</small></h3><span class="cs-sum" id="csSum"></span><button type="button" class="btn soft" id="csStory">그림책</button><button type="button" class="btn soft" id="csReport">학습 기록</button><button type="button" class="btn soft" id="csClose">닫기</button></div>
     <div id="csMapBody" class="cs-map"></div>
+  </div>
+</div>
+<div id="unitPanel" hidden>
+  <div class="name-card un-card" role="dialog" aria-labelledby="unTitle">
+    <div class="dex-head"><h3 id="unTitle"></h3><small id="unEn" class="un-en"></small><button type="button" class="btn soft" id="unClose">닫기</button></div>
+    <div id="unBody"></div>
   </div>
 </div>
 <div id="storyPanel" hidden>
   <div class="sb-card" role="dialog" aria-labelledby="sbTitle">
-    <div class="cs-top"><h3 id="sbTitle">알콩이 그림책</h3><small id="sbSub" class="sb-sub"></small><button type="button" class="btn soft" id="sbHome">📚 책장</button><button type="button" class="btn soft" id="sbClose">닫기</button></div>
+    <div class="cs-top"><h3 id="sbTitle">알콩이 그림책</h3><small id="sbSub" class="sb-sub"></small><button type="button" class="btn soft" id="sbHome">책장</button><button type="button" class="btn soft" id="sbClose">닫기</button></div>
     <div id="sbBody" class="sb-body"></div>
   </div>
 </div>
 <div id="reportPanel" hidden>
   <div class="name-card rp-card" role="dialog" aria-labelledby="rpTitle">
-    <div class="dex-head"><h3 id="rpTitle">📒 우리 아이 학습 기록</h3><button type="button" class="btn soft" id="rpClose">닫기</button></div>
+    <div class="dex-head"><h3 id="rpTitle">우리 아이 학습 기록</h3><button type="button" class="btn soft" id="rpClose">닫기</button></div>
     <div id="rpBody"></div>
   </div>
 </div>
@@ -816,7 +861,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
 </div>
 
 <div id="lobby" hidden>
-  <div class="lobby-in">
+  <div class="lobby-in" id="lobbyIn">
     <h2 class="lobby-title"><svg viewBox="0 0 512 512" class="lobby-mascot" aria-hidden="true">
   <defs>
     <radialGradient id="lbbgG" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#f2fbff"/><stop offset=".6" stop-color="#a9e1ff"/><stop offset="1" stop-color="#6cc0f0"/></radialGradient>
@@ -2282,7 +2327,7 @@ function subtitle(en,ko,pr){
   if(!el.dataset.wired){ el.dataset.wired='1'; el.addEventListener('click',e=>{ e.stopPropagation(); subReplay(); }); }
   const words=en.split(/\s+/).filter(Boolean); let pos=0;
   if(!subtitle.ava){ const m=document.querySelector('.lobby-mascot'); subtitle.ava=m?m.outerHTML.replace('lobby-mascot','sub-ava-svg').replace(/lb(bgG|bodyG|shellG)/g,'av$1'):''; }
-  el.innerHTML=`<span class="sub-ava" aria-hidden="true">${subtitle.ava}</span><b>${words.map(w=>{ const st=en.indexOf(w,pos); pos=st+w.length; return `<em data-s="${st}" data-e="${pos}">${w}</em>`; }).join('')}</b><span>${ko}${pr?` · <i>[${pr}]</i>`:''}</span><div class="sub-hint">👆 눌러서 천천히 듣고 따라 해요!</div>`;
+  el.innerHTML=`<span class="sub-ava" aria-hidden="true">${subtitle.ava}</span><b>${words.map(w=>{ const st=en.indexOf(w,pos); pos=st+w.length; return `<em data-s="${st}" data-e="${pos}">${w}</em>`; }).join('')}</b><span>${ko}${pr?` · <i>[${pr}]</i>`:''}</span><div class="sub-hint">눌러서 천천히 듣고 따라 해요!</div>`;
   el.dataset.en=en; el.classList.remove('echo'); el.hidden=false;
   el.style.animation='none'; void el.offsetWidth; el.style.animation='';
   clearTimeout(subT); subT=setTimeout(()=>{ if(!subHold) el.hidden=true; },4200);
@@ -3130,7 +3175,7 @@ function propBuild(k){
 const ACTS={'로켓':'launch','우주왕복선':'launch','헬리콥터':'hover','구조 헬기':'hover','드론':'hover','비행접시':'beam','열기구':'rise','비행선':'rise',
   '소방차':'spray','소방 비행기':'spray','기차':'smoke','장난감 기차':'smoke','트랙터':'smoke','레미콘':'spin','굴착기':'dig','고래':'spout','돌고래':'leap','범고래':'leap','혜성':'zoom',
   '점보 여객기':'jet','여객기':'jet','초음속 여객기':'jet','화물기':'jet','경비행기':'jet','복엽기':'jet','글라이더':'jet','수상비행기':'jet'};
-const ACT_LBL={launch:'🚀 발사!',hover:'🚁 날아올라!',beam:'🛸 삐용삐용!',rise:'🎈 하늘로!',spray:'💦 물 뿌리기!',smoke:'🚂 칙칙폭폭!',spin:'🌀 빙글빙글!',dig:'⛏️ 땅 파기!',spout:'🐳 물 뿜기!',leap:'🐬 점프!',zoom:'☄️ 슝~',jet:'✈️ 부웅~'};
+const ACT_LBL={launch:'발사!',hover:'날아올라!',beam:'삐용삐용!',rise:'하늘로!',spray:'물 뿌리기!',smoke:'칙칙폭폭!',spin:'빙글빙글!',dig:'땅 파기!',spout:'물 뿜기!',leap:'점프!',zoom:'슝~',jet:'부웅~'};
 const ACT_SAY={launch:['3, 2, 1, 발사! 슝~','3, 2, 1, blast off!'],hover:['붕~ 하늘로 떠올라요!','Up, up and away!'],beam:['삐용삐용! 외계인 친구가 인사해요!','Beep beep! Hello, friend!'],
   rise:['둥실둥실 하늘 높이!','Up we go!'],spray:['쏴아~ 물을 뿌려요!','Splash!'],smoke:['칙칙폭폭!','Choo choo!'],spin:['빙글빙글!','Round and round!'],dig:['영차! 땅을 파요!','Dig, dig, dig!'],
   spout:['푸우~ 물을 뿜어요!','Whoosh!'],leap:['점프!','Jump!'],zoom:['슝~ 날아가요!','Zoom!'],jet:['부웅~ 엔진 소리!','Vroom!']};
@@ -3725,7 +3770,7 @@ function photoSubject(){
 function updatePhotoBtn(){
   { const a=mode==='explore'&&ex&&ex.target&&isFound(ex.target)?ex.target:null, k=a&&ACTS[a.d.name], b=$('actBtn'); if(b.dataset.k!==(k||'')){ b.dataset.k=k||''; b.hidden=!k; if(k) b.textContent=ACT_LBL[k]; } }
   const s=photoSubject(), key=(s?s.t:'')+engMode;
-  { const en=s&&engMode!=='ko'?enOf(s.l):''; const b=$('enWord'); if(b.dataset.w!==en){ b.dataset.w=en; b.hidden=!en; b.innerHTML=en?`<span>🔊</span> ${en}${prOf(s.l)?` <small>[${prOf(s.l)}]</small>`:''}`:''; } }
+  { const en=s&&engMode!=='ko'?enOf(s.l):''; const b=$('enWord'); if(b.dataset.w!==en){ b.dataset.w=en; b.hidden=!en; b.innerHTML=en?`${en}${prOf(s.l)?` <small>[${prOf(s.l)}]</small>`:''}`:''; } }
   if(key===updatePhotoBtn.k) return; updatePhotoBtn.k=key; photoSubj=s;
   $('photoBtn').hidden=!s; if(s) $('photoLbl').textContent=s.dino?'화석·복원 사진 보기':'사진 보기';
 }
@@ -3801,7 +3846,7 @@ async function showPhoto(){
   const ver=PHOTOS[s2.l];
   photoData=ver?{list:ver.map(photoURL),files:ver.map(photoFile),page:'https://en.wikipedia.org/wiki/'+encodeURIComponent(s2.t),title:s2.t.replace(/_/g,' ')}:await photoCands(s2.t,s2.dino,s2.q); photoIdx=0; photoShow();
   photoInfo(s2.t).then(inf=>{ const el=$('photoInfo'); if(!inf||$('photoPanel').hidden) return;
-    el.innerHTML=`${inf.short}<small>출처: ${inf.url?`<a href="${inf.url}" target="_blank" rel="noopener">${inf.src} “${inf.title}”</a>`:inf.src} · 눌러서 듣기 🔊</small>`; el.hidden=false; el.dataset.t=inf.short; el.dataset.en=inf.src.startsWith('영어')?'1':''; });
+    el.innerHTML=`${inf.short}<small>출처: ${inf.url?`<a href="${inf.url}" target="_blank" rel="noopener">${inf.src} “${inf.title}”</a>`:inf.src} · 눌러서 듣기</small>`; el.hidden=false; el.dataset.t=inf.short; el.dataset.en=inf.src.startsWith('영어')?'1':''; });
   if(photoData.list.length) speak(real?`${real} 사진이에요!`:`${s2.l} 사진이에요!`,0);
 }
 $('photoInfo').addEventListener('click',e=>{ if(e.target.closest('a')) return; const el=$('photoInfo'); speakParts([[el.dataset.t,el.dataset.en?'en':'ko']],0); });
@@ -4029,7 +4074,7 @@ function showVoiceInfo(){
   const v=voiceInfo(), ua=navigator.userAgent; let t;
   if(!v.has) t='이 브라우저는 목소리 기능이 없어요. '+(/KAKAOTALK|NAVER|Instagram|FBAN|Line\//i.test(ua)?'앱 안의 브라우저라서 그래요. 메뉴에서 "다른 브라우저로 열기"를 눌러 크롬이나 사파리로 열어 주세요.':'크롬이나 사파리로 열어 주세요.');
   else if(!v.ko&&!v.en) t='목소리를 찾는 중이에요. 위 버튼을 한 번 눌러 보세요. 소리가 안 나면 휴대폰의 무음 모드를 꺼 주세요.';
-  else t=`한국어 목소리 ${v.ko?'있어요 ✓':'없어요'} · 영어 목소리 ${v.en?'있어요 ✓':'없어요'}`+(!v.ko||!v.en?(/Android/i.test(ua)?' — 휴대폰 설정 › 접근성 › 텍스트 음성 변환(TTS)에서 음성 데이터를 설치해 주세요.':' — 기기 설정의 음성(손쉬운 사용 › 읽기 및 말하기)에서 목소리를 받아 주세요.'):'');
+  else t=`한국어 목소리 ${v.ko?'있어요':'없어요'} · 영어 목소리 ${v.en?'있어요':'없어요'}`+(!v.ko||!v.en?(/Android/i.test(ua)?' — 휴대폰 설정 › 접근성 › 텍스트 음성 변환(TTS)에서 음성 데이터를 설치해 주세요.':' — 기기 설정의 음성(손쉬운 사용 › 읽기 및 말하기)에서 목소리를 받아 주세요.'):'');
   if(!soundOn) t='소리가 꺼져 있어요. 오른쪽 위 스피커 버튼을 눌러 켜 주세요. '+t;
   $('vInfo').textContent=t;
 }
@@ -4062,12 +4107,12 @@ function quizAsk(){
   quiz.ans=ans; quiz.lock=false;
   const en=enOf(ans.name), E=en.replace(/^the /,'');
   const q=`Where is the ${E}?`;
-  $('quizQ').innerHTML=`🔊 ${q}`;
+  $('quizQ').innerHTML=q;
   $('quizKo').innerHTML=`${ans.name}${hasB(ans.name)?'은':'는'} 어디 있을까? · <i>[웨어 이즈 ${/^더 /.test(prOf(ans.name))?'':'더 '}${prOf(ans.name)}?]</i>`;
   $('quizStars').innerHTML=[0,1,2,3,4].map(k=>k<quiz.stars?'★':'<span class="off">★</span>').join('');
   $('quizOpts').innerHTML=opts.map((d,i)=>`<button class="quiz-opt" type="button" data-i="${i}" aria-label="${d.name}"><img alt="" src="${thumb(d)}"><span></span></button>`).join('');
   $('quizOpts').querySelectorAll('.quiz-opt').forEach((b,i)=>b.onclick=()=>quizPick(b,opts[i]));
-  $('quizTip').textContent=`👨‍👩‍👧 부모님: 아이와 같이 "${prOf(ans.name)}" 하고 따라 말해 보세요. 질문을 누르면 다시 들려줘요. 정답을 맞히면 "그레잇 잡!" 하고 칭찬해 주세요.`;
+  $('quizTip').textContent=`부모님: 아이와 같이 "${prOf(ans.name)}" 하고 따라 말해 보세요. 질문을 누르면 다시 들려줘요. 정답을 맞히면 "그레잇 잡!" 하고 칭찬해 주세요.`;
   speakParts([[q,'en']],0.2);
 }
 function quizPick(b,d){
@@ -4090,9 +4135,9 @@ function alkQuizInit(){ const el=$('quizAlk'); if(!el.firstChild){ const m=docum
   return el; }
 function alkQuiz(ok){ const el=alkQuizInit(); el.classList.remove('yay','oops'); void el.offsetWidth; el.classList.add(ok?'yay':'oops'); ALK.hop=clock.getElapsedTime(); }
 function quizDone(){
-  $('quizQ').innerHTML='🎉 You did it!';
+  $('quizQ').innerHTML='You did it!';
   $('quizKo').innerHTML='다 맞혔어요! 최고예요! · <i>[유 디드 잇!]</i>';
-  $('quizOpts').innerHTML=''; $('quizTip').textContent='👨‍👩‍👧 부모님: 큰 박수와 함께 "Great job! (그레잇 잡!)" 하고 칭찬해 주세요.';
+  $('quizOpts').innerHTML=''; $('quizTip').textContent='부모님: 큰 박수와 함께 "Great job! (그레잇 잡!)" 하고 칭찬해 주세요.';
   sfx('full'); speakParts([['You did it! Great job!','en']],0.2);
   const who=exWho(); if(who) speakParts([['You did it! Great job!','en'],[who+', 최고야!','ko']],0.2);
 }
@@ -4340,7 +4385,7 @@ function picURL(p){
 /* ---------- 알콩이 탐험 코스: step-by-step lessons, region by region ---------- */
 const COURSE_PARKS=[FARM_PARK,ZOO_PARK,SEA_PARK,BUG_PARK,TOY_PARK,CAR_PARK,AIR_PARK,SPACE_PARK,DINO_PARK];
 const REGION_EN={farm:'Animal Farm',zoo:'Safari',sea:'Under the Sea',bug:'Bug Forest',toy:'Toy Shop',car:'Car Town',plane:'Airport',space:'Space',dino:'Dinosaur Museum'};
-const KIND={ex:['문장 탐험','Sentences','💬'],word:['단어 탐험','Words','👀'],act:['행동 탐험','Actions','🏃'],size:['크기 대장','Big & Small','📏'],boss:['보스 탐험','Boss','👑']};
+const KIND={ex:['문장 탐험','Sentences','문장'],word:['단어 탐험','Words','단어'],act:['행동 탐험','Actions','행동'],size:['크기 대장','Big & Small','크기'],boss:['보스 탐험','Boss','보스']};
 let COURSE=null;
 function buildCourse(){
   COURSE=[...COURSE_PARKS,...LIFE].map(P=>{
@@ -4399,11 +4444,11 @@ function courseDots(){ $('quizStars').innerHTML=CS.qs.map((q,k)=>k<CS.i?'●':'<
 function courseAsk(){
   const q=CS.q=CS.qs[CS.i]; CS.lock=false; if(!q) return courseDone();
   const T=qText(q), st=CS.stage, K=KIND[st.kind];
-  $('quizQ').innerHTML=`🔊 ${T.en}`; $('quizKo').innerHTML=`${T.ko} · <i>[${T.pr}]</i>`; courseDots();
+  $('quizQ').innerHTML=T.en; $('quizKo').innerHTML=`${T.ko} · <i>[${T.pr}]</i>`; courseDots();
   $('quizOpts').innerHTML=q.opts.map((d,i)=>`<button class="quiz-opt" type="button" data-i="${i}" aria-label="${d.name}"><img alt="" src="${q.type==='ex'?picURL(d.ex[3]):d.life?picURL(d.pic):thumb(d)}"><span></span></button>`).join('');
   $('quizOpts').classList.toggle('two',q.opts.length===2);
   $('quizOpts').querySelectorAll('.quiz-opt').forEach((b,i)=>b.onclick=()=>coursePick(b,q.opts[i]));
-  $('quizTip').textContent=`🗺️ ${st.park.title} ${st.n}단계 · ${K[0]} (${K[1]}) · ${CS.i+1} / ${CS.qs.length}`+(st.park.data&&st.park.data.tip?' · 👨‍👩‍👧 '+st.park.data.tip:'');
+  $('quizTip').textContent=`${st.park.title} ${st.n}단계 · ${K[0]} (${K[1]}) · ${CS.i+1} / ${CS.qs.length}`+(st.park.data&&st.park.data.tip?' · 부모님: '+st.park.data.tip:'');
   speakParts([[T.en,'en']],0.2);
 }
 function coursePick(b,d){
@@ -4423,20 +4468,20 @@ function courseDone(){
   const st=CS.stage, stars=CS.wrong<=1?3:CS.wrong<=3?2:1; LOG.st[st.id]=Math.max(LOG.st[st.id]||0,stars); logSave();
   const R=COURSE.find(r=>r.park===st.park), nx=R.stages[st.n];
   $('quizStars').innerHTML=[0,1,2].map(k=>k<stars?'★':'<span class="off">★</span>').join('');
-  $('quizQ').innerHTML='🎉 Stage clear!'; $('quizKo').innerHTML=`${st.n}단계 통과! 별 ${stars}개를 모았어요 · <i>[스테이지 클리어!]</i>`;
+  $('quizQ').innerHTML='Stage clear!'; $('quizKo').innerHTML=`${st.n}단계 통과! 별 ${stars}개를 모았어요 · <i>[스테이지 클리어!]</i>`;
   $('quizOpts').classList.remove('two');
-  $('quizOpts').innerHTML=`<div class="course-end">${nx?`<button type="button" class="btn primary" id="csNext">다음 단계 ▶</button>`:''}<button type="button" class="btn soft" id="csMap">🗺️ 코스 지도</button><button type="button" class="btn soft" id="csAgain">↻ 다시 하기</button></div>`;
-  $('quizTip').textContent='👨‍👩‍👧 부모님: "Great job! (그레잇 잡!)" 하고 하이파이브 해 주세요!';
+  $('quizOpts').innerHTML=`<div class="course-end">${nx?`<button type="button" class="btn primary" id="csNext">다음 단계 ▶</button>`:''}<button type="button" class="btn soft" id="csMap">코스 지도</button><button type="button" class="btn soft" id="csAgain">↻ 다시 하기</button></div>`;
+  $('quizTip').textContent='부모님: "Great job! (그레잇 잡!)" 하고 하이파이브 해 주세요!';
   sfx('full'); alkQuiz(true); const who=exWho&&exWho(); speakSeq([{t:'Stage clear! Great job!',l:'en'},...(engMode!=='en'?[{t:(who?who+', ':'')+'최고야! 별 '+stars+'개!',l:'ko'}]:[])],0.2);
-  if(nx) $('csNext').onclick=()=>courseStart(nx); $('csMap').onclick=openCourse; $('csAgain').onclick=()=>courseStart(st);
+  if(nx) $('csNext').onclick=()=>courseStart(nx); $('csMap').onclick=()=>openCourse(openCourse.only); $('csAgain').onclick=()=>courseStart(st);
   CS.q=null;
 }
-function openCourse(){
-  if(!COURSE) buildCourse(); CS.on=false; $('quizPanel').hidden=true;
+function openCourse(only){
+  if(!COURSE) buildCourse(); CS.on=false; $('quizPanel').hidden=true; if(typeof only==='string') openCourse.only=only; else only=openCourse.only=null;
   const tot=COURSE.reduce((s,r)=>s+r.stages.length,0), got=COURSE.reduce((s,r)=>s+r.stages.filter(x=>LOG.st[x.id]).length,0), stars=Object.values(LOG.st).reduce((a,b)=>a+b,0);
   $('csSum').textContent=`${got} / ${tot} 단계 · ★ ${stars}`;
-  $('csMapBody').innerHTML=COURSE.map((r,ri)=>`${ri===0?'<h3 class="cs-sec">🧭 탐험 지역 <small>Adventure Lands</small></h3>':r.park.life&&!COURSE[ri-1].park.life?'<h3 class="cs-sec">🏡 알콩이 마을 · 생활 영어 <small>Alkong Town</small></h3>':''}<section class="cs-region"><h4>${r.park.title} <small>${r.park.life?r.park.data.en:REGION_EN[r.park.id]}</small></h4><div class="cs-path">${r.stages.map((s,i)=>{ const op=stageOpen(r,i), sv=LOG.st[s.id]||0, K=KIND[s.kind];
-      return `<button type="button" class="cs-node k-${s.kind}${op?'':' lock'}${sv?' done':''}" data-r="${ri}" data-i="${i}" ${op?'':'disabled'} aria-label="${r.park.title} ${s.n}단계 ${K[0]}"><b>${op?K[2]:'🔒'}</b><span>${s.n}</span><i>${sv?'★'.repeat(sv):''}</i></button>`; }).join('')}</div></section>`).join('');
+  $('csMapBody').innerHTML=COURSE.map((r,ri)=>only&&r.park.id!==only?'':`${only?'':ri===0?'<h3 class="cs-sec">탐험 지역 <small>Adventure Lands</small></h3>':r.park.life&&!COURSE[ri-1].park.life?'<h3 class="cs-sec">알콩이 마을 · 생활 영어 <small>Alkong Town</small></h3>':''}<section class="cs-region"><h4>${r.park.title} <small>${r.park.life?r.park.data.en:REGION_EN[r.park.id]}</small></h4><div class="cs-path">${r.stages.map((s,i)=>{ const op=stageOpen(r,i), sv=LOG.st[s.id]||0, K=KIND[s.kind];
+      return `<button type="button" class="cs-node k-${s.kind}${op?'':' lock'}${sv?' done':''}" data-r="${ri}" data-i="${i}" ${op?'':'disabled'} aria-label="${r.park.title} ${s.n}단계 ${K[0]}"><b>${op?K[2]:'잠김'}</b><span>${s.n}</span><i>${sv?'★'.repeat(sv):''}</i></button>`; }).join('')}</div></section>`).join('');
   $('csMapBody').querySelectorAll('.cs-node:not(.lock)').forEach(b=>b.onclick=()=>courseStart(COURSE[+b.dataset.r].stages[+b.dataset.i]));
   { const el=$('csAlk'), m=document.querySelector('.lobby-mascot'); if(!el.firstChild&&m) el.innerHTML=m.outerHTML.replace('lobby-mascot','cs-alk-svg').replace(/lb(bgG|bodyG|shellG)/g,'cs$1').replace('<svg','<svg style="width:100%;height:100%"'); }
   $('coursePanel').hidden=false;
@@ -4493,7 +4538,7 @@ function alkSvg(cls){ const m=document.querySelector('.lobby-mascot'); return m?
 const sbScene=(arr,big)=>arr.map(x=>x===A?`<span class="sb-alk">${alkSvg('sb-alk-svg')}</span>`:`<span class="sb-e">${x}</span>`).join('');
 function openStories(){
   SB.book=null; $('sbTitle').textContent='알콩이 그림책'; $('sbSub').textContent='Storybooks';
-  $('sbBody').innerHTML=`<div class="sb-shelf">${STORIES.map((b,i)=>{ const read=(LOG.sb||{})[i]; return `<button type="button" class="sb-book" data-i="${i}"><div class="sb-cover">${sbScene(b.cover)}</div><b>${b.t}</b><small>${b.en}</small>${read?'<i>⭐ 읽었어요</i>':''}</button>`; }).join('')}</div>`;
+  $('sbBody').innerHTML=`<div class="sb-shelf">${STORIES.map((b,i)=>{ const read=(LOG.sb||{})[i]; return `<button type="button" class="sb-book" data-i="${i}"><div class="sb-cover">${sbScene(b.cover)}</div><b>${b.t}</b><small>${b.en}</small>${read?'<i>읽었어요</i>':''}</button>`; }).join('')}</div>`;
   $('sbBody').querySelectorAll('.sb-book').forEach(b=>b.onclick=()=>openBook(+b.dataset.i));
   $('storyPanel').hidden=false;
 }
@@ -4501,17 +4546,110 @@ function openBook(i){ SB.book=STORIES[i]; SB.bi=i; SB.page=0; showPage(); }
 function showPage(){
   const b=SB.book, n=b.p.length;
   if(SB.page>=n){ LOG.sb=LOG.sb||{}; LOG.sb[SB.bi]=1; logSave();
-    $('sbBody').innerHTML=`<div class="sb-page"><div class="sb-scene">${sbScene([A,'🎉'])}</div><div class="sb-en">The End</div><div class="sb-ko">끝! 참 잘 들었어요 · <i>[디 엔드]</i></div><div class="sb-nav"><button type="button" class="btn soft" id="sbAgain">↻ 다시 읽기</button><button type="button" class="btn primary" id="sbShelf">📚 다른 책</button></div></div>`;
+    $('sbBody').innerHTML=`<div class="sb-page"><div class="sb-scene">${sbScene([A,'🎉'])}</div><div class="sb-en">The End</div><div class="sb-ko">끝! 참 잘 들었어요 · <i>[디 엔드]</i></div><div class="sb-nav"><button type="button" class="btn soft" id="sbAgain">↻ 다시 읽기</button><button type="button" class="btn primary" id="sbShelf">다른 책</button></div></div>`;
     $('sbAgain').onclick=()=>openBook(SB.bi); $('sbShelf').onclick=openStories; speakSeq([{t:'The End. Great listening!',l:'en'}],0.2); return; }
   const [pic,en,ko,pr]=b.p[SB.page]; $('sbTitle').textContent=b.t; $('sbSub').textContent=b.en;
   $('sbBody').innerHTML=`<div class="sb-page"><div class="sb-scene">${sbScene(pic)}</div>
     <div class="sb-en">${en.split(' ').map(w=>`<button type="button" class="sb-w" data-w="${w.replace(/[^A-Za-z'\\-]/g,'')}">${w}</button>`).join(' ')}</div>
     <div class="sb-ko">${ko} · <i>[${pr}]</i></div>
-    <div class="sb-nav"><button type="button" class="btn soft" id="sbPrev" ${SB.page?'':'disabled'}>◀</button><span class="sb-dots">${b.p.map((_,k)=>k===SB.page?'●':'○').join('')}</span><button type="button" class="btn soft" id="sbRe">🔊 다시</button><button type="button" class="btn primary" id="sbNext">▶</button></div></div>`;
+    <div class="sb-nav"><button type="button" class="btn soft" id="sbPrev" ${SB.page?'':'disabled'}>◀</button><span class="sb-dots">${b.p.map((_,k)=>k===SB.page?'●':'○').join('')}</span><button type="button" class="btn soft" id="sbRe">다시 듣기</button><button type="button" class="btn primary" id="sbNext">▶</button></div></div>`;
   $('sbBody').querySelectorAll('.sb-w').forEach(w=>w.onclick=()=>{ if(w.dataset.w) speakParts([[w.dataset.w,'en']],0); });
   $('sbPrev').onclick=()=>{ SB.page=Math.max(0,SB.page-1); showPage(); }; $('sbNext').onclick=()=>{ SB.page++; showPage(); };
   const read=()=>speakSeq(engMode==='ko'?[{t:ko,l:'ko'}]:[{t:en,l:'en'},...(engMode==='both'?[{t:ko,l:'ko'}]:[])],0.15);
   $('sbRe').onclick=read; read(); logSent(en);
+}
+/* ---------- 교재 시리즈 첫 화면: series → level → unit ---------- */
+const LV={1:'Level 1 · 2~3살',2:'Level 2 · 4살',3:'Level 3 · 5~6살'};
+const SERIES=[
+ {id:'s1',n:1,t:'Hello 알콩이',en:'Hello, Alkong',c:'#ffd24d',d:'인사 · 가족 · 몸 · 기분 · 색깔 · 숫자',units:[[1,'color'],[1,'number'],[1,'body'],[1,'sound'],[2,'hello'],[2,'family'],[2,'feel'],[2,'shape'],[3,'opp'],[3,'move']],books:[1,3,4]},
+ {id:'s2',n:2,t:'알콩이 탐험대',en:'Alkong Explorers',c:'#8fd16a',d:'3D 공원을 탐험하며 동물·탈것 영어',units:[[1,'p:farm'],[1,'p:sea'],[1,'p:bug'],[2,'p:zoo'],[2,'p:toy'],[2,'p:car'],[3,'p:plane'],[3,'p:space'],[3,'p:dino'],[3,'p:world']],books:[2,5]},
+ {id:'s3',n:3,t:'우리 집 생활 영어',en:'Everyday English',c:'#ff9e7a',d:'음식 · 방 · 놀이터 · 주방 · 옷 · 날씨',units:[[1,'food'],[1,'home'],[1,'play'],[2,'kitchen'],[2,'clothes'],[2,'weather'],[3,'pos']],books:[0]},
+ {id:'s4',n:4,t:'ABC 파닉스',en:'ABC Phonics',c:'#7fb8ff',d:'알파벳 이름과 첫소리, 단어 연결',units:[[2,'abc']],books:[]},
+ {id:'s5',n:5,t:'문장 만들기',en:'Sentence Builder',c:'#c9a6ff',d:'This is ~ · I like ~ · I can ~ · 복수 -s',units:[],books:[],soon:true}
+];
+/* what parents see: pattern, pronunciation point */
+const UNIT_INFO={
+ color:['The apple is red.','red의 r은 혀끝을 입천장에 대지 말고 살짝 말아요.'],
+ number:['I see three stars.','three의 th는 혀끝을 윗니와 아랫니 사이에 살짝 물어요. 둘 이상이면 끝에 -s.'],
+ body:['Touch your nose!','mouth·teeth의 th는 혀끝을 이 사이에. 몸으로 같이 따라 하면 오래 기억해요.'],
+ sound:['The cow says moo.','says(세즈)는 cow 같은 하나일 때 쓰는 모양이에요. 소리는 크게 흉내 내요.'],
+ hello:['Good morning, Mom!','thank의 th는 바람만 내는 소리예요. 인사는 매일 같은 때에 써요.'],
+ family:['Mom is cooking.','is + -ing는 "지금 하고 있어요". brother의 th는 목을 울리며 내요.'],
+ feel:["I'm happy!","I'm은 I am을 줄인 말이에요. happy의 h는 숨을 내쉬듯 살려요."],
+ shape:['The pizza is a triangle.','모음 앞에서는 a 대신 an: an oval. circle의 r은 혀를 말아요.'],
+ opp:['The elephant is big.','big↔small, hot↔cold처럼 짝으로 배워요. slow의 o는 길게 "오우".'],
+ move:["Let's dance!","Let's는 \"같이 하자\". jump의 p는 입술만 닫고 약하게 끝내요."],
+ food:['I like apples.','좋아하는 것은 보통 -s를 붙여 말해요(apples). apple의 a는 "애".'],
+ home:['Open the door!','the는 "더", 모음 앞에서는 "디". 동사로 시작하면 "~해요" 하는 말이에요.'],
+ play:['Ride a bike!','bike의 b는 입술을 붙였다 떼요. v와 헷갈리지 않게 해요.'],
+ kitchen:['Can I have some water?','Can I ~?는 공손한 부탁이에요. water는 미국식으로 "워러"에 가까워요.'],
+ clothes:['Put on your shoes!','put on은 "입다·신다·쓰다" 모두 돼요. shoes의 sh는 입을 앞으로 내밀어요.'],
+ weather:["It's sunny today!","날씨는 It's로 시작해요. rainy의 r은 혀를 말아요."],
+ pos:['The cat is under the box.','in·on·under는 장난감과 상자로 집에서 같이 놀며 연습해요.'],
+ abc:['A is for apple.','글자 이름(에이)과 단어 첫소리(애)가 달라요. 이름과 소리를 같이 들려줘요.'],
+ 'p:farm':['The cow is eating grass.','is + -ing로 지금 하는 행동을 말해요. cow의 ow는 "아우".'],
+ 'p:sea':['The shark is swimming.','fish·shark의 sh는 입을 앞으로 내밀고 "쉬".'],
+ 'p:bug':['The bee is buzzing.','buzz의 z는 "즈"로 이가 떨리게 내요.'],
+ 'p:zoo':['The lion is roaring.','zebra·zoo의 z는 "즈". lion의 l은 혀끝을 윗잇몸에 대요.'],
+ 'p:toy':['The robot is dancing.','robot은 "로우밧"에 가까워요. teddy bear의 r도 혀를 말아요.'],
+ 'p:car':['The bus is honking.','truck의 tr은 "츄"에 가깝게 붙여 내요.'],
+ 'p:plane':['The plane is flying high.','plane의 pl은 p와 l을 붙여 한 번에 내요.'],
+ 'p:space':['The Moon is shining.','the Sun, the Moon처럼 하나뿐인 것에는 the를 붙여요.'],
+ 'p:dino':['Tyrannosaurus rex is roaring.','긴 이름은 박자로 나눠요: Tri-ce-ra-tops. 아이가 제일 좋아하는 연습이에요.'],
+ 'p:world':['This is the Eiffel Tower.','나라와 장소 이름은 영어 발음이 달라요: Korea는 "커리아".']
+};
+const HOME={view:'series',sid:null};
+const ICON={}; document.querySelectorAll('#lobby .hall').forEach(b=>{ const k=b.dataset.go||b.dataset.open||b.dataset.park; if(k&&!ICON[k]) ICON[k]=b.querySelector('svg').outerHTML; });
+const PARK_TITLE={farm:'동물 농장',sea:'바닷속 다이빙',bug:'곤충 숲',zoo:'사파리',toy:'인형 가게',car:'자동차 마을',plane:'비행기 공항',space:'우주 탐험',dino:'공룡 박물관',world:'세계 여행'};
+const PARK_EN={farm:'Animal Farm',sea:'Under the Sea',bug:'Bug Forest',zoo:'Safari',toy:'Toy Shop',car:'Car Town',plane:'Airport',space:'Space',dino:'Dinosaur Museum',world:'World Trip'};
+function unitMeta(u){
+  if(!COURSE) buildCourse();
+  if(u.startsWith('p:')){ const id=u.slice(2), R=COURSE.find(r=>r.park.id===id); return {id:u,park:id,title:PARK_TITLE[id],en:PARK_EN[id],region:R,words:R?R.park.list.filter(d=>enOf(d.name)).map(d=>enOf(d.name)):[]}; }
+  const R=COURSE.find(r=>r.park.id===u); return {id:u,title:R.park.title,en:R.park.data.en,region:R,words:R.park.list.map(d=>d.en)};
+}
+const unitStars=m=>m.region?m.region.stages.reduce((a,s)=>a+(LOG.st[s.id]||0),0):0;
+const unitMax=m=>m.region?m.region.stages.length*3:0;
+const seriesCover=S=>`<svg viewBox="0 0 120 150" class="sr-cover" aria-hidden="true"><rect x="10" y="6" width="104" height="138" rx="10" fill="${S.c}"/><rect x="10" y="6" width="14" height="138" rx="6" fill="rgba(0,0,0,.12)"/><rect x="34" y="20" width="68" height="26" rx="13" fill="#fff" opacity=".92"/><text x="68" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#33293d">${S.n}권</text><circle cx="68" cy="98" r="30" fill="#fff" opacity=".55"/></svg>`;
+function homeRender(){
+  const L=$('lobbyIn'); const mascot=document.querySelector('.lobby-mascot');
+  const alk=mascot?mascot.outerHTML.replace('lobby-mascot','sr-alk').replace(/lb(bgG|bodyG|shellG)/g,'sr$1'):'';
+  if(HOME.view==='series'){
+    L.innerHTML=`<h2 class="lobby-title">${mascot?mascot.outerHTML:''}<span>알콩이 영어 교재 <small>Alkong English Series</small></span></h2>
+     <div class="sr-row">${SERIES.map(S=>{ const ms=S.units.map(u=>unitMeta(u[1])), st=ms.reduce((a,m)=>a+unitStars(m),0), mx=ms.reduce((a,m)=>a+unitMax(m),0);
+       return `<button type="button" class="sr-card${S.soon?' soon':''}" data-s="${S.id}" style="--sc:${S.c}"><span class="sr-book">${seriesCover(S)}<span class="sr-alk">${alk}</span></span><b>${S.t}</b><small>${S.en}</small><span class="sr-d">${S.d}</span><span class="sr-p">${S.soon?'곧 열려요':mx?`<i style="width:${Math.round(st/mx*100)}%"></i>`:''}</span></button>`; }).join('')}</div>
+     <div class="sr-extra"><button type="button" class="sr-x" data-x="games">${ICON.run||''}<span>게임</span></button><button type="button" class="sr-x" data-x="story">${ICON.story||''}<span>그림책</span></button><button type="button" class="sr-x" data-x="report">${ICON.report||''}<span>학습 기록</span></button></div>`;
+    L.querySelectorAll('.sr-card').forEach(b=>b.onclick=()=>{ const S=SERIES.find(x=>x.id===b.dataset.s); if(S.soon){ speakSeq([{t:'Coming soon!',l:'en'},{t:`${S.t}은 곧 열려요!`,l:'ko'}],0); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); return; } HOME.view='units'; HOME.sid=S.id; homeRender(); speakSeq(engMode==='ko'?[{t:S.t,l:'ko'}]:[{t:S.en,l:'en'},...(engMode==='both'?[{t:S.t,l:'ko'}]:[])],0); });
+    L.querySelectorAll('.sr-x').forEach(b=>b.onclick=()=>{ const x=b.dataset.x; if(x==='games'){ HOME.view='games'; homeRender(); } else if(x==='story') openStories(); else openReport(); });
+    return;
+  }
+  if(HOME.view==='games'){
+    L.innerHTML=`<div class="sr-head"><button type="button" class="btn soft sr-back">← 교재</button><h2 class="lobby-title"><span>게임 <small>Games</small></span></h2></div>
+     <div class="halls sr-games">${[['eggs','알 깨기','Hatch the Eggs','#fff1c4'],['run','다이노 런','Dino Run','#d5f2c6'],['feed','밥 주기','Feed the Dinos','#ffe0c9'],['parade','공룡 줄서기','Dino Parade','#e3dcfb']].map(g=>`<button class="hall game" type="button" data-g="${g[0]}" style="--hc:${g[3]}">${ICON[g[0]]||''}<b>${g[1]}</b><small>${g[2]}</small></button>`).join('')}</div>`;
+    L.querySelector('.sr-back').onclick=()=>{ HOME.view='series'; homeRender(); };
+    L.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ enterPark('dino'); setMode(b.dataset.g,false); });
+    return;
+  }
+  const S=SERIES.find(x=>x.id===HOME.sid);
+  const lv=[1,2,3].filter(l=>S.units.some(u=>u[0]===l));
+  L.innerHTML=`<div class="sr-head"><button type="button" class="btn soft sr-back">← 교재</button><h2 class="lobby-title"><span>${S.n}권 ${S.t} <small>${S.en}</small></span></h2></div>
+   <div class="sr-units">${lv.map(l=>`<section class="sr-lv"><h4>${LV[l]}</h4><div class="sr-ugrid">${S.units.filter(u=>u[0]===l).map(u=>{ const m=unitMeta(u[1]), st=unitStars(m), mx=unitMax(m);
+       return `<button type="button" class="sr-unit" data-u="${u[1]}" style="--sc:${S.c}">${m.park?(ICON[m.park]||''):`<span class="sr-ic">${(m.words[0]||'').slice(0,1).toUpperCase()}</span>`}<b>${m.title}</b><small>${m.en}</small><span class="sr-st">${mx?`★ ${st}/${mx}`:''}</span></button>`; }).join('')}</div></section>`).join('')}
+    ${S.books.length?`<section class="sr-lv"><h4>그림책</h4><div class="sr-ugrid">${S.books.map(i=>`<button type="button" class="sr-unit sr-bk" data-b="${i}" style="--sc:${S.c}">${ICON.story||''}<b>${STORIES[i].t}</b><small>${STORIES[i].en}</small></button>`).join('')}</div></section>`:''}</div>`;
+  L.querySelector('.sr-back').onclick=()=>{ HOME.view='series'; homeRender(); };
+  L.querySelectorAll('.sr-unit[data-u]').forEach(b=>b.onclick=()=>openUnit(b.dataset.u));
+  L.querySelectorAll('.sr-bk').forEach(b=>b.onclick=()=>{ $('storyPanel').hidden=false; openBook(+b.dataset.b); });
+}
+function openUnit(u){
+  const m=unitMeta(u), info=UNIT_INFO[u]||['',''], n=m.region?m.region.stages.length:0;
+  $('unTitle').textContent=m.title; $('unEn').textContent=m.en;
+  $('unBody').innerHTML=`<div class="un-go">${m.park?`<button type="button" class="btn primary un-big" id="unExplore">${m.park==='world'?'세계 여행 떠나기':'3D 탐험 시작'}</button>`:''}${n?`<button type="button" class="btn ${m.park?'soft':'primary'} un-big" id="unCourse">단계 학습 ${n}단계</button>`:''}</div>
+    <h5>배우는 단어 <small>${m.words.length}개 · 누르면 들려요</small></h5><div class="un-words">${m.words.slice(0,40).map(w=>`<button type="button" class="un-w" data-en="${w.replace(/"/g,'')}">${w}</button>`).join('')}</div>
+    ${info[0]?`<h5>문장 패턴</h5><button type="button" class="un-pat" data-en="${info[0].replace(/"/g,'')}">${info[0]}</button>`:''}
+    ${info[1]?`<h5>발음·문법 포인트</h5><p class="un-tip">${info[1]}</p>`:''}`;
+  $('unBody').querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>speakParts([[b.dataset.en,'en']],0));
+  if($('unExplore')) $('unExplore').onclick=()=>{ $('unitPanel').hidden=true; enterPark(m.park); };
+  if($('unCourse')) $('unCourse').onclick=()=>{ $('unitPanel').hidden=true; openCourse(m.region.park.id); };
+  $('unitPanel').hidden=false;
 }
 function openReport(){
   if(!COURSE) buildCourse();
@@ -4523,8 +4661,8 @@ function openReport(){
   $('rpBody').innerHTML=`<div class="rp-stats"><div><b>${days}</b><span>함께한 날</span></div><div><b>${mins}</b><span>학습 시간(분)</span></div><div><b>${heard.length}</b><span>들은 단어</span></div><div><b>${mast.length}</b><span>익힌 단어</span></div><div><b>${S.length}</b><span>들은 문장</span></div><div><b>★ ${stars}</b><span>코스 별</span></div></div>
     <h5>최근 7일</h5><div class="rp-week">${last7.map(([d,m])=>`<div><i style="height:${Math.round(m/mx*100)}%"></i><span>${d}</span><small>${Math.round(m)}</small></div>`).join('')}</div>
     <h5>지역별 코스</h5><div class="rp-regions">${COURSE.map(r=>{ const n=r.stages.filter(s=>LOG.st[s.id]).length; return `<div><span>${r.park.title}</span><b><i style="width:${Math.round(n/r.stages.length*100)}%"></i></b><small>${n}/${r.stages.length}</small></div>`; }).join('')}</div>
-    <h5>단어장 <small>⭐ 익혔어요 · 👂 들었어요 · 눌러서 듣기</small></h5><div class="rp-words">${allWords.map(n=>{ const w=LOG.w[n], m=mastered(n), h=w&&(w.h||w.c); return `<button type="button" class="rp-w${m?' m':h?' h':''}" data-en="${enOf(n).replace(/"/g,'')}"><b>${m?'⭐':h?'👂':''} ${enOf(n)}</b><span>${n}</span></button>`; }).join('')}</div>
-    ${S.length?`<h5>많이 들은 문장</h5><div class="rp-sents">${S.slice(0,12).map(([t,c])=>`<button type="button" class="rp-s" data-en="${t.replace(/"/g,'')}">🔊 ${t} <small>×${c}</small></button>`).join('')}</div>`:''}
+    <h5>단어장 <small>노란색: 익혔어요 · 파란색: 들었어요 · 눌러서 듣기</small></h5><div class="rp-words">${allWords.map(n=>{ const w=LOG.w[n], m=mastered(n), h=w&&(w.h||w.c); return `<button type="button" class="rp-w${m?' m':h?' h':''}" data-en="${enOf(n).replace(/"/g,'')}"><b>${enOf(n)}</b><span>${n}</span></button>`; }).join('')}</div>
+    ${S.length?`<h5>많이 들은 문장</h5><div class="rp-sents">${S.slice(0,12).map(([t,c])=>`<button type="button" class="rp-s" data-en="${t.replace(/"/g,'')}">${t} <small>×${c}</small></button>`).join('')}</div>`:''}
     <p class="rp-note">기록은 이 기기에만 저장돼요. 회원 가입 기능이 생기면 다른 기기에서도 볼 수 있게 할게요.</p>`;
   $('rpBody').querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>speakParts([[b.dataset.en,'en']],0));
   $('reportPanel').hidden=false;
@@ -4534,6 +4672,8 @@ $('csReport').onclick=openReport;
 $('csStory').onclick=()=>{ $('coursePanel').hidden=true; openStories(); };
 $('sbClose').onclick=()=>{ $('storyPanel').hidden=true; try{ seqId++; seqBusy=false; speechSynthesis.cancel(); }catch(e){} };
 $('sbHome').onclick=openStories;
+$('unClose').onclick=()=>{ $('unitPanel').hidden=true; };
+$('unitPanel').addEventListener('click',e=>{ if(e.target.id==='unitPanel') $('unitPanel').hidden=true; });
 $('rpClose').onclick=()=>{ $('reportPanel').hidden=true; };
 $('quizClose').onclick=()=>{ $('quizPanel').hidden=true; speechSynthesis&&speechSynthesis.cancel(); if(CS.on){ CS.on=false; openCourse(); } };
 $('quizQ').onclick=()=>{ if(CS.on){ if(CS.q) speakParts([[qText(CS.q).en,'en']],0); return; } if(quiz.ans&&quiz.stars<5){ const E=enOf(quiz.ans.name).replace(/^the /,''); speakParts([[`Where is the ${E}?`,'en']],0); } };
@@ -4575,8 +4715,8 @@ function dexShow(i){
   $('dexTitle').textContent=d.name;
   $('dexBody').innerHTML=`<div class="dex-detail">
     <div class="chips" style="justify-content:flex-start">${di?`<span class="chip ${di[1]}">${di[0]}</span>`:''}${d.era?`<span class="chip era">${d.era}</span>`:''}</div>
-    ${engMode!=='ko'&&enOf(d.name)?`<button class="enword" type="button" data-w="${enOf(d.name)}"><span>🔊</span> ${enOf(d.name)} <small>[${prOf(d.name)}]</small></button>`:''}
-    <p class="dex-fact" data-t="${d.name}. ${d.fact}">${d.fact} <span aria-hidden="true">🔊</span></p>
+    ${engMode!=='ko'&&enOf(d.name)?`<button class="enword" type="button" data-w="${enOf(d.name)}">${enOf(d.name)} <small>[${prOf(d.name)}]</small></button>`:''}
+    <p class="dex-fact" data-t="${d.name}. ${d.fact}">${d.fact}</p>
     <div class="dex-size">${d.sizeLabel||('몸길이 '+d.size)} <small style="font-family:var(--f-body);color:var(--muted);font-size:14px">${d.cmp&&d.cmp.trim()?d.cmp:cmpText(d.len)}</small></div>
     <div class="dex-btns">
       <button class="photo-btn" type="button" id="dexPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${DINOS.includes(d)?'화석·복원 사진 보기':'사진 보기'}</button>
@@ -4900,8 +5040,8 @@ function frame(){
 let park='lobby';
 function openLobby(sound){
   if(mode==='explore'&&ex) ex.kpos=[kid.x,kid.z,baby.x,baby.z];
-  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='딱알 영어 탐험'; syncKids();
-  if(sound) speak('어디로 구경 갈까?',0.1);
+  park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='딱알 영어 탐험'; syncKids(); homeRender();
+  if(sound) speak('오늘은 무엇을 배워 볼까?',0.1);
 }
 function enterPark(id){
   if(id==='world'){ if(mode==='explore'&&ex&&park!=='lobby') ex.kpos=[kid.x,kid.z,baby.x,baby.z];
@@ -4958,13 +5098,13 @@ function gate(next){
 }
 function list(){
   cur=null; $('bdTitle').textContent='부모님 게시판';
-  if(!BOARD.url||!BOARD.key){ msg('게시판을 준비하고 있어요. 곧 열려요! 🙂'); return; }
+  if(!BOARD.url||!BOARD.key){ msg('게시판을 준비하고 있어요. 곧 열려요!'); return; }
   body.innerHTML=`<div class="bd-tabs">${CATS.map(c=>`<button type="button" class="bd-tab${c[0]===cat?' on':''}" data-c="${c[0]}">${c[1]}</button>`).join('')}</div>
-    <button type="button" class="btn bd-go bd-write" id="bdWrite">✏️ 글쓰기</button><div id="bdList" class="bd-list"><p class="bd-msg">불러오는 중…</p></div>`;
+    <button type="button" class="btn bd-go bd-write" id="bdWrite">글쓰기</button><div id="bdList" class="bd-list"><p class="bd-msg">불러오는 중…</p></div>`;
   body.querySelectorAll('.bd-tab').forEach(b=>b.onclick=()=>{ cat=b.dataset.c; list(); });
   $('bdWrite').onclick=write;
   api('posts?select=id,created_at,cat,nick,title,likes,comments&order=created_at.desc&limit=50'+(cat==='all'?'':'&cat=eq.'+cat)).then(r=>{ posts=r||[];
-    $('bdList').innerHTML=posts.length?posts.map(p=>`<button type="button" class="bd-item" data-id="${p.id}"><span class="bd-cat">${esc(catName(p.cat))}</span><b>${esc(p.title)}</b><small>${esc(p.nick)} · ${ago(p.created_at)} · ♥ ${p.likes} · 💬 ${p.comments}</small></button>`).join(''):'<p class="bd-msg">아직 글이 없어요. 첫 글을 남겨 주세요!</p>';
+    $('bdList').innerHTML=posts.length?posts.map(p=>`<button type="button" class="bd-item" data-id="${p.id}"><span class="bd-cat">${esc(catName(p.cat))}</span><b>${esc(p.title)}</b><small>${esc(p.nick)} · ${ago(p.created_at)} · ♥ ${p.likes} · 댓글 ${p.comments}</small></button>`).join(''):'<p class="bd-msg">아직 글이 없어요. 첫 글을 남겨 주세요!</p>';
     $('bdList').querySelectorAll('.bd-item').forEach(b=>b.onclick=()=>read(+b.dataset.id));
   }).catch(()=>{ $('bdList').innerHTML='<p class="bd-msg">글을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>'; });
 }
@@ -4993,13 +5133,13 @@ function read(id){
     const liked=(ls.get('bdLiked')||'').split(',').includes(String(id));
     body.innerHTML=`<button type="button" class="btn soft bd-back" id="bdBack">← 목록</button>
       <article class="bd-post"><span class="bd-cat">${esc(catName(p.cat))}</span><h4>${esc(p.title)}</h4><small>${esc(p.nick)} · ${ago(p.created_at)}</small><div class="bd-text">${esc(p.body)}</div></article>
-      <div class="bd-row"><button type="button" class="btn soft" id="bdLike"${liked?' disabled':''}>♥ 좋아요 ${p.likes}</button><button type="button" class="btn soft bd-rep" id="bdRep">🚩 신고</button></div>
-      <h5>댓글 ${cm.length}</h5><div class="bd-comments">${cm.map(c=>`<div class="bd-c"><b>${esc(c.nick)}</b> <small>${ago(c.created_at)}</small><button type="button" class="bd-crep" data-id="${c.id}" aria-label="댓글 신고">🚩</button><p>${esc(c.body)}</p></div>`).join('')||'<p class="bd-msg">첫 댓글을 남겨 주세요.</p>'}</div>
+      <div class="bd-row"><button type="button" class="btn soft" id="bdLike"${liked?' disabled':''}>♥ 좋아요 ${p.likes}</button><button type="button" class="btn soft bd-rep" id="bdRep">신고</button></div>
+      <h5>댓글 ${cm.length}</h5><div class="bd-comments">${cm.map(c=>`<div class="bd-c"><b>${esc(c.nick)}</b> <small>${ago(c.created_at)}</small><button type="button" class="bd-crep" data-id="${c.id}" aria-label="댓글 신고">신고</button><p>${esc(c.body)}</p></div>`).join('')||'<p class="bd-msg">첫 댓글을 남겨 주세요.</p>'}</div>
       <div class="bd-row bd-cw"><input id="bdCN" maxlength="12" placeholder="별명" value="${esc(ls.get('bdNick')||'')}"><input id="bdCB" maxlength="500" placeholder="댓글을 적어 주세요"><button type="button" class="btn bd-go" id="bdCS">등록</button></div><p class="bd-err" id="bdErr"></p>`;
     $('bdBack').onclick=list;
     $('bdLike').onclick=()=>{ $('bdLike').disabled=true; api('rpc/like_post',{method:'POST',body:{pid:id}}).then(()=>{ ls.set('bdLiked',(ls.get('bdLiked')||'')+','+id); $('bdLike').textContent='♥ 좋아요 '+(p.likes+1); }).catch(()=>{ $('bdLike').disabled=false; }); };
     $('bdRep').onclick=()=>{ if(!confirm('이 글을 신고할까요? 신고가 3번 쌓이면 숨겨져요.')) return; api('rpc/report_post',{method:'POST',body:{pid:id}}).then(()=>{ $('bdRep').disabled=true; $('bdRep').textContent='신고했어요'; }).catch(()=>{}); };
-    body.querySelectorAll('.bd-crep').forEach(b=>b.onclick=()=>{ if(!confirm('이 댓글을 신고할까요?')) return; api('rpc/report_comment',{method:'POST',body:{cid:+b.dataset.id}}).then(()=>{ b.disabled=true; b.textContent='✓'; }).catch(()=>{}); });
+    body.querySelectorAll('.bd-crep').forEach(b=>b.onclick=()=>{ if(!confirm('이 댓글을 신고할까요?')) return; api('rpc/report_comment',{method:'POST',body:{cid:+b.dataset.id}}).then(()=>{ b.disabled=true; b.textContent='신고됨'; }).catch(()=>{}); });
     $('bdCS').onclick=()=>{ const nick=$('bdCN').value.trim(), text=$('bdCB').value.trim();
       const err=!nick?'별명을 적어 주세요.':!text?'댓글을 적어 주세요.':check(nick+' '+text)||(Date.now()-(+ls.get('bdLastC')||0)<15000?'댓글은 잠시 뒤에 다시 달 수 있어요.':'');
       if(err){ $('bdErr').textContent=err; return; } $('bdCS').disabled=true; ls.set('bdNick',nick);

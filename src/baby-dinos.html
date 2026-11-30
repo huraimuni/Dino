@@ -323,8 +323,8 @@ body:not([data-mode="explore"]) #dexBtn, body[data-park="lobby"] #dexBtn, body:n
 .xk select{font:inherit; padding:4px 6px; border-radius:10px}
 .xk .sw{width:28px; height:28px; border-radius:50%; border:3px solid transparent; cursor:pointer}
 .xk .sw.on{border-color:var(--ink)}
-.xk .lk{border:none; border-radius:10px; padding:4px 10px; background:var(--bg); color:var(--ink); box-shadow:inset 0 0 0 2px var(--line); cursor:pointer; font:inherit}
-.xk .lk.on{background:var(--accent); color:var(--accent-ink); box-shadow:none}
+.row-look .lk,.xk .lk{border:none; border-radius:10px; padding:4px 10px; background:var(--bg); color:var(--ink); box-shadow:inset 0 0 0 2px var(--line); cursor:pointer; font:inherit}
+.row-look .lk.on,.xk .lk.on{background:var(--accent); color:var(--accent-ink); box-shadow:none}
 .zoom{position:fixed; z-index:3; right:max(16px, env(safe-area-inset-right,0px)); top:calc(env(safe-area-inset-top,0px) + 218px); display:flex; flex-direction:column; gap:8px}
 .zoom button{width:46px; height:46px; border-radius:50%; border:none; background:var(--card); color:var(--ink); font-size:26px; line-height:1; box-shadow:var(--shadow); cursor:pointer}
 body:not([data-mode="explore"]) .zoom, body[data-park="lobby"] .zoom{display:none}
@@ -495,6 +495,32 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 @media (orientation:landscape) and (max-height:520px){ .cs-node{width:56px; height:64px} .cs-node b{font-size:20px} .cs-top h3{font-size:20px} .rp-stats{grid-template-columns:repeat(6,minmax(0,1fr))} .rp-stats b{font-size:20px} }
 .cs-sec{margin:6px 4px 0; font-family:'Jua',var(--f-display); font-weight:400; font-size:21px} .cs-sec small{font-size:13px; color:#5f5470}
 .cs-node.k-ex{background:#f3e9ff}
+.row-look{display:flex; gap:6px; align-items:center} .row-look input{flex:1; min-width:0}
+
+.halls{grid-template-columns:repeat(9,minmax(0,1fr))}
+#storyPanel{position:fixed; inset:0; z-index:12; display:grid; place-items:center; background:linear-gradient(#fff6dc,#ffe6ef); padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
+#storyPanel[hidden]{display:none}
+.sb-card{width:100%; max-width:980px; height:100%; display:flex; flex-direction:column; gap:6px; color:#33293d}
+.sb-card h3{margin:0; font-family:'Jua',var(--f-display); font-weight:400; font-size:24px} .sb-sub{flex:1; color:#7a6f86; font-size:14px}
+.sb-body{flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column}
+.sb-shelf{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:4px}
+.sb-book{border:none; border-radius:22px; background:#fff; padding:10px; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; box-shadow:0 6px 0 rgba(0,0,0,.08); font:inherit; color:#33293d}
+.sb-book b{font-family:'Jua',var(--f-display); font-weight:400; font-size:18px} .sb-book small{color:#7a6f86} .sb-book i{font-style:normal; font-size:12px; color:#c98a00}
+.sb-cover{height:92px; display:flex; align-items:center; justify-content:center; gap:4px; background:#fff3c4; border-radius:16px; width:100%}
+.sb-cover .sb-e{font-size:52px} .sb-cover .sb-alk svg{width:70px; height:70px}
+.sb-page{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-align:center}
+.sb-scene{min-height:150px; display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; background:#ffffffb0; border-radius:28px; padding:10px 24px; width:min(100%,640px)}
+.sb-scene .sb-e{font-size:min(110px,20vh); line-height:1} .sb-scene .sb-alk svg{width:min(130px,24vh); height:min(130px,24vh)}
+.sb-en{font-family:'Jua',var(--f-display); font-size:clamp(28px,5vw,44px); line-height:1.25}
+.sb-w{border:none; background:none; font:inherit; color:inherit; padding:0 2px; border-radius:8px; cursor:pointer} .sb-w:active{background:#ffd23f}
+.sb-ko{color:#5f5470; font-size:16px} .sb-ko i{font-style:normal; color:#2f7fd8}
+.sb-nav{display:flex; gap:10px; align-items:center} .sb-nav .btn{position:static; width:auto; height:48px; padding:0 20px; transform:none; font-family:'Jua',var(--f-display); font-size:18px} .sb-nav .btn.primary{background:var(--accent); color:#fff; border:none; border-radius:999px}
+.sb-dots{color:#f5b301; letter-spacing:3px}
+@media (orientation:landscape) and (max-height:520px){ .sb-scene{min-height:96px; padding:4px 16px} .sb-scene .sb-e{font-size:min(80px,18vh)} .sb-en{font-size:28px} .sb-shelf{grid-template-columns:repeat(6,minmax(0,1fr))} .sb-cover{height:70px} .sb-cover .sb-e{font-size:36px} .sb-cover .sb-alk svg{width:52px; height:52px} }
+#coursePanel,#storyPanel{grid-template-rows:minmax(0,1fr); grid-template-columns:minmax(0,1fr); place-items:stretch center}
+.cs-card,.sb-card{min-height:0; max-height:100%}
+@media (orientation:portrait){ .sb-shelf{grid-template-columns:repeat(2,minmax(0,1fr))} .sb-cover{overflow:hidden} .sb-cover .sb-e{font-size:40px} .sb-cover .sb-alk svg{width:56px; height:56px} .sb-card h3{font-size:20px; white-space:nowrap} }
+.sb-book b{word-break:keep-all}
 </style>
 <script>
 /* Phones held upright: run the app inside a frame turned sideways, so it is always landscape */
@@ -688,10 +714,10 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
   <form id="nameForm" class="name-card">
     <h3>부모님 설정</h3>
     <p>이름을 적어 주면 이름표와 카드에 나오고, 공룡이 이름을 불러 줘요.</p>
-    <label for="nameBig">첫째 (4살)</label>
-    <input id="nameBig" maxlength="8" autocomplete="off" placeholder="예: 하준">
-    <label for="nameSmall">둘째 (2살)</label>
-    <input id="nameSmall" maxlength="8" autocomplete="off" placeholder="예: 도윤">
+    <label for="nameBig">첫째</label>
+    <div class="row-look"><input id="nameBig" maxlength="8" autocomplete="off" placeholder="예: 하준"><button type="button" class="lk" data-main="big" data-look="boy">남자아이</button><button type="button" class="lk" data-main="big" data-look="girl">여자아이</button></div>
+    <label for="nameSmall">둘째</label>
+    <div class="row-look"><input id="nameSmall" maxlength="8" autocomplete="off" placeholder="예: 도윤"><button type="button" class="lk" data-main="small" data-look="boy">남자아이</button><button type="button" class="lk" data-main="small" data-look="girl">여자아이</button></div>
     <label>함께 탐험할 아이 더하기 (최대 4명)</label>
     <div id="extraList" class="extra-list"></div>
     <button type="button" class="btn soft" id="addKid">＋ 아이 추가</button>
@@ -717,7 +743,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
       <label><input type="radio" name="playMin" value="0"><span>제한 없음</span></label>
     </div>
     <p class="played" id="played"></p>
-    <p class="played">버전 50</p>
+    <p class="played">버전 52</p>
     <div class="name-btns"><button type="button" class="btn ghost" id="nameClose">닫기</button><button type="submit" class="btn primary">저장</button></div>
   </form>
 </div>
@@ -757,8 +783,14 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
 </div>
 <div id="coursePanel" hidden>
   <div class="cs-card" role="dialog" aria-labelledby="csTitle">
-    <div class="cs-top"><span class="quiz-alk" id="csAlk" aria-hidden="true"></span><h3 id="csTitle">알콩이 탐험 코스 <small>Adventure Course</small></h3><span class="cs-sum" id="csSum"></span><button type="button" class="btn soft" id="csReport">📒 학습 기록</button><button type="button" class="btn soft" id="csClose">닫기</button></div>
+    <div class="cs-top"><span class="quiz-alk" id="csAlk" aria-hidden="true"></span><h3 id="csTitle">알콩이 탐험 코스 <small>Adventure Course</small></h3><span class="cs-sum" id="csSum"></span><button type="button" class="btn soft" id="csStory">📖 그림책</button><button type="button" class="btn soft" id="csReport">📒 학습 기록</button><button type="button" class="btn soft" id="csClose">닫기</button></div>
     <div id="csMapBody" class="cs-map"></div>
+  </div>
+</div>
+<div id="storyPanel" hidden>
+  <div class="sb-card" role="dialog" aria-labelledby="sbTitle">
+    <div class="cs-top"><h3 id="sbTitle">알콩이 그림책</h3><small id="sbSub" class="sb-sub"></small><button type="button" class="btn soft" id="sbHome">📚 책장</button><button type="button" class="btn soft" id="sbClose">닫기</button></div>
+    <div id="sbBody" class="sb-body"></div>
   </div>
 </div>
 <div id="reportPanel" hidden>
@@ -829,6 +861,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
 </svg><span>어디로 갈까? <small>Where shall we go?</small></span></h2>
     <div class="halls">
       <button class="hall special" type="button" data-open="course" style="--hc:#ffe17a"><svg viewBox="0 0 64 64"><path d="M8 50l14-30 12 18 8-10 14 22z" fill="#7cc46a"/><path d="M8 50h48" stroke="#5a8f4a" stroke-width="3"/><path d="M30 14v24" stroke="#7a4a2a" stroke-width="3"/><path d="M30 14l14 5-14 5z" fill="#e2574c"/><circle cx="16" cy="44" r="3" fill="#fff"/><circle cx="26" cy="38" r="3" fill="#fff"/><circle cx="38" cy="42" r="3" fill="#fff"/><circle cx="48" cy="36" r="3" fill="#fff"/></svg><b>탐험 코스</b><small>Adventure Course</small><i>추천</i></button>
+      <button class="hall special" type="button" data-open="story" style="--hc:#d9ecff"><svg viewBox="0 0 64 64"><path d="M8 14c8-3 16-3 24 2v36c-8-5-16-5-24-2z" fill="#fff" stroke="#4a7bc4" stroke-width="3" stroke-linejoin="round"/><path d="M56 14c-8-3-16-3-24 2v36c8-5 16-5 24-2z" fill="#fff" stroke="#4a7bc4" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="28" r="5" fill="#ffd24d"/><path d="M38 26h12M38 33h12M38 40h8" stroke="#9fb9e0" stroke-width="3" stroke-linecap="round"/></svg><b>알콩이 그림책</b><small>Storybooks</small><i>새로</i></button>
       <button class="hall special" type="button" data-open="report" style="--hc:#ffd3c2"><svg viewBox="0 0 64 64"><rect x="14" y="8" width="36" height="48" rx="6" fill="#fff" stroke="#c9704a" stroke-width="3"/><path d="M22 22h20M22 30h20M22 38h12" stroke="#c9b48f" stroke-width="3" stroke-linecap="round"/><path d="M36 44l5 5 10-12" stroke="#3faa5c" stroke-width="5" fill="none" stroke-linecap="round"/></svg><b>학습 기록</b><small>My Report</small><i>부모님</i></button>
       <button class="hall" type="button" data-park="dino" style="--hc:#c4e6a8"><svg viewBox="0 0 64 64"><path d="M13 49c4.3-2.7 7-7.4 7-14.3 0-8.8 5.9-14.9 14.4-14.9h6.9c5.3 0 9 3.7 9 8.3s-3.2 6.9-7.5 6.9H40c-.5 8-4.3 13-10.7 15.5l2.7 6.7h-6.4l-2.4-5.6-6.1 1.3z" fill="#5fae5a"/><circle cx="43" cy="26.7" r="2.6" fill="#22202a"/><circle cx="44" cy="25.7" r=".9" fill="#fff"/></svg><b>공룡 박물관</b><small>Dinosaur Museum</small></button>
       <button class="hall" type="button" data-park="zoo" style="--hc:#ffe2a6"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="23" fill="#d9822b"/><circle cx="32" cy="34" r="15" fill="#f2c26b"/><circle cx="26.5" cy="31" r="2.4" fill="#22202a"/><circle cx="37.5" cy="31" r="2.4" fill="#22202a"/><ellipse cx="32" cy="38.5" rx="3.4" ry="2.4" fill="#7a4a2a"/><circle cx="18" cy="18" r="5" fill="#f2c26b"/><circle cx="46" cy="18" r="5" fill="#f2c26b"/></svg><b>사파리</b><small>Safari</small></button>
@@ -2046,11 +2079,19 @@ order.forEach(d=>{
   it.baseY=d.fly?1.5:0;
 });
 const L=cursor;
-const kidData={name:'4살 형아',len:1.1,kid:true};
-const kid=setup(kidData,bKid(),true);
+const MAINLOOK=(()=>{ try{ const v=JSON.parse(localStorage.getItem('dinoKidNames')||'{}'); return {big:v.bigLook||'boy',small:v.smallLook||'boy'}; }catch(e){ return {big:'boy',small:'boy'}; } })();
+function girlize(P,big){ const hc=big?'#2f2822':'#62504a';
+  for(const s2 of [1,-1]){ add(P.head,ICO1,hc,[-0.12,0.05,0.36*s2],[0.13,0.16,0.13]); add(P.head,ICO1,hc,[-0.16,-0.12,0.42*s2],[0.11,0.16,0.11]); add(P.head,ICO0,'#ff7fa8',[-0.1,0.13,0.4*s2],[0.06,0.06,0.06]); }
+  add(P.head,ICO2,hc,[-0.08,0.02,0],[0.3,0.3,0.34]); return P; }
+function mainKidModel(big){ const P=big?bKid():bBaby(); if(MAINLOOK[big?'big':'small']!=='girl') return P;
+  const swap=big?{'#cdb27a':'#f59bb0','#b39758':'#e0809a'}:{'#97a66a':'#f59bb0','#7f8e55':'#e0809a'};
+  P.g.traverse(m=>{ if(m.isMesh){ const c='#'+m.material.color.getHexString(); if(swap[c]) m.material=mat(swap[c]); } });
+  return girlize(P,big); }
+const kidData={name:'첫째',len:1.1,kid:true};
+const kid=setup(kidData,mainKidModel(true),true);
 kid.x=-1.6; kid.z=0.6;
 kid.wrap.rotation.y=-1.05;
-const baby=setup({name:'2살 동생',len:0.85,kid:true,baby:true},bBaby(),true);
+const baby=setup({name:'둘째',len:0.85,kid:true,baby:true},mainKidModel(false),true);
 baby.x=-0.92; baby.z=0.6; baby.wrap.rotation.y=-1.0;
 /* extra children added by parents in settings */
 const AGE_H={1:0.75,2:0.85,3:0.95,4:1.03,5:1.1,6:1.16,7:1.22,8:1.28};
@@ -2061,9 +2102,7 @@ function makeChild(o){
   const swap=big?{'#cdb27a':o.color,'#b39758':o.color}:{'#97a66a':o.color,'#7f8e55':o.color};
   const dk=new THREE.Color(o.color).multiplyScalar(0.8).getStyle();
   P.g.traverse(m=>{ if(m.isMesh){ const c='#'+m.material.color.getHexString(); if(swap[c]) m.material=mat(c==='#b39758'||c==='#7f8e55'?dk:swap[c]); } });
-  if(o.look==='girl'){ const r=P.head.userData.r||0.32, hc=big?'#2f2822':'#62504a';
-    for(const s2 of [1,-1]){ add(P.head,ICO1,hc,[-0.12,0.05,0.36*s2],[0.13,0.16,0.13]); add(P.head,ICO1,hc,[-0.16,-0.12,0.42*s2],[0.11,0.16,0.11]); add(P.head,ICO0,'#ff7fa8',[-0.1,0.13,0.4*s2],[0.06,0.06,0.06]); }
-    add(P.head,ICO2,hc,[-0.08,0.02,0],[0.3,0.3,0.34]); }
+  if(o.look==='girl') girlize(P,big);
   return P;
 }
 const EXTRAS=extraKids.map((o,i)=>{ const it=setup({name:o.name||'친구',len:AGE_H[o.age]||1,kid:true,extra:true,age:o.age},makeChild(o),true);
@@ -2269,18 +2308,20 @@ function speak(text,delay){
 
 /* ---------- UI ---------- */
 const $=id=>document.getElementById(id);
-const tags=items.map(it=>{ const el=document.createElement('div'); el.className='tag'+(it.d.kid?' kid':''); el.textContent=it.d.kid?(it.d.extra?`${it.d.name} (${Math.round(it.d.len*100)}cm)`:it.d.baby?'2살 (85cm)':'4살 (110cm)'):it.d.name; el.hidden=true; document.body.appendChild(el); return el; });
+const tags=items.map(it=>{ const el=document.createElement('div'); el.className='tag'+(it.d.kid?' kid':''); el.textContent=it.d.kid?(it.d.extra?`${it.d.name} (${Math.round(it.d.len*100)}cm)`:it.d.baby?'둘째 (85cm)':'첫째 (110cm)'):it.d.name; el.hidden=true; document.body.appendChild(el); return el; });
 let focus=-1, mode='parade';
-const names={big:'',small:''};
+const names={big:'',small:'',bigLook:MAINLOOK.big,smallLook:MAINLOOK.small}; const lookDraft={big:MAINLOOK.big,small:MAINLOOK.small};
 try{ const v=JSON.parse(localStorage.getItem('dinoKidNames')||'{}'); names.big=v.big||''; names.small=v.small||''; }catch(e){}
 const hasB=w=>{ const c=w.charCodeAt(w.length-1)-0xAC00; return c>=0&&c<11172&&c%28!==0; };
-const bigName=()=>names.big||'4살 형아', smallName=()=>names.small||'2살 동생';
+const bigName=()=>names.big||'첫째', smallName=()=>names.small||'둘째';
 const call=w=>w+(hasB(w)?'아':'야');
 function refreshNames(){
-  tags.forEach((el,i)=>{ const it=items[i]; if(it.d.kid&&!it.d.extra) el.textContent=it.d.baby?(names.small?names.small+' (85cm)':'2살 (85cm)'):(names.big?names.big+' (110cm)':'4살 (110cm)'); });
+  tags.forEach((el,i)=>{ const it=items[i]; if(it.d.kid&&!it.d.extra) el.textContent=it.d.baby?(names.small||'둘째')+' (85cm)':(names.big||'첫째')+' (110cm)'; });
   if(typeof renderMode==='function'&&mode!=='parade') renderMode(); else render();
 }
-$('nameBtn').onclick=()=>{ $('nameBig').value=names.big; $('nameSmall').value=names.small;
+const syncLook=()=>document.querySelectorAll('.lk[data-main]').forEach(b=>b.classList.toggle('on',lookDraft[b.dataset.main]===b.dataset.look));
+document.querySelectorAll('.lk[data-main]').forEach(b=>b.onclick=()=>{ lookDraft[b.dataset.main]=b.dataset.look; syncLook(); });
+$('nameBtn').onclick=()=>{ $('nameBig').value=names.big; $('nameSmall').value=names.small; lookDraft.big=names.bigLook; lookDraft.small=names.smallLook; syncLook();
   document.querySelectorAll('input[name="playMin"]').forEach(r=>r.checked=+r.value===limitMin);
   document.querySelectorAll('input[name="engMode"]').forEach(r=>r.checked=r.value===engMode);
   document.querySelectorAll('input[name="engRep"]').forEach(r=>r.checked=+r.value===engRep);
@@ -2290,6 +2331,7 @@ $('nameClose').onclick=()=>{ $('namePanel').hidden=true; };
 $('namePanel').addEventListener('click',e=>{ if(e.target.id==='namePanel') $('namePanel').hidden=true; });
 $('nameForm').addEventListener('submit',e=>{ e.preventDefault();
   names.big=$('nameBig').value.trim(); names.small=$('nameSmall').value.trim();
+  if(lookDraft.big!==names.bigLook||lookDraft.small!==names.smallLook){ names.bigLook=lookDraft.big; names.smallLook=lookDraft.small; try{ localStorage.setItem('dinoKidNames',JSON.stringify(names)); }catch(_){} setTimeout(()=>location.reload(),300); }
   const xNew=xDraft.filter(k=>k.name||k.age).map(k=>({name:k.name||'친구',age:k.age||3,look:k.look||'boy',color:k.color||'#2f7bd0'}));
   if(JSON.stringify(xNew)!==JSON.stringify(extraKids)){ try{ localStorage.setItem('extraKids',JSON.stringify(xNew)); }catch(_){} setTimeout(()=>location.reload(),300); }
   const em=document.querySelector('input[name="engMode"]:checked'); if(em){ engMode=em.value; try{ localStorage.setItem('engMode',engMode); }catch(_){} }
@@ -2309,13 +2351,13 @@ function render(){
   $('next').disabled=focus===dinoItems.length-1;
   if(focus===-3){
     $('chips').innerHTML='<span class="chip sky">아기 탐험대원</span>';
-    const bn=names.big||'형아';
+    const bn=names.big||'첫째';
     $('name').textContent=smallName(); $('fact').textContent=`${bn}${hasB(bn)?'이랑':'랑'} 같이 탐험을 왔어요! 꼭 붙어 다녀요.`;
     $('len').textContent='키 약 85cm'; $('cmp').textContent=`${bn}보다 조금 작아요`; $('sizeRow').hidden=false; return;
   }
   if(focus===-2){
     $('chips').innerHTML='<span class="chip sky">탐험대장</span>';
-    $('name').textContent=bigName(); $('fact').textContent='탐험대장이에요! 동생을 데리고 친구들 옆에 서서 키를 재 줘요.';
+    $('name').textContent=bigName(); $('fact').textContent='탐험대장이에요! 친구들 옆에 서서 키를 재 줘요.';
     $('len').textContent='키 약 110cm'; $('cmp').textContent='공룡 크기를 재는 자'; $('sizeRow').hidden=false; return;
   }
   if(!it){
@@ -4067,6 +4109,33 @@ const mastered=n=>{ const w=LOG.w[n]; return !!w&&(w.c||0)>=2&&(w.c||0)>(w.x||0)
 /* ---------- 알콩이 마을: everyday English (colors, numbers, food, body, feelings, greetings, weather, clothes) ---------- */
 // [en, 한국어, 발음, picture, example sentence, 뜻, 발음, example picture, question override]
 const LIFE_DATA=[
+ {id:'abc',title:'ABC 알파벳 길',en:'ABC',q:'Where is the letter {w}?',qko:'{k} 글자는 어디 있을까?',tip:'아이와 같이 손가락으로 허공에 글자를 그려 보세요!',words:[
+  ['A','A','에이',{L:'A',c:'#e53935'},'A is for apple.','A는 apple(사과)의 A예요.','에이 이즈 포 애플.','🍎'],
+  ['B','B','비',{L:'B',c:'#1e88e5'},'B is for bear.','B는 bear(곰)의 B예요.','비 이즈 포 베어.','🐻'],
+  ['C','C','씨',{L:'C',c:'#43a047'},'C is for cat.','C는 cat(고양이)의 C예요.','씨 이즈 포 캣.','🐱'],
+  ['D','D','디',{L:'D',c:'#fb8c00'},'D is for dog.','D는 dog(개)의 D예요.','디 이즈 포 독.','🐶'],
+  ['E','E','이',{L:'E',c:'#8e24aa'},'E is for egg.','E는 egg(달걀)의 E예요.','이 이즈 포 에그.','🥚'],
+  ['F','F','에프',{L:'F',c:'#f06292'},'F is for fish.','F는 fish(물고기)의 F예요.','에프 이즈 포 피쉬.','🐟'],
+  ['G','G','쥐',{L:'G',c:'#e53935'},'G is for giraffe.','G는 giraffe(기린)의 G예요.','쥐 이즈 포 지래프.','🦒'],
+  ['H','H','에이치',{L:'H',c:'#1e88e5'},'H is for hat.','H는 hat(모자)의 H예요.','에이치 이즈 포 햇.','🧢'],
+  ['I','I','아이',{L:'I',c:'#43a047'},'I is for ice cream.','I는 ice cream(아이스크림)의 I예요.','아이 이즈 포 아이스크림.','🍦'],
+  ['J','J','제이',{L:'J',c:'#fb8c00'},'J is for juice.','J는 juice(주스)의 J예요.','제이 이즈 포 주스.','🧃'],
+  ['K','K','케이',{L:'K',c:'#8e24aa'},'K is for kite.','K는 kite(연)의 K예요.','케이 이즈 포 카이트.','🪁'],
+  ['L','L','엘',{L:'L',c:'#f06292'},'L is for lion.','L는 lion(사자)의 L예요.','엘 이즈 포 라이언.','🦁'],
+  ['M','M','엠',{L:'M',c:'#e53935'},'M is for monkey.','M는 monkey(원숭이)의 M예요.','엠 이즈 포 멍키.','🐒'],
+  ['N','N','엔',{L:'N',c:'#1e88e5'},'N is for nose.','N는 nose(코)의 N예요.','엔 이즈 포 노우즈.','👃'],
+  ['O','O','오',{L:'O',c:'#43a047'},'O is for octopus.','O는 octopus(문어)의 O예요.','오 이즈 포 악토퍼스.','🐙'],
+  ['P','P','피',{L:'P',c:'#fb8c00'},'P is for pig.','P는 pig(돼지)의 P예요.','피 이즈 포 피그.','🐷'],
+  ['Q','Q','큐',{L:'Q',c:'#8e24aa'},'Q is for queen.','Q는 queen(여왕)의 Q예요.','큐 이즈 포 퀸.','👸'],
+  ['R','R','알',{L:'R',c:'#f06292'},'R is for rabbit.','R는 rabbit(토끼)의 R예요.','알 이즈 포 래빗.','🐰'],
+  ['S','S','에스',{L:'S',c:'#e53935'},'S is for sun.','S는 sun(해)의 S예요.','에스 이즈 포 썬.','☀️'],
+  ['T','T','티',{L:'T',c:'#1e88e5'},'T is for turtle.','T는 turtle(거북이)의 T예요.','티 이즈 포 터틀.','🐢'],
+  ['U','U','유',{L:'U',c:'#43a047'},'U is for umbrella.','U는 umbrella(우산)의 U예요.','유 이즈 포 엄브렐라.','☂️'],
+  ['V','V','브이',{L:'V',c:'#fb8c00'},'V is for violin.','V는 violin(바이올린)의 V예요.','브이 이즈 포 바이올린.','🎻'],
+  ['W','W','더블유',{L:'W',c:'#8e24aa'},'W is for whale.','W는 whale(고래)의 W예요.','더블유 이즈 포 웨일.','🐳'],
+  ['X','X','엑스',{L:'X',c:'#f06292'},'X is in box.','X는 box(상자)에 들어 있어요.','엑스 이즈 인 박스.','📦'],
+  ['Y','Y','와이',{L:'Y',c:'#e53935'},'Y is for yo-yo.','Y는 yo-yo(요요)의 Y예요.','와이 이즈 포 요요.','🪀'],
+  ['Z','Z','지',{L:'Z',c:'#1e88e5'},'Z is for zebra.','Z는 zebra(얼룩말)의 Z예요.','지 이즈 포 지브라.','🦓']]},
  {id:'color',title:'색깔 놀이터',en:'Colors',q:'Where is {w}?',qk:'{k}은 어디 있을까?',qp:'웨어 이즈 {p}?',words:[
   ['red','빨간색','레드',{c:'#e53935'},'The apple is red.','사과는 빨간색이에요.','디 애플 이즈 레드.','🍎'],
   ['yellow','노란색','옐로우',{c:'#fdd835'},'The banana is yellow.','바나나는 노란색이에요.','더 버내너 이즈 옐로우.','🍌'],
@@ -4139,6 +4208,93 @@ const LIFE_DATA=[
   ['rainbow','무지개','레인보우',{e:'🌈'},'Look! A rainbow!','저기 봐! 무지개야!','룩! 어 레인보우!','🌈','Where is the rainbow?'],
   ['hot','더워요','핫',{e:'🥵'},"It's hot!",'더워요!','잇츠 핫!','🍧'],
   ['cold','추워요','콜드',{e:'🥶'},"It's cold!",'추워요!','잇츠 콜드!','🧤']]},
+ {id:'family',title:'우리 가족 집',en:'My Family',q:'Where is {w}?',words:[
+  ['Mom','엄마','맘',{e:'👩'},'Mom is cooking.','엄마가 요리해요.','맘 이즈 쿠킹.','🍳'],
+  ['Dad','아빠','대드',{e:'👨'},'Dad is reading a book.','아빠가 책을 읽어요.','대드 이즈 리딩 어 북.','📖'],
+  ['baby','아기','베이비',{e:'👶'},'The baby is sleeping.','아기가 자요.','더 베이비 이즈 슬리핑.','🍼','Where is the baby?'],
+  ['Grandma','할머니','그랜마',{e:'👵'},'Grandma is knitting.','할머니가 뜨개질해요.','그랜마 이즈 니팅.','🧶'],
+  ['Grandpa','할아버지','그랜파',{e:'👴'},'Grandpa is fishing.','할아버지가 낚시해요.','그랜파 이즈 피싱.','🎣'],
+  ['brother','형·오빠·남동생','브라더',{e:'👦'},'My brother is running.','우리 형(오빠)이 달려요.','마이 브라더 이즈 러닝.','🏃','Where is my brother?'],
+  ['sister','누나·언니·여동생','시스터',{e:'👧'},'My sister is dancing.','우리 누나(언니)가 춤춰요.','마이 시스터 이즈 댄싱.','💃','Where is my sister?'],
+  ['family','가족','패밀리',{e:'🏠'},'We are a family!','우리는 가족이에요!','위 아 어 패밀리!','❤️','Where is my family?']]},
+ {id:'home',title:'알콩이네 방',en:'My Room',q:'Where is the {w}?',words:[
+  ['bed','침대','베드',{e:'🛏️'},'Time for bed!','잘 시간이에요!','타임 포 베드!','🛏️'],
+  ['chair','의자','체어',{e:'🪑'},'Sit on the chair.','의자에 앉아요.','싯 온 더 체어.','🪑'],
+  ['door','문','도어',{e:'🚪'},'Open the door!','문을 열어요!','오픈 더 도어!','🚪'],
+  ['window','창문','윈도우',{e:'🪟'},'Look out the window!','창밖을 봐요!','룩 아웃 더 윈도우!','🪟'],
+  ['TV','텔레비전','티비',{e:'📺'},'Turn off the TV.','텔레비전을 꺼요.','턴 오프 더 티비.','📺'],
+  ['book','책','북',{e:'📚'},"Let's read a book!",'책 읽자!','렛츠 리드 어 북!','📚'],
+  ['toys','장난감','토이즈',{e:'🧸'},'Clean up your toys!','장난감을 정리해요!','클린 업 유어 토이즈!','🧸','Where are the toys?'],
+  ['light','불','라이트',{e:'💡'},'Turn on the light!','불을 켜요!','턴 온 더 라이트!','💡'],
+  ['clock','시계','클락',{e:'⏰'},'Look at the clock!','시계를 봐요!','룩 앳 더 클락!','⏰'],
+  ['toothbrush','칫솔','투쓰브러쉬',{e:'🪥'},'Here is your toothbrush.','여기 칫솔이에요.','히어 이즈 유어 투쓰브러쉬.','🪥']]},
+ {id:'kitchen',title:'냠냠 주방',en:'Kitchen',q:'Where is the {w}?',words:[
+  ['cup','컵','컵',{e:'🥤'},'Drink from the cup.','컵으로 마셔요.','드링크 프롬 더 컵.','🥤'],
+  ['spoon','숟가락','스푼',{e:'🥄'},'Use your spoon.','숟가락으로 먹어요.','유즈 유어 스푼.','🥄'],
+  ['fork','포크','포크',{e:'🍴'},'Use your fork.','포크로 먹어요.','유즈 유어 포크.','🍴'],
+  ['bowl','그릇','보울',{e:'🥣'},'Here is your bowl.','여기 그릇이에요.','히어 이즈 유어 보울.','🥣'],
+  ['water','물','워터',{e:'💧'},'Can I have some water?','물 좀 주세요.','캔 아이 해브 썸 워터?','💧'],
+  ['juice','주스','주스',{e:'🧃'},'I like juice.','나는 주스가 좋아요.','아이 라이크 주스.','🧃'],
+  ['rice','밥','라이스',{e:'🍚'},'I eat rice.','나는 밥을 먹어요.','아이 잇 라이스.','🍚'],
+  ['soup','국','수프',{e:'🍲'},'The soup is hot!','국이 뜨거워요!','더 수프 이즈 핫!','🍲']]},
+ {id:'play',title:'신나는 놀이터',en:'Playground',q:'Where is the {w}?',words:[
+  ['ball','공','볼',{e:'⚽'},'Kick the ball!','공을 차요!','킥 더 볼!','⚽'],
+  ['sand','모래','샌드',{e:'🏖️'},"Let's play in the sand!",'모래놀이 하자!','렛츠 플레이 인 더 샌드!','🏖️'],
+  ['kite','연','카이트',{e:'🪁'},'Fly a kite!','연을 날려요!','플라이 어 카이트!','🪁'],
+  ['bike','자전거','바이크',{e:'🚲'},'Ride a bike!','자전거를 타요!','라이드 어 바이크!','🚲'],
+  ['balloon','풍선','벌룬',{e:'🎈'},'Pop the balloon!','풍선을 터뜨려요!','팝 더 벌룬!','🎈'],
+  ['scooter','킥보드','스쿠터',{e:'🛴'},'Ride a scooter!','킥보드를 타요!','라이드 어 스쿠터!','🛴'],
+  ['tree','나무','트리',{e:'🌳'},'Climb the tree!','나무에 올라가요!','클라임 더 트리!','🌳'],
+  ['flower','꽃','플라워',{e:'🌼'},'Smell the flower!','꽃 냄새를 맡아요!','스멜 더 플라워!','🌼']]},
+ {id:'shape',title:'모양 동산',en:'Shapes',q:'Where is the {w}?',words:[
+  ['circle','동그라미','서클',{sh:'circle',c:'#ff6b6b'},'The ball is a circle.','공은 동그라미예요.','더 볼 이즈 어 서클.','⚽'],
+  ['square','네모','스퀘어',{sh:'square',c:'#4d96ff'},'The box is a square.','상자는 네모예요.','더 박스 이즈 어 스퀘어.','📦'],
+  ['triangle','세모','트라이앵글',{sh:'triangle',c:'#6bcb77'},'The pizza is a triangle.','피자는 세모예요.','더 피자 이즈 어 트라이앵글.','🍕'],
+  ['star','별 모양','스타',{sh:'star',c:'#ffd93d'},'The star is in the sky.','별이 하늘에 있어요.','더 스타 이즈 인 더 스카이.','⭐'],
+  ['heart','하트','하트',{sh:'heart',c:'#f15bb5'},'A heart for Mom!','엄마에게 하트!','어 하트 포 맘!','💌'],
+  ['diamond','마름모','다이아몬드',{sh:'diamond',c:'#9b5de5'},'The kite is a diamond.','연은 마름모예요.','더 카이트 이즈 어 다이아몬드.','🪁'],
+  ['oval','타원','오벌',{sh:'oval',c:'#fb8500'},'The egg is an oval.','달걀은 타원이에요.','디 에그 이즈 언 오벌.','🥚','Where is the oval?'],
+  ['rectangle','직사각형','렉탱글',{sh:'rect',c:'#00bbf9'},'The door is a rectangle.','문은 직사각형이에요.','더 도어 이즈 어 렉탱글.','🚪']]},
+ {id:'opp',title:'반대말 시소',en:'Opposites',q:'Which one is {w}?',words:[
+  ['big','커요','빅',{e:'🐘'},'The elephant is big.','코끼리는 커요.','디 엘리펀트 이즈 빅.','🐘'],
+  ['small','작아요','스몰',{e:'🐭'},'The mouse is small.','생쥐는 작아요.','더 마우스 이즈 스몰.','🐭'],
+  ['hot','뜨거워요','핫',{e:'🔥'},'The fire is hot!','불은 뜨거워요!','더 파이어 이즈 핫!','🔥'],
+  ['cold','차가워요','콜드',{e:'🧊'},'The ice is cold!','얼음은 차가워요!','디 아이스 이즈 콜드!','🧊'],
+  ['fast','빨라요','패스트',{e:'🚀'},'The rocket is fast!','로켓은 빨라요!','더 라킷 이즈 패스트!','🚀'],
+  ['slow','느려요','슬로우',{e:'🐢'},'The turtle is slow.','거북이는 느려요.','더 터틀 이즈 슬로우.','🐢'],
+  ['tall','키가 커요','톨',{e:'🦒'},'The giraffe is tall.','기린은 키가 커요.','더 지래프 이즈 톨.','🦒'],
+  ['short','키가 작아요','쇼트',{e:'🐧'},'The penguin is short.','펭귄은 키가 작아요.','더 펭귄 이즈 쇼트.','🐧'],
+  ['up','위로','업',{e:'🎈'},'The balloon goes up!','풍선이 위로 올라가요!','더 벌룬 고즈 업!','🎈'],
+  ['down','아래로','다운',{e:'🌧️'},'The rain comes down.','비가 아래로 내려와요.','더 레인 컴즈 다운.','🌧️']]},
+ {id:'pos',title:'숨바꼭질 상자',en:'Where Is It?',q:'The ball is {w} the box.',qko:'공이 상자 {k} 있어요.',words:[
+  ['in','안에','인',{pos:'in',e:'⚽'},'The cat is in the box.','고양이가 상자 안에 있어요.','더 캣 이즈 인 더 박스.',{pos:'in',e:'🐱'}],
+  ['on','위에','온',{pos:'on',e:'⚽'},'The cat is on the box.','고양이가 상자 위에 있어요.','더 캣 이즈 온 더 박스.',{pos:'on',e:'🐱'}],
+  ['under','아래에','언더',{pos:'under',e:'⚽'},'The cat is under the box.','고양이가 상자 아래에 있어요.','더 캣 이즈 언더 더 박스.',{pos:'under',e:'🐱'}],
+  ['next to','옆에','넥스트 투',{pos:'next',e:'⚽'},'The cat is next to the box.','고양이가 상자 옆에 있어요.','더 캣 이즈 넥스트 투 더 박스.',{pos:'next',e:'🐱'}],
+  ['behind','뒤에','비하인드',{pos:'behind',e:'⚽'},'The cat is behind the box.','고양이가 상자 뒤에 있어요.','더 캣 이즈 비하인드 더 박스.',{pos:'behind',e:'🐱'}],
+  ['in front of','앞에','인 프런트 오브',{pos:'front',e:'⚽'},'The cat is in front of the box.','고양이가 상자 앞에 있어요.','더 캣 이즈 인 프런트 오브 더 박스.',{pos:'front',e:'🐱'}]]},
+ {id:'move',title:'몸으로 놀자',en:'Move Your Body',q:'Which one is "{w}"?',tip:'아이와 같이 일어나서 몸으로 따라 해 보세요!',words:[
+  ['jump','뛰어요','점프',{e:'🐸'},'Jump, jump, jump!','껑충껑충 뛰어요!','점프, 점프, 점프!','🐸'],
+  ['run','달려요','런',{e:'🏃'},'Run, run, run!','달려요, 달려!','런, 런, 런!','🏃'],
+  ['walk','걸어요','워크',{e:'🚶'},"Let's walk together.",'같이 걸어요.','렛츠 워크 투게더.','🚶'],
+  ['sit down','앉아요','싯 다운',{e:'🪑'},'Sit down, please.','앉아 주세요.','싯 다운, 플리즈.','🪑'],
+  ['stand up','일어나요','스탠드 업',{e:'🧍'},'Stand up!','일어나요!','스탠드 업!','🧍'],
+  ['clap','손뼉 쳐요','클랩',{e:'👏'},'Clap, clap, clap!','짝짝짝!','클랩, 클랩, 클랩!','👏'],
+  ['dance','춤춰요','댄스',{e:'💃'},"Let's dance!",'춤추자!','렛츠 댄스!','💃'],
+  ['sleep','자요','슬립',{e:'😴'},'Shh! The baby is sleeping.','쉿! 아기가 자요.','쉬! 더 베이비 이즈 슬리핑.','👶'],
+  ['swim','수영해요','스윔',{e:'🏊'},'I can swim!','나는 수영할 수 있어요!','아이 캔 스윔!','🏊'],
+  ['climb','올라가요','클라임',{e:'🧗'},'Climb up the hill!','언덕을 올라가요!','클라임 업 더 힐!','⛰️']]},
+ {id:'sound',title:'동물 소리 숲',en:'Animal Sounds',q:'Who says "{w}"?',qko:'"{k}" 하는 친구는 누구?',words:[
+  ['moo','음메','무',{e:'🐄'},'The cow says moo!','소는 음메 해요!','더 카우 세즈 무!','🐄'],
+  ['oink','꿀꿀','오잉크',{e:'🐖'},'The pig says oink!','돼지는 꿀꿀 해요!','더 피그 세즈 오잉크!','🐖'],
+  ['woof','멍멍','우프',{e:'🐶'},'The dog says woof!','개는 멍멍 해요!','더 독 세즈 우프!','🐶'],
+  ['meow','야옹','미야우',{e:'🐱'},'The cat says meow!','고양이는 야옹 해요!','더 캣 세즈 미야우!','🐱'],
+  ['quack','꽥꽥','쿠액',{e:'🦆'},'The duck says quack!','오리는 꽥꽥 해요!','더 덕 세즈 쿠액!','🦆'],
+  ['baa','매에','바아',{e:'🐑'},'The sheep says baa!','양은 매에 해요!','더 쉽 세즈 바아!','🐑'],
+  ['neigh','히힝','네이',{e:'🐴'},'The horse says neigh!','말은 히힝 해요!','더 호스 세즈 네이!','🐴'],
+  ['roar','어흥','로어',{e:'🦁'},'The lion says roar!','사자는 어흥 해요!','더 라이언 세즈 로어!','🦁'],
+  ['tweet','짹짹','트윗',{e:'🐦'},'The bird says tweet!','새는 짹짹 해요!','더 버드 세즈 트윗!','🐦'],
+  ['ribbit','개굴개굴','리빗',{e:'🐸'},'The frog says ribbit!','개구리는 개굴개굴 해요!','더 프로그 세즈 리빗!','🐸']]},
  {id:'clothes',title:'옷장 탐험',en:'Clothes',q:'Where is the {w}?',qk:'{k}은 어디 있을까?',qp:'웨어 이즈 더 {p}?',words:[
   ['shirt','티셔츠','셔츠',{e:'👕'},'Put on your shirt!','티셔츠를 입어요!','풋 온 유어 셔츠!','👕'],
   ['pants','바지','팬츠',{e:'👖'},'Put on your pants!','바지를 입어요!','풋 온 유어 팬츠!','👖','Where are the pants?'],
@@ -4161,6 +4317,20 @@ function picURL(p){
   const grid=(n,draw)=>{ const cols=n<=3?n:n<=4?2:n<=6?3:n<=9?3:4, rows=Math.ceil(n/cols), cell=Math.min(200/cols,200/rows);
     for(let i=0;i<n;i++){ const r=Math.floor(i/cols), k=i%cols, inRow=Math.min(cols,n-r*cols); draw(110+(k-(inRow-1)/2)*cell,110+(r-(rows-1)/2)*cell,cell); } };
   if(typeof p==='string') p={e:p};
+  if(p.L){ x.fillStyle=p.c; x.textAlign='center'; x.textBaseline='middle'; x.font='bold 120px "Jua","Arial Rounded MT Bold",Arial,sans-serif'; x.fillText(p.L,82,116); x.font='bold 84px "Jua","Arial Rounded MT Bold",Arial,sans-serif'; x.globalAlpha=0.7; x.fillText(p.L.toLowerCase(),162,132); x.globalAlpha=1; return picCache[key]=c.toDataURL('image/png'); }
+  if(p.sh){ x.fillStyle=p.c; x.strokeStyle='rgba(0,0,0,.18)'; x.lineWidth=5; x.beginPath();
+    const k=p.sh; if(k==='circle') x.arc(110,110,72,0,Math.PI*2); else if(k==='square') x.rect(40,40,140,140); else if(k==='rect') x.rect(25,60,170,100); else if(k==='oval') x.ellipse(110,110,90,62,0,0,Math.PI*2);
+    else if(k==='triangle'){ x.moveTo(110,30); x.lineTo(192,180); x.lineTo(28,180); x.closePath(); } else if(k==='diamond'){ x.moveTo(110,22); x.lineTo(185,110); x.lineTo(110,198); x.lineTo(35,110); x.closePath(); }
+    else if(k==='star'){ for(let i=0;i<10;i++){ const r=i%2?36:86, a=-Math.PI/2+i*Math.PI/5; x.lineTo(110+Math.cos(a)*r,116+Math.sin(a)*r); } x.closePath(); }
+    else if(k==='heart'){ x.moveTo(110,190); x.bezierCurveTo(10,120,40,30,110,75); x.bezierCurveTo(180,30,210,120,110,190); }
+    x.fill(); x.stroke(); return picCache[key]=c.toDataURL('image/png'); }
+  if(p.pos){ const E='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif', em=(sz,cx,cy)=>{ x.font=`${sz}px ${E}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(p.e,cx,cy); };
+    const bx=60, bw=100, bh=72, by=p.pos==='under'?70:p.pos==='on'?110:96;
+    const box=()=>{ x.fillStyle='#c98b4f'; x.fillRect(bx,by,bw,bh); x.strokeStyle='#8a5a2b'; x.lineWidth=4; x.strokeRect(bx,by,bw,bh); x.beginPath(); x.moveTo(bx,by); x.lineTo(bx+bw,by); x.stroke(); };
+    if(p.pos==='behind'){ em(60,150,by-14); box(); x.fillStyle='#e0a96d'; x.fillRect(bx-6,by-8,bw+12,10); x.strokeRect(bx-6,by-8,bw+12,10); }
+    else if(p.pos==='in'){ x.fillStyle='#6b4423'; x.beginPath(); x.moveTo(bx,by); x.lineTo(bx+16,by-22); x.lineTo(bx+bw-16,by-22); x.lineTo(bx+bw,by); x.closePath(); x.fill(); em(50,110,by-4); box(); x.fillStyle='#e0a96d'; x.save(); x.translate(bx,by); x.rotate(-0.9); x.fillRect(0,-4,46,8); x.restore(); x.save(); x.translate(bx+bw,by); x.rotate(0.9+Math.PI); x.fillRect(0,-4,46,8); x.restore(); }
+    else { if(p.pos==='under'){ x.fillStyle='#8a5a2b'; x.fillRect(bx+6,by+bh,10,58); x.fillRect(bx+bw-16,by+bh,10,58); } box(); if(p.pos==='on') em(60,110,by-30); else if(p.pos==='under') em(52,110,by+bh+32); else if(p.pos==='next') em(58,bx+bw+28,by+bh-26); else if(p.pos==='front') em(72,110,by+bh-6); }
+    return picCache[key]=c.toDataURL('image/png'); }
   if(p.c){ x.beginPath(); x.arc(110,110,82,0,Math.PI*2); x.fillStyle=p.c; x.fill(); x.lineWidth=6; x.strokeStyle='rgba(0,0,0,.15)'; x.stroke(); x.beginPath(); x.arc(84,82,18,0,Math.PI*2); x.fillStyle='rgba(255,255,255,.45)'; x.fill(); }
   else if(p.n&&!p.e){ const cols=['#ff6b6b','#ffb347','#ffd93d','#6bcb77','#4d96ff','#9b5de5','#f15bb5','#00bbf9','#fb8500','#8ac926']; grid(p.n,(cx,cy,cell)=>{ x.beginPath(); x.arc(cx,cy,cell*0.36,0,Math.PI*2); x.fillStyle=cols[(cx*7+cy)%cols.length|0]; x.fill(); }); }
   else if(p.n){ grid(p.n,(cx,cy,cell)=>{ x.font=`${Math.floor(cell*0.78)}px ${EMO}`; x.textAlign='center'; x.textBaseline='middle'; x.fillText(p.e,cx,cy+cell*0.04); }); }
@@ -4192,13 +4362,15 @@ const keyVerb=d=>doList(d).find(k=>!GENERIC.has(k));
 function makeQs(st){
   const L=st.items, out=[];
   const pick3=(ans,pool,ok)=>{ const o=shuffle(pool.filter(d=>d!==ans&&(!ok||ok(d)))).slice(0,2); return shuffle([ans,...o]); };
-  const word=(d,pool)=>({type:'word',ans:d,opts:pick3(d,pool.length>=3?pool:st.park.list.filter(x=>enOf(x.name)))});
+  const CONF={big:['tall'],tall:['big'],small:['short','slow'],short:['small','slow'],slow:['small','short']};
+  const okWith=d=>x=>!(d.life&&(CONF[d.en]||[]).includes(x.en));
+  const word=(d,pool)=>({type:'word',ans:d,opts:pick3(d,pool.length>=3?pool:st.park.list.filter(x=>enOf(x.name)),okWith(d))});
   const act=(d,pool)=>{ const P=pool.length>=3?pool:st.park.list.filter(x=>enOf(x.name)), k=keyVerb(d);
     if(k){ const o=pick3(d,P,x=>!doList(x).includes(k)); if(o.length===3) return {type:'act',ans:d,verb:k,opts:o}; }
     return {type:'sent',ans:d,verb:verbOf(d),opts:pick3(d,P)}; };
   if(st.kind==='word') shuffle(L).slice(0,5).forEach(d=>out.push(word(d,L)));
   if(st.kind==='act') shuffle(L).slice(0,5).forEach(d=>out.push(act(d,L)));
-  const ex=(d,pool)=>({type:'ex',ans:d,opts:pick3(d,pool.length>=3?pool:st.park.list)});
+  const ex=(d,pool)=>({type:'ex',ans:d,opts:pick3(d,pool.length>=3?pool:st.park.list,okWith(d))});
   if(st.kind==='ex') shuffle(L).slice(0,5).forEach(d=>out.push(ex(d,L)));
   if(st.kind==='boss') shuffle(L).slice(0,6).forEach((d,i)=>out.push(i%2?(st.park.life?ex(d,L):act(d,L)):word(d,L)));
   if(st.kind==='size'){ for(let k=0;k<40&&out.length<5;k++){ const [a,b]=shuffle(L).slice(0,2); if(!a||!b) break; const big=a.len>=b.len?a:b, sm=big===a?b:a;
@@ -4206,11 +4378,11 @@ function makeQs(st){
       const wantBig=out.length%2===0; out.push({type:wantBig?'big':'small',ans:wantBig?big:sm,opts:shuffle([a,b])}); } }
   return out;
 }
-const LIFE_PR={'Where is {w}?':'웨어 이즈 {p}?','Where is number {w}?':'웨어 이즈 넘버 {p}?','Where is the {w}?':'웨어 이즈 더 {p}?','Where are the {w}?':'웨어 아 더 {p}?','Where is your {w}?':'웨어 이즈 유어 {p}?','Where are your {w}?':'웨어 아 유어 {p}?','Who is {w}?':'후 이즈 {p}?','Which one is "{w}"?':'위치 원 이즈 "{p}"?','Which one is {w}?':'위치 원 이즈 {p}?'};
+const LIFE_PR={'Where is the letter {w}?':'웨어 이즈 더 레터 {p}?','Where is my {w}?':'웨어 이즈 마이 {p}?','Who says "{w}"?':'후 세즈 "{p}"?','The ball is {w} the box.':'더 볼 이즈 {p} 더 박스.','Where is {w}?':'웨어 이즈 {p}?','Where is number {w}?':'웨어 이즈 넘버 {p}?','Where is the {w}?':'웨어 이즈 더 {p}?','Where are the {w}?':'웨어 아 더 {p}?','Where is your {w}?':'웨어 이즈 유어 {p}?','Where are your {w}?':'웨어 아 유어 {p}?','Who is {w}?':'후 이즈 {p}?','Which one is "{w}"?':'위치 원 이즈 "{p}"?','Which one is {w}?':'위치 원 이즈 {p}?'};
 function qText(q){
   if(q.ans.life){ const d=q.ans, R=d.region;
     if(q.type==='ex') return {en:d.ex[0],ko:d.ex[1],pr:d.ex[2]};
-    const tpl=d.q?d.q.replace(d.en,'{w}'):R.q, ko=R.id==='feel'?`누가 ${d.name}?`:/hello|weather/.test(R.id)?`"${d.name}" 그림을 찾아볼까?`:`${josa(d.name,'은','는')} 어디 있을까?`;
+    const tpl=d.q?d.q.replace(d.en,'{w}'):R.q, ko=R.qko?R.qko.replace('{k}',d.name):R.id==='feel'?`누가 ${d.name}?`:/hello|weather|move|opp/.test(R.id)?`"${d.name}" 그림을 찾아볼까?`:`${josa(d.name,'은','는')} 어디 있을까?`;
     return {en:tpl.replace('{w}',d.en),ko,pr:(LIFE_PR[tpl]||'{p}').replace('{p}',d.pr)}; }
   const d=q.ans, en=enOf(d.name), N=en.replace(/^the /i,''), pr=prOf(d.name).replace(/^더 /,'');
   if(q.type==='word') return {en:`Where is the ${N}?`,ko:`${josa(d.name,'은','는')} 어디 있을까?`,pr:`웨어 이즈 더 ${pr}?`};
@@ -4270,6 +4442,77 @@ function openCourse(){
   $('coursePanel').hidden=false;
   if(!openCourse.said){ openCourse.said=true; speakSeq(engMode==='ko'?[{t:'알콩이랑 탐험 코스를 시작해 볼까?',l:'ko'}]:[{t:"Let's start the adventure course!",l:'en'},...(engMode==='both'?[{t:'알콩이랑 탐험 코스를 시작해 볼까?',l:'ko'}]:[])],0.1); }
 }
+/* ---------- 알콩이 그림책: short page-turn stories read by Alkong ---------- */
+const A='@';   // @ = 알콩이 그림
+const STORIES=[
+ {t:'알콩이의 모자',en:"Alkong's Hat",cover:[A,'🧢'],p:[
+  [[A],'This is Alkong.','이건 알콩이예요.','디스 이즈 알콩.'],
+  [[A,'❓'],'Oh no! Where is my hat?','앗! 내 모자가 어디 있지?','오 노! 웨어 이즈 마이 햇?'],
+  [['🛏️'],'Is it under the bed? No!','침대 아래에 있나? 아니야!','이즈 잇 언더 더 베드? 노!'],
+  [['📦'],'Is it in the box? No!','상자 안에 있나? 아니야!','이즈 잇 인 더 박스? 노!'],
+  [['🐶','🧢'],'Is it on the dog? Yes!','강아지가 쓰고 있나? 맞아!','이즈 잇 온 더 독? 예스!'],
+  [[A,'🐶','❤️'],'Thank you, dog! Woof!','고마워, 강아지야! 멍!','땡큐, 독! 우프!']]},
+ {t:'잘 자, 알콩이',en:'Good Night, Alkong',cover:[A,'🌙'],p:[
+  [['🌙','⭐'],"It's night time.",'밤이 되었어요.','잇츠 나잇 타임.'],
+  [[A,'🛁'],'Alkong takes a bath.','알콩이가 목욕해요.','알콩 테익스 어 배쓰.'],
+  [[A,'🪥'],'Alkong brushes teeth.','알콩이가 이를 닦아요.','알콩 브러쉬즈 티쓰.'],
+  [[A,'📖','👩'],'Alkong reads a book with Mom.','알콩이가 엄마랑 책을 읽어요.','알콩 리즈 어 북 위드 맘.'],
+  [['👩','🌙'],'Good night, Mom! Good night, moon!','잘 자요 엄마! 잘 자 달님!','굿 나잇, 맘! 굿 나잇, 문!'],
+  [[A,'💤'],'Sweet dreams!','좋은 꿈 꿔!','스윗 드림즈!']]},
+ {t:'알콩이 농장 나들이',en:'Alkong at the Farm',cover:[A,'🚜'],p:[
+  [[A,'🚜'],'Alkong goes to the farm.','알콩이가 농장에 가요.','알콩 고즈 투 더 팜.'],
+  [['🐄'],'Hello, cow! Moo!','안녕, 소야! 음메!','헬로우, 카우! 무!'],
+  [['🐖'],'Hello, pig! Oink!','안녕, 돼지야! 꿀꿀!','헬로우, 피그! 오잉크!'],
+  [['🦆'],'Hello, duck! Quack!','안녕, 오리야! 꽥꽥!','헬로우, 덕! 쿠액!'],
+  [['🐥'],'Hello, chick! Cheep!','안녕, 병아리야! 삐약!','헬로우, 칙! 칩!'],
+  [[A,'👋'],'Bye-bye, farm friends!','잘 있어, 농장 친구들!','바이바이, 팜 프렌즈!']]},
+ {t:'알록달록 색깔',en:'Colors Everywhere',cover:['🌈'],p:[
+  [['🍎'],'Look! A red apple.','봐! 빨간 사과야.','룩! 어 레드 애플.'],
+  [['🍌'],'A yellow banana.','노란 바나나.','어 옐로우 버내너.'],
+  [['🐸'],'A green frog.','초록 개구리.','어 그린 프로그.'],
+  [['🐳'],'A blue whale.','파란 고래.','어 블루 웨일.'],
+  [['🍇'],'Purple grapes.','보라색 포도.','퍼플 그레이프스.'],
+  [[A,'🌈'],'I see a rainbow!','무지개가 보여요!','아이 씨 어 레인보우!']]},
+ {t:'알콩이와 숫자 세기',en:'Count with Alkong',cover:[A,'⭐'],p:[
+  [['☀️'],'One sun.','해 하나.','원 썬.'],
+  [['👟','👟'],'Two shoes.','신발 두 짝.','투 슈즈.'],
+  [['🦆','🦆','🦆'],'Three ducks.','오리 세 마리.','쓰리 덕스.'],
+  [['🚗','🚗','🚗','🚗'],'Four cars.','자동차 네 대.','포 카즈.'],
+  [['⭐','⭐','⭐','⭐','⭐'],'Five stars.','별 다섯 개.','파이브 스타즈.'],
+  [[A,'🎉'],'One, two, three, four, five! Yay!','하나, 둘, 셋, 넷, 다섯! 야호!','원, 투, 쓰리, 포, 파이브! 예이!']]},
+ {t:'공룡 친구',en:'Dino Friend',cover:[A,'🦖'],p:[
+  [[A,'🦖'],'Alkong meets a big dinosaur.','알콩이가 큰 공룡을 만나요.','알콩 미츠 어 빅 다이노소어.'],
+  [['🦖'],'The T. rex says roar!','티라노가 어흥 해요!','더 티 렉스 세즈 로어!'],
+  [[A,'😨'],'Alkong is scared.','알콩이가 무서워해요.','알콩 이즈 스케어드.'],
+  [['🦖','💚'],"Don't worry! I'm your friend.",'걱정 마! 나는 네 친구야.','돈트 워리! 아임 유어 프렌드.'],
+  [[A,'🦖','⚽'],'They play together.','둘이 같이 놀아요.','데이 플레이 투게더.'],
+  [[A,'🦖','❤️'],'Best friends!','제일 친한 친구!','베스트 프렌즈!']]}
+];
+const SB={book:null,page:0};
+function alkSvg(cls){ const m=document.querySelector('.lobby-mascot'); return m?m.outerHTML.replace('lobby-mascot',cls).replace(/lb(bgG|bodyG|shellG)/g,'sb$1'):'🦕'; }
+const sbScene=(arr,big)=>arr.map(x=>x===A?`<span class="sb-alk">${alkSvg('sb-alk-svg')}</span>`:`<span class="sb-e">${x}</span>`).join('');
+function openStories(){
+  SB.book=null; $('sbTitle').textContent='알콩이 그림책'; $('sbSub').textContent='Storybooks';
+  $('sbBody').innerHTML=`<div class="sb-shelf">${STORIES.map((b,i)=>{ const read=(LOG.sb||{})[i]; return `<button type="button" class="sb-book" data-i="${i}"><div class="sb-cover">${sbScene(b.cover)}</div><b>${b.t}</b><small>${b.en}</small>${read?'<i>⭐ 읽었어요</i>':''}</button>`; }).join('')}</div>`;
+  $('sbBody').querySelectorAll('.sb-book').forEach(b=>b.onclick=()=>openBook(+b.dataset.i));
+  $('storyPanel').hidden=false;
+}
+function openBook(i){ SB.book=STORIES[i]; SB.bi=i; SB.page=0; showPage(); }
+function showPage(){
+  const b=SB.book, n=b.p.length;
+  if(SB.page>=n){ LOG.sb=LOG.sb||{}; LOG.sb[SB.bi]=1; logSave();
+    $('sbBody').innerHTML=`<div class="sb-page"><div class="sb-scene">${sbScene([A,'🎉'])}</div><div class="sb-en">The End</div><div class="sb-ko">끝! 참 잘 들었어요 · <i>[디 엔드]</i></div><div class="sb-nav"><button type="button" class="btn soft" id="sbAgain">↻ 다시 읽기</button><button type="button" class="btn primary" id="sbShelf">📚 다른 책</button></div></div>`;
+    $('sbAgain').onclick=()=>openBook(SB.bi); $('sbShelf').onclick=openStories; speakSeq([{t:'The End. Great listening!',l:'en'}],0.2); return; }
+  const [pic,en,ko,pr]=b.p[SB.page]; $('sbTitle').textContent=b.t; $('sbSub').textContent=b.en;
+  $('sbBody').innerHTML=`<div class="sb-page"><div class="sb-scene">${sbScene(pic)}</div>
+    <div class="sb-en">${en.split(' ').map(w=>`<button type="button" class="sb-w" data-w="${w.replace(/[^A-Za-z'\\-]/g,'')}">${w}</button>`).join(' ')}</div>
+    <div class="sb-ko">${ko} · <i>[${pr}]</i></div>
+    <div class="sb-nav"><button type="button" class="btn soft" id="sbPrev" ${SB.page?'':'disabled'}>◀</button><span class="sb-dots">${b.p.map((_,k)=>k===SB.page?'●':'○').join('')}</span><button type="button" class="btn soft" id="sbRe">🔊 다시</button><button type="button" class="btn primary" id="sbNext">▶</button></div></div>`;
+  $('sbBody').querySelectorAll('.sb-w').forEach(w=>w.onclick=()=>{ if(w.dataset.w) speakParts([[w.dataset.w,'en']],0); });
+  $('sbPrev').onclick=()=>{ SB.page=Math.max(0,SB.page-1); showPage(); }; $('sbNext').onclick=()=>{ SB.page++; showPage(); };
+  const read=()=>speakSeq(engMode==='ko'?[{t:ko,l:'ko'}]:[{t:en,l:'en'},...(engMode==='both'?[{t:ko,l:'ko'}]:[])],0.15);
+  $('sbRe').onclick=read; read(); logSent(en);
+}
 function openReport(){
   if(!COURSE) buildCourse();
   const W=Object.entries(LOG.w), heard=W.filter(([,w])=>w.h||w.c), mast=W.filter(([n])=>mastered(n)), S=Object.entries(LOG.s).sort((a,b)=>b[1]-a[1]);
@@ -4288,6 +4531,9 @@ function openReport(){
 }
 $('csClose').onclick=()=>{ $('coursePanel').hidden=true; speechSynthesis&&speechSynthesis.cancel(); };
 $('csReport').onclick=openReport;
+$('csStory').onclick=()=>{ $('coursePanel').hidden=true; openStories(); };
+$('sbClose').onclick=()=>{ $('storyPanel').hidden=true; try{ seqId++; seqBusy=false; speechSynthesis.cancel(); }catch(e){} };
+$('sbHome').onclick=openStories;
 $('rpClose').onclick=()=>{ $('reportPanel').hidden=true; };
 $('quizClose').onclick=()=>{ $('quizPanel').hidden=true; speechSynthesis&&speechSynthesis.cancel(); if(CS.on){ CS.on=false; openCourse(); } };
 $('quizQ').onclick=()=>{ if(CS.on){ if(CS.q) speakParts([[qText(CS.q).en,'en']],0); return; } if(quiz.ans&&quiz.stars<5){ const E=enOf(quiz.ans.name).replace(/^the /,''); speakParts([[`Where is the ${E}?`,'en']],0); } };
@@ -4668,7 +4914,7 @@ function enterPark(id){
 document.querySelectorAll('.hall').forEach(b=>b.addEventListener('click',()=>{
   if(b.classList.contains('soon')){ b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle');
     speak(`${b.querySelector('b').textContent}${hasB(b.querySelector('b').textContent)?'은':'는'} 곧 열려요! 조금만 기다려 줘요.`,0); return; }
-  if(b.dataset.open){ b.dataset.open==='course'?openCourse():openReport(); return; }
+  if(b.dataset.open){ const o=b.dataset.open; o==='course'?openCourse():o==='story'?openStories():openReport(); return; }
   const ko=b.querySelector('b').textContent, en=(b.querySelector('small')||{}).textContent;
   if(en&&engMode!=='ko'){ subtitle(en+'!',ko,''); speakParts(engMode==='en'?[[en+'!','en']]:[[en+'!','en'],[ko,'ko']],0); } else speak(ko,0);
   enterPark(b.dataset.park); if(b.dataset.go) setMode(b.dataset.go,false);

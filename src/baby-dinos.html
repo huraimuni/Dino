@@ -468,7 +468,7 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 .cs-path{display:flex; gap:10px; overflow-x:auto; padding:4px 2px 8px; scroll-snap-type:x proximity}
 .cs-node{flex:none; width:64px; height:74px; border:none; border-radius:20px; background:#fff; box-shadow:0 5px 0 rgba(0,0,0,.1); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; cursor:pointer; font-family:'Jua',var(--f-display); color:#33293d; position:relative; scroll-snap-align:start}
 .cs-node b{font-size:24px; font-weight:400; line-height:1} .cs-node span{font-size:14px} .cs-node i{font-style:normal; color:#f5b301; font-size:12px; min-height:14px}
-.cs-node.k-word{background:#e4f6ff} .cs-node.k-act{background:#e9fbe1} .cs-node.k-size{background:#fff1d0} .cs-node.k-boss{background:#ffe1ea}
+.cs-node.k-word{background:#e4f6ff} .cs-node.k-act{background:#e9fbe1} .cs-node.k-size{background:#fff1d0} .cs-node.k-boss{background:#ffe1ea} .cs-node.k-find{background:#efe4ff}
 .cs-node.done{box-shadow:0 5px 0 rgba(0,0,0,.1), inset 0 0 0 3px #f5b301}
 .cs-node.lock{opacity:.45; cursor:default}
 .quiz-opts.two{grid-template-columns:repeat(2,minmax(0,1fr)); max-width:560px}
@@ -2244,6 +2244,8 @@ function roar(len){
 const EN={"도리그나투스": "Dorygnathus", "람포링쿠스": "Rhamphorhynchus", "프테라노돈": "Pteranodon", "케찰코아틀루스": "Quetzalcoatlus", "이크티오사우루스": "Ichthyosaurus", "플레시오사우루스": "Plesiosaurus", "엘라스모사우루스": "Elasmosaurus", "모사사우루스": "Mosasaurus", "벨로키랍토르": "Velociraptor", "트로오돈": "Troodon", "헤레라사우루스": "Herrerasaurus", "안킬로사우루스": "Ankylosaurus", "스티라코사우루스": "Styracosaurus", "딜로포사우루스": "Dilophosaurus", "케라토사우루스": "Ceratosaurus", "스테고사우루스": "Stegosaurus", "트리케라톱스": "Triceratops", "이구아노돈": "Iguanodon", "코리토사우루스": "Corythosaurus", "파라사우롤로푸스": "Parasaurolophus", "알로사우루스": "Allosaurus", "스피노사우루스": "Spinosaurus", "티라노사우루스": "Tyrannosaurus rex", "브라키오사우루스": "Brachiosaurus", "원숭이": "monkey", "치타": "cheetah", "사자": "lion", "얼룩말": "zebra", "타조": "ostrich", "코뿔소": "rhino", "악어": "crocodile", "하마": "hippo", "기린": "giraffe", "코끼리": "elephant", "고릴라": "gorilla", "침팬지": "chimpanzee", "여우원숭이": "lemur", "표범": "leopard", "하이에나": "hyena", "아프리카들개": "wild dog", "혹멧돼지": "warthog", "임팔라": "impala", "오릭스": "oryx", "누": "wildebeest", "아프리카물소": "buffalo", "미어캣": "meerkat", "플라밍고": "flamingo", "낙타": "camel", "거북이": "tortoise", "소방차": "fire truck", "경찰차": "police car", "구급차": "ambulance", "견인차": "tow truck", "굴착기": "excavator", "덤프트럭": "dump truck", "레미콘": "cement mixer", "크레인차": "crane truck", "지게차": "forklift", "버스": "bus", "택시": "taxi", "스쿨버스": "school bus", "스포츠카": "sports car", "아이스크림 트럭": "ice cream truck", "쓰레기차": "garbage truck", "트랙터": "tractor", "캠핑카": "camper van", "기차": "train", "점보 여객기": "jumbo jet", "여객기": "airplane", "초음속 여객기": "supersonic jet", "화물기": "cargo plane", "우주왕복선": "space shuttle", "경비행기": "small plane", "복엽기": "biplane", "글라이더": "glider", "헬리콥터": "helicopter", "구조 헬기": "rescue helicopter", "소방 비행기": "firefighting plane", "수상비행기": "seaplane", "열기구": "hot air balloon", "비행선": "airship", "드론": "drone", "곰 인형": "teddy bear", "토끼 인형": "bunny doll", "판다 인형": "panda doll", "펭귄 인형": "penguin doll", "사자 인형": "lion doll", "강아지 인형": "puppy doll", "고양이 인형": "kitty doll", "유니콘 인형": "unicorn", "공룡 인형": "dinosaur doll", "코끼리 인형": "elephant doll", "기린 인형": "giraffe doll", "고무 오리": "rubber duck", "로봇": "robot", "장난감 기차": "toy train", "블록 탑": "building blocks", "오뚝이": "roly-poly toy", "흔들 목마": "rocking horse", "흰동가리": "clownfish", "복어": "pufferfish", "해마": "seahorse", "해파리": "jellyfish", "문어": "octopus", "오징어": "squid", "가오리": "manta ray", "바다거북": "sea turtle", "돌고래": "dolphin", "상어": "shark", "범고래": "orca", "고래": "whale", "불가사리": "starfish", "게": "crab", "물범": "seal", "펭귄": "penguin", "젖소": "cow", "돼지": "pig", "양": "sheep", "염소": "goat", "말": "horse", "당나귀": "donkey", "알파카": "alpaca", "닭": "chicken", "병아리": "chick", "오리": "duck", "거위": "goose", "칠면조": "turkey", "토끼": "rabbit", "강아지": "puppy", "고양이": "cat", "태양": "the Sun", "수성": "Mercury", "금성": "Venus", "지구": "Earth", "달": "the Moon", "화성": "Mars", "목성": "Jupiter", "토성": "Saturn", "천왕성": "Uranus", "해왕성": "Neptune", "로켓": "rocket", "우주정거장": "space station", "인공위성": "satellite", "우주인": "astronaut", "탐사 로버": "rover", "혜성": "comet", "소행성": "asteroid", "비행접시": "UFO", "반짝 별": "star", "무당벌레": "ladybug", "나비": "butterfly", "꿀벌": "honeybee", "잠자리": "dragonfly", "장수풍뎅이": "rhinoceros beetle", "사슴벌레": "stag beetle", "개미": "ant", "메뚜기": "grasshopper", "달팽이": "snail", "거미": "spider", "반딧불이": "firefly", "애벌레": "caterpillar", "매미": "cicada", "남산타워": "N Seoul Tower", "후지산": "Mount Fuji", "만리장성": "Great Wall", "타지마할": "Taj Mahal", "피라미드": "pyramids", "사파리 초원": "safari", "피사의 사탑": "Leaning Tower of Pisa", "에펠탑": "Eiffel Tower", "빅벤": "Big Ben", "자유의 여신상": "Statue of Liberty", "예수상": "Christ the Redeemer", "오페라 하우스": "Opera House", "나이아가라 폭포": "Niagara Falls", "치첸이트사": "Chichen Itza", "마추픽추": "Machu Picchu", "성 바실리 대성당": "Saint Basil's Cathedral", "파르테논 신전": "Parthenon", "사그라다 파밀리아": "Sagrada Familia", "풍차": "windmill", "노이슈반슈타인 성": "Neuschwanstein Castle", "왓 아룬 사원": "Wat Arun", "테이블 마운틴": "Table Mountain", "양 목장": "sheep farm"};
 const PRON={"도리그나투스": "도리그나투스", "람포링쿠스": "램포링커스", "프테라노돈": "테라노돈", "케찰코아틀루스": "켓살코아틀러스", "이크티오사우루스": "익시오소러스", "플레시오사우루스": "플리시오소러스", "엘라스모사우루스": "일래즈모소러스", "모사사우루스": "모사소러스", "벨로키랍토르": "벨로시랩터", "트로오돈": "트로오돈", "헤레라사우루스": "헤레라소러스", "안킬로사우루스": "앵킬로소러스", "스티라코사우루스": "스티래코소러스", "딜로포사우루스": "다일로포소러스", "케라토사우루스": "세라토소러스", "스테고사우루스": "스테고소러스", "트리케라톱스": "트라이세라톱스", "이구아노돈": "이구아노돈", "코리토사우루스": "코리토소러스", "파라사우롤로푸스": "패러소롤로퍼스", "알로사우루스": "앨로소러스", "스피노사우루스": "스파이노소러스", "티라노사우루스": "티래노소러스 렉스", "브라키오사우루스": "브래키오소러스", "원숭이": "멍키", "치타": "치타", "사자": "라이언", "얼룩말": "지브라", "타조": "오스트리치", "코뿔소": "라이노", "악어": "크로커다일", "하마": "히포", "기린": "지래프", "코끼리": "엘리펀트", "고릴라": "거릴라", "침팬지": "침팬지", "여우원숭이": "리머", "표범": "레퍼드", "하이에나": "하이에나", "아프리카들개": "와일드 도그", "혹멧돼지": "워트호그", "임팔라": "임팔라", "오릭스": "오릭스", "누": "윌더비스트", "아프리카물소": "버펄로", "미어캣": "미어캣", "플라밍고": "플라밍고", "낙타": "캐멀", "거북이": "토터스", "소방차": "파이어 트럭", "경찰차": "폴리스 카", "구급차": "앰뷸런스", "견인차": "토우 트럭", "굴착기": "엑스커베이터", "덤프트럭": "덤프 트럭", "레미콘": "시멘트 믹서", "크레인차": "크레인 트럭", "지게차": "포크리프트", "버스": "버스", "택시": "택시", "스쿨버스": "스쿨 버스", "스포츠카": "스포츠 카", "아이스크림 트럭": "아이스크림 트럭", "쓰레기차": "가비지 트럭", "트랙터": "트랙터", "캠핑카": "캠퍼 밴", "기차": "트레인", "점보 여객기": "점보 제트", "여객기": "에어플레인", "초음속 여객기": "수퍼소닉 제트", "화물기": "카고 플레인", "우주왕복선": "스페이스 셔틀", "경비행기": "스몰 플레인", "복엽기": "바이플레인", "글라이더": "글라이더", "헬리콥터": "헬리캅터", "구조 헬기": "레스큐 헬리캅터", "소방 비행기": "파이어파이팅 플레인", "수상비행기": "씨플레인", "열기구": "핫 에어 벌룬", "비행선": "에어쉽", "드론": "드론", "곰 인형": "테디 베어", "토끼 인형": "버니 돌", "판다 인형": "판다 돌", "펭귄 인형": "펭귄 돌", "사자 인형": "라이언 돌", "강아지 인형": "퍼피 돌", "고양이 인형": "키티 돌", "유니콘 인형": "유니콘", "공룡 인형": "다이노소어 돌", "코끼리 인형": "엘리펀트 돌", "기린 인형": "지래프 돌", "고무 오리": "러버 덕", "로봇": "로봇", "장난감 기차": "토이 트레인", "블록 탑": "빌딩 블록스", "오뚝이": "롤리폴리 토이", "흔들 목마": "라킹 호스", "흰동가리": "클라운피쉬", "복어": "퍼퍼피쉬", "해마": "씨호스", "해파리": "젤리피쉬", "문어": "악토퍼스", "오징어": "스퀴드", "가오리": "만타 레이", "바다거북": "씨 터틀", "돌고래": "돌핀", "상어": "샤크", "범고래": "오르카", "고래": "웨일", "불가사리": "스타피쉬", "게": "크랩", "물범": "씰", "펭귄": "펭귄", "젖소": "카우", "돼지": "피그", "양": "쉽", "염소": "고트", "말": "호스", "당나귀": "당키", "알파카": "알파카", "닭": "치킨", "병아리": "칙", "오리": "덕", "거위": "구스", "칠면조": "터키", "토끼": "래빗", "강아지": "퍼피", "고양이": "캣", "태양": "더 썬", "수성": "머큐리", "금성": "비너스", "지구": "어스", "달": "더 문", "화성": "마스", "목성": "주피터", "토성": "새턴", "천왕성": "유러너스", "해왕성": "넵튠", "로켓": "라킷", "우주정거장": "스페이스 스테이션", "인공위성": "새털라이트", "우주인": "애스트러넛", "탐사 로버": "로버", "혜성": "카밋", "소행성": "애스터로이드", "비행접시": "유에프오", "반짝 별": "스타", "무당벌레": "레이디버그", "나비": "버터플라이", "꿀벌": "허니비", "잠자리": "드래곤플라이", "장수풍뎅이": "라이노서러스 비틀", "사슴벌레": "스택 비틀", "개미": "앤트", "메뚜기": "그래스호퍼", "달팽이": "스네일", "거미": "스파이더", "반딧불이": "파이어플라이", "애벌레": "캐터필러", "매미": "시케이다", "남산타워": "엔 서울 타워", "후지산": "마운트 후지", "만리장성": "그레이트 월", "타지마할": "타지 마할", "피라미드": "피라미즈", "사파리 초원": "사파리", "피사의 사탑": "리닝 타워 오브 피사", "에펠탑": "에펠 타워", "빅벤": "빅 벤", "자유의 여신상": "스태추 오브 리버티", "예수상": "크라이스트 더 리디머", "오페라 하우스": "오페라 하우스", "나이아가라 폭포": "나이애가라 폴스", "치첸이트사": "치첸 이차", "마추픽추": "마추 픽추", "성 바실리 대성당": "세인트 바질스 커시드럴", "파르테논 신전": "파르테논", "사그라다 파밀리아": "사그라다 파밀리아", "풍차": "윈드밀", "노이슈반슈타인 성": "노이슈반슈타인 캐슬", "왓 아룬 사원": "왓 아룬", "테이블 마운틴": "테이블 마운틴", "양 목장": "쉽 팜"};
 const prOf=n=>PRON[n]||'';
+/* the 읽는 법: 모음 소리 앞은 '디'(the apple), 자음·y·w 소리 앞은 '더'(the banana, the unicorn, the whale) */
+const theKo=p=>{ const c=(p||'').charCodeAt(0)-0xAC00; if(c<0||c>11171) return '더 '; const ini=Math.floor(c/588), med=Math.floor(c%588/28); return ini===11&&[0,1,4,5,8,18,19,20].includes(med)?'디 ':'더 '; };
 const artPr=w=>/^[aeiou]/i.test(w)?'언 ':'어 ';
 let engMode='both';
 try{ const v=localStorage.getItem('engMode'); if(v) engMode=v; }catch(e){}
@@ -3316,7 +3318,7 @@ function doList(d){ return DO[d.name]||DO_PARK[exPark&&exPark.id]||['walk']; }
 function doLine(d,k){
   const v=VB[k], en=enOf(d.name); if(!v||!en) return null;
   const cap=/^[A-Z]/.test(en), the=/^the /i.test(en), subj=cap?en:the?'The'+en.slice(3):'The '+en, pr=prOf(d.name);
-  return {en:`${subj} is ${v[0]}.`,ko:`${josa(d.name,'이','가')} ${v[1]}`,pr:`${cap||the?'':'더 '}${pr} 이즈 ${v[2]}`,anim:v[3]};
+  return {en:`${subj} is ${v[0]}.`,ko:`${josa(d.name,'이','가')} ${v[1]}`,pr:`${cap||the?'':theKo(pr)}${pr} 이즈 ${v[2]}`,anim:v[3]};
 }
 const capWord=en=>en.replace(/^the /i,'').replace(/^./,c=>c.toUpperCase());
 /* play a list of lines one after another; each English line gets its own big subtitle */
@@ -3500,24 +3502,26 @@ function discover(a){
     const ko=`우와! ${josa(d.name,'을','를')} 발견했어요! ${d.sizeSay||('몸길이 '+d.size.replace('~','에서 ').replace('m','미터'))}!`+(all?` ${josa(exPark.thing,'을','를')} 모두 찾았어요! ${exWho()?exWho()+', ':''}최고의 탐험대장!`:'');
     const intro=en?[`Wow! You found ${aOrAn(en)}!`,`우와! ${josa(d.name,'을','를')} 찾았어요!`,`와우! 유 파운드 ${/^the |^[A-Z]/.test(en)?'':artPr(en)}${prOf(d.name)}!`]:null;
     a.vi=0; speakSeq(lessonSteps(a,intro,ko,doList(d)[0]),dur+0.1); }
-  renderMode();
+  missionMeet(a); renderMode();
 }
 /* meet a friend again: say what it is doing now, a different action each time */
 function describe(a,delay){
   const d=a.d, L=doList(d); a.vi=((a.vi||0)+1)%Math.max(1,L.length);
   const sy=SAYS[d.name], en=enOf(d.name);
   let intro=null, ko='';
-  if(sy&&en){ const E=en.replace(/^the /,''); intro=[`The ${E} says ${sy[0]}!`,`${josa(d.name,'은','는')} ${sy[1]} 해요!`,`${/^더 /.test(prOf(d.name))?'':'더 '}${prOf(d.name)} 세즈 ${sy[2]}!`]; ko=intro[1]; }
+  if(sy&&en){ const E=en.replace(/^the /,''); intro=[`The ${E} says ${sy[0]}!`,`${josa(d.name,'은','는')} ${sy[1]} 해요!`,`${/^[더디] /.test(prOf(d.name))?'':theKo(prOf(d.name))}${prOf(d.name)} 세즈 ${sy[2]}!`]; ko=intro[1]; }
   speakSeq(lessonSteps(a,intro,ko,L[a.vi]),delay||0);
 }
 function arrive(a){
   ex.target=a; a.hop=clock.getElapsedTime();
   if(isFound(a)){ actorSound(a); describe(a,0.6); }
-  renderMode();
+  missionMeet(a); renderMode();
 }
+/* 찾기 탐험 중이면 이 장소의 미션 정보, 아니면 null */
+const exMission=()=>typeof CS!=='undefined'&&CS.find&&CS.find.stage.park===exPark?CS.find:null;
 function exNearestUnfound(){
-  let best=null, bd=1e9;
-  for(const a of ex.actors){ if(isFound(a)) continue; const d=Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z); if(d<bd){ bd=d; best=a; } }
+  let best=null, bd=1e9; const M=exMission();
+  for(const a of ex.actors){ if(M?(!M.tg.includes(a.d.name)||M.met.includes(a.d.name)):isFound(a)) continue; const d=Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z); if(d<bd){ bd=d; best=a; } }
   return best;
 }
 function exNext(){
@@ -3726,10 +3730,12 @@ function exploreFrame(t,dt){
   }
   // discovery
   for(const a of ex.actors){ if(isFound(a)) continue; if(Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z)<(exPark.vehicle?7:3)+a.len*0.55){ ex.walkTo=null; ex.walkDino=null; discover(a); break; } }
+  { const M=exMission(); if(M) for(const a of ex.actors){ if(!isFound(a)||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)) continue;
+      if(Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z)<(exPark.vehicle?7:3)+a.len*0.55){ ex.walkTo=null; ex.walkDino=null; arrive(a); break; } } }
   if(ex.target&&Math.hypot(ex.target.wrap.position.x-kid.x,ex.target.wrap.position.z-kid.z)>(exPark.vehicle?14:7)+ex.target.len*0.8){ ex.target=null; renderMode(); }
   // guide arrow to the nearest undiscovered dinosaur
   const u=exNearestUnfound();
-  if(u&&!ex.target){ const vx=u.wrap.position.x-kid.x, vz=u.wrap.position.z-kid.z, L=Math.hypot(vx,vz)||1;
+  if(u&&(!ex.target||exMission())){ const vx=u.wrap.position.x-kid.x, vz=u.wrap.position.z-kid.z, L=Math.hypot(vx,vz)||1;
     ex.arrow.visible=true; const V=exPark.vehicle, bob=(V?3.2:1.6)+Math.sin(t*5)*0.25; ex.arrow.scale.setScalar(V?1.8:1); ex.arrow.position.set(kid.x+vx/L*bob,exPark.ship?2:(V?2.7:0.25),kid.z+vz/L*bob); ex.arrow.rotation.y=Math.atan2(-vz,vx); }
   else ex.arrow.visible=false;
   // camera follows the brothers
@@ -4111,7 +4117,7 @@ function quizAsk(){
   const en=enOf(ans.name), E=en.replace(/^the /,'');
   const q=`Where is the ${E}?`;
   $('quizQ').innerHTML=q;
-  $('quizKo').innerHTML=`${ans.name}${hasB(ans.name)?'은':'는'} 어디 있을까? · <i>[웨어 이즈 ${/^더 /.test(prOf(ans.name))?'':'더 '}${prOf(ans.name)}?]</i>`;
+  $('quizKo').innerHTML=`${ans.name}${hasB(ans.name)?'은':'는'} 어디 있을까? · <i>[웨어 이즈 ${/^[더디] /.test(prOf(ans.name))?'':theKo(prOf(ans.name))}${prOf(ans.name)}?]</i>`;
   $('quizStars').innerHTML=[0,1,2,3,4].map(k=>k<quiz.stars?'★':'<span class="off">★</span>').join('');
   $('quizOpts').innerHTML=opts.map((d,i)=>`<button class="quiz-opt" type="button" data-i="${i}" aria-label="${d.name}"><img alt="" src="${thumb(d)}"><span></span></button>`).join('');
   $('quizOpts').querySelectorAll('.quiz-opt').forEach((b,i)=>b.onclick=()=>quizPick(b,opts[i]));
@@ -4554,7 +4560,7 @@ function picURL(p){
 /* ---------- 알콩이 탐험 코스: step-by-step lessons, region by region ---------- */
 const COURSE_PARKS=[FARM_PARK,ZOO_PARK,SEA_PARK,BUG_PARK,TOY_PARK,CAR_PARK,AIR_PARK,SPACE_PARK,DINO_PARK];
 const REGION_EN={farm:'Animal Farm',zoo:'Safari',sea:'Under the Sea',bug:'Bug Forest',toy:'Toy Shop',car:'Car Town',plane:'Airport',space:'Space',dino:'Dinosaur Museum'};
-const KIND={ex:['문장 탐험','Sentences','문장'],word:['단어 탐험','Words','단어'],act:['행동 탐험','Actions','행동'],size:['크기 대장','Big & Small','크기'],boss:['보스 탐험','Boss','보스']};
+const KIND={ex:['문장 탐험','Sentences','문장'],word:['단어 탐험','Words','단어'],act:['행동 탐험','Actions','행동'],size:['크기 대장','Big & Small','크기'],boss:['보스 탐험','Boss','보스'],find:['찾기 탐험','Find & Explore','찾기']};
 let COURSE=null;
 function buildCourse(){
   COURSE=[...COURSE_PARKS,...LIFE].map(P=>{
@@ -4563,12 +4569,16 @@ function buildCourse(){
     if(ch.length>1&&ch[ch.length-1].length<3) ch[ch.length-2].push(...ch.pop());
     const st=[]; ch.forEach(c=>{ st.push({kind:'word',items:c}); st.push({kind:P.life?'ex':'act',items:c}); });
     if(!P.life&&!['bug','space'].includes(P.id)) st.push({kind:'size',items:L}); st.push({kind:'boss',items:L});
-    st.forEach((s,i)=>{ s.id=P.id+'-'+i; s.n=i+1; s.park=P; });
-    return {park:P,stages:st};
+    st.forEach((s,i)=>{ s.id=P.id+'-'+i; s.park=P; });   // 예전 단계 번호(id)는 그대로 둬서 저장된 별이 안 바뀜
+    /* 행동 탐험 다음마다 '찾기 탐험'(직접 돌아다니며 만나기)을 끼움. 알콩이 마을(생활 영어)은 3D 장소가 없어서 뺌 */
+    const all=[]; let fk=0;
+    st.forEach(s=>{ all.push(s); if(!P.life&&s.kind==='act') all.push({kind:'find',items:s.items,id:P.id+'-f'+(fk++),park:P}); });
+    all.forEach((s,i)=>{ s.n=i+1; });
+    return {park:P,stages:all};
   });
 }
-const stageOpen=(r,i)=>i===0||(LOG.st[r.stages[i-1].id]||0)>0;
-const CS={on:false,stage:null,qs:[],i:0,wrong:0,q:null,lock:false};
+const stageOpen=(r,i)=>i===0||(LOG.st[r.stages[i-1].id]||0)>0||(LOG.st[r.stages[i].id]||0)>0;
+const CS={on:false,stage:null,qs:[],i:0,wrong:0,q:null,lock:false,find:null};
 const shuffle=a=>a.map(v=>[rnd(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 const GENERIC=new Set(['walk','run','eat','grass','leaves','drink','rest','sleep','swim','fly','fly2','float','crawl','slow','glide','hover','dive','play','jump','hop','look','drive','fast','takeoff','land','up','spin','shine','glow','smile']);
 const verbOf=d=>doList(d)[0];
@@ -4592,20 +4602,21 @@ function makeQs(st){
       const wantBig=out.length%2===0; out.push({type:wantBig?'big':'small',ans:wantBig?big:sm,opts:shuffle([a,b])}); } }
   return out;
 }
-const LIFE_PR={'Where is the letter {w}?':'웨어 이즈 더 레터 {p}?','Where is my {w}?':'웨어 이즈 마이 {p}?','Who says "{w}"?':'후 세즈 "{p}"?','The ball is {w} the box.':'더 볼 이즈 {p} 더 박스.','Where is {w}?':'웨어 이즈 {p}?','Where is number {w}?':'웨어 이즈 넘버 {p}?','Where is the {w}?':'웨어 이즈 더 {p}?','Where are the {w}?':'웨어 아 더 {p}?','Where is your {w}?':'웨어 이즈 유어 {p}?','Where are your {w}?':'웨어 아 유어 {p}?','Who is {w}?':'후 이즈 {p}?','Which one is "{w}"?':'위치 원 이즈 "{p}"?','Which one is {w}?':'위치 원 이즈 {p}?'};
+const LIFE_PR={'Where is the letter {w}?':'웨어 이즈 더 레터 {p}?','Where is my {w}?':'웨어 이즈 마이 {p}?','Who says "{w}"?':'후 세즈 "{p}"?','The ball is {w} the box.':'더 볼 이즈 {p} 더 박스.','Where is {w}?':'웨어 이즈 {p}?','Where is number {w}?':'웨어 이즈 넘버 {p}?','Where is the {w}?':'웨어 이즈 {the}{p}?','Where are the {w}?':'웨어 아 {the}{p}?','Where is your {w}?':'웨어 이즈 유어 {p}?','Where are your {w}?':'웨어 아 유어 {p}?','Who is {w}?':'후 이즈 {p}?','Which one is "{w}"?':'위치 원 이즈 "{p}"?','Which one is {w}?':'위치 원 이즈 {p}?'};
 function qText(q){
   if(q.ans.life){ const d=q.ans, R=d.region;
     if(q.type==='ex') return {en:d.ex[0],ko:d.ex[1],pr:d.ex[2]};
     const tpl=d.q?d.q.replace(d.en,'{w}'):R.q, ko=R.qko?R.qko.replace('{k}',d.name):R.id==='feel'?`누가 ${d.name}?`:/hello|weather|move|opp/.test(R.id)?`"${d.name}" 그림을 찾아볼까?`:`${josa(d.name,'은','는')} 어디 있을까?`;
-    return {en:tpl.replace('{w}',d.en),ko,pr:(LIFE_PR[tpl]||'{p}').replace('{p}',d.pr)}; }
+    return {en:tpl.replace('{w}',d.en),ko,pr:(LIFE_PR[tpl]||'{p}').replace('{the}',theKo(d.pr)).replace('{p}',d.pr)}; }
   const d=q.ans, en=enOf(d.name), N=en.replace(/^the /i,''), pr=prOf(d.name).replace(/^더 /,'');
-  if(q.type==='word') return {en:`Where is the ${N}?`,ko:`${josa(d.name,'은','는')} 어디 있을까?`,pr:`웨어 이즈 더 ${pr}?`};
+  if(q.type==='word') return {en:`Where is the ${N}?`,ko:`${josa(d.name,'은','는')} 어디 있을까?`,pr:`웨어 이즈 ${theKo(pr)}${pr}?`};
   if(q.type==='act'){ const v=VB[q.verb]; return {en:`Who is ${v[0]}?`,ko:`누가 ${v[1]}?`,pr:`후 이즈 ${v[2]}?`}; }
-  if(q.type==='sent'){ const L=doLine(d,q.verb); return {en:`${L.en} Where is the ${N}?`,ko:`${L.ko}. ${josa(d.name,'은','는')} 어디 있을까?`,pr:`${L.pr}. 웨어 이즈 더 ${pr}?`}; }
+  if(q.type==='sent'){ const L=doLine(d,q.verb); return {en:`${L.en} Where is the ${N}?`,ko:`${L.ko}. ${josa(d.name,'은','는')} 어디 있을까?`,pr:`${L.pr}. 웨어 이즈 ${theKo(pr)}${pr}?`}; }
   if(q.type==='big') return {en:'Which one is big?',ko:'어느 쪽이 더 클까?',pr:'위치 원 이즈 빅?'};
   return {en:'Which one is small?',ko:'어느 쪽이 더 작을까?',pr:'위치 원 이즈 스몰?'};
 }
 function courseStart(st){
+  if(st.kind==='find') return findStart(st);
   CS.on=true; CS.stage=st; CS.qs=makeQs(st); CS.i=0; CS.wrong=0;
   $('coursePanel').hidden=true; $('quizPanel').hidden=false; alkQuizInit(); courseAsk();
 }
@@ -4632,6 +4643,24 @@ function coursePick(b,d){
     setTimeout(()=>{ if($('quizPanel').hidden||!CS.on) return; CS.i++; courseAsk(); },2300);
   } else { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); b.querySelector('span').textContent=`${en} [${prOf(d.name)}]`;
     CS.wrong++; sfx('nope'); alkQuiz(false); logWord(q.ans.name,'x'); speakSeq([{t:d.life?'Oops! Try again!':`Oops! That's ${aOrAn(en)}. Try again!`,l:'en'}],0); }
+}
+/* 찾기 탐험: 그 장소로 들어가서 정해진 친구 3명을 직접 걸어가 만나면 통과 */
+function findStart(st){
+  CS.on=false; CS.find=null; $('coursePanel').hidden=true; $('quizPanel').hidden=true;
+  enterPark(st.park.id);
+  const has=n=>ex.actors.some(a=>a.d.name===n);
+  let tg=shuffle(st.items.map(d=>d.name).filter(has)).slice(0,3);
+  if(!tg.length) tg=shuffle(ex.actors.map(a=>a.d.name)).slice(0,3);
+  CS.find={stage:st,tg,met:[]}; ex.target=null; renderMode();
+  const th=st.park.thing||'친구';
+  speakSeq([...(engMode!=='ko'?[{t:`Let's find ${tg.length} friends! Follow the orange arrow!`,l:'en'}]:[]),...(engMode!=='en'?[{t:`${th} ${['세','네'][tg.length-3]||tg.length}${['dino','zoo','sea','farm','bug'].includes(st.park.id)?'마리':'개'}를 찾아보자! 주황 화살표를 따라가요!`,l:'ko'}]:[])],1.2);
+}
+function missionMeet(a){
+  const M=CS.find; if(!M||exPark!==M.stage.park||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)) return;
+  M.met.push(a.d.name);
+  if(M.met.length<M.tg.length) return;
+  const st=M.stage; CS.find=null;
+  setTimeout(()=>{ if(park==='lobby'||exPark!==st.park) return; CS.on=true; CS.stage=st; CS.wrong=0; CS.q=null; alkQuizInit(); $('quizPanel').hidden=false; courseDone(); },4500);
 }
 function courseDone(){
   const st=CS.stage, stars=CS.wrong<=1?3:CS.wrong<=3?2:1; LOG.st[st.id]=Math.max(LOG.st[st.id]||0,stars); logSave();
@@ -5020,9 +5049,13 @@ function renderMode(){
       $('name').textContent=`찾은 ${exPark.thing} ${ex.stamps.found.length} / ${exList.length}`;
       $('fact').textContent=exPark.vehicle?'왼손은 ◀ ▶ 방향, 오른손은 부릉(액셀)과 멈춰(브레이크)! 땅을 눌러도 차가 알아서 가요.':`땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 ${josa(exPark.thing,'이','가')} 있어요!`;
       $('dots').innerHTML=exList.map(x=>`<i class="${ex.stamps.found.includes(x.name)?DIET[x.diet][1]||'meat':''} ${ex.stamps.fed.includes(x.name)?'fed':''}"></i>`).join('')+`<span style="margin-left:6px;font-family:var(--f-display);color:var(--muted);font-size:14px">${ex.stamps.found.length} / ${exList.length}</span>`;
+      const M=exMission();   // 코스의 찾기 탐험 중이면 카드에 미션 표시
+      if(M){ $('chips').innerHTML=`<span class="chip sky">찾기 탐험 ${M.stage.n}단계</span>`; $('name').textContent=`찾기 미션 ${M.met.length} / ${M.tg.length}`;
+        $('fact').textContent=M.tg.map(n=>(M.met.includes(n)?'✓ ':'○ ')+n).join('   ')+' · 주황 화살표를 따라가요!'; }
     } else {
       const d=ex.target.d, di=DIET[d.diet], n=d.name;
       $('chips').innerHTML=`<span class="chip ${di[1]}">${di[0]}</span><span class="chip era">${d.era}</span>`;
+      { const M=exMission(); if(M) $('chips').innerHTML+=`<span class="chip sky">미션 ${M.met.length} / ${M.tg.length}</span>`; }
       $('name').textContent=n; $('fact').textContent=d.fact;
       $('len').textContent=d.sizeLabel||`몸길이 ${d.size}`; $('cmp').textContent=d.cmp||cmpText(d.len); show('sizeRow',true);
       $('belly').innerHTML=[0,1,2].map(k=>`<i class="${k<Math.min(3,ex.full[n]||0)?'on':''}"></i>`).join('');
@@ -5209,6 +5242,7 @@ function frame(){
 let park='lobby';
 function openLobby(sound){
   if(mode==='explore'&&ex) ex.kpos=[kid.x,kid.z,baby.x,baby.z];
+  CS.find=null;   // 홈으로 나가면 찾기 탐험은 그만
   park='lobby'; document.body.dataset.park='lobby'; $('lobby').hidden=false; $('appTitle').textContent='딱알 영어 탐험'; syncKids(); homeRender();
   if(sound) speak('오늘은 무엇을 배워 볼까?',0.1);
 }

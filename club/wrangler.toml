@@ -1,0 +1,16 @@
+﻿# 알콩이 부모님 클럽 (회원 가입·로그인) · Cloudflare Workers + D1
+# 딱포스 본사 서버(ddakpos-hq)와는 따로 돌아가요. 배포: club 폴더에서 `npx wrangler deploy`
+name = "alkong-club"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+[[routes]]
+pattern = "club.ddakal.kr"
+custom_domain = true
+
+# 회원 DB. database_id 는 `npx wrangler d1 create alkong-club` 결과로 넣어요
+[[d1_databases]]
+binding = "DB"
+database_name = "alkong-club"
+database_id = "c7472089-1d62-4e23-8936-93fc86fdf464"

@@ -421,6 +421,16 @@ body:not([data-park="lobby"]) #boardBtn,body:not([data-park="lobby"]) #aboutBtn{
 #boardPanel[hidden]{display:none}
 #aboutPanel{position:fixed; inset:0; z-index:14; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
 #aboutPanel[hidden]{display:none}
+#joinPanel{position:fixed; inset:0; z-index:15; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+#joinPanel[hidden]{display:none}
+.jn-card{max-width:520px; max-height:calc(100% - 8px); overflow:auto}
+.jn-card label{display:block; font-size:14px; margin:8px 0 3px; color:var(--muted)} .jn-card input,.jn-card select{width:100%; font:inherit; font-size:16px; padding:10px 14px; border-radius:14px; border:2px solid var(--line); background:#fff; color:var(--ink)}
+.jn-card .chk{display:flex; gap:8px; align-items:flex-start; font-size:14px; color:var(--ink)} .jn-card .chk input{width:20px; height:20px; flex:none; padding:0}
+.jn-tabs{display:flex; gap:6px} .jn-tabs button{flex:1; border:none; border-radius:999px; padding:9px; font:inherit; font-size:16px; background:#f1ebe2; cursor:pointer; color:var(--ink)} .jn-tabs button.on{background:var(--accent); color:#fff}
+.jn-err{color:#d6453b; font-size:14px; min-height:18px; margin:6px 0 0}
+.jn-lead{font-size:15px; line-height:1.5; margin:6px 0 8px}
+.sr-unit.locked{opacity:.7} .sr-unit.locked .sr-st{color:#e2702f}
+.sr-x.sr-mem{background:#fff3e6}
 .ab-card{max-width:720px; max-height:calc(100% - 8px); overflow:auto}
 .ab-card h5{margin:12px 0 4px; font-family:var(--f-display); font-weight:400; font-size:18px}
 .ab-lead{font-size:16px; line-height:1.55; margin:4px 0 0}
@@ -5331,6 +5341,7 @@ function qText(q){
   return {en:'Which one is small?',ko:'어느 쪽이 더 작을까?',pr:'위치 원 이즈 스몰?'};
 }
 function courseStart(st){
+  if(!st.review&&regionLocked(st.park.id)) return openJoin(true);
   if(st.kind==='find') return findStart(st);
   CS.on=true; CS.stage=st; CS.qs=makeQs(st); CS.i=0; CS.wrong=0;
   $('coursePanel').hidden=true; $('quizPanel').hidden=false; alkQuizInit(); courseAsk();
@@ -5581,8 +5592,57 @@ function unitMeta(u){
 const unitStars=m=>m.region?m.region.stages.reduce((a,s)=>a+(LOG.st[s.id]||0),0):0;
 const unitMax=m=>m.region?m.region.stages.length*3:0;
 const seriesCover=S=>`<svg viewBox="0 0 120 150" class="sr-cover" aria-hidden="true"><rect x="10" y="6" width="104" height="138" rx="10" fill="${S.c}"/><rect x="10" y="6" width="14" height="138" rx="6" fill="rgba(0,0,0,.12)"/><rect x="34" y="20" width="68" height="26" rx="13" fill="#fff" opacity=".92"/><text x="68" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#33293d">${S.n}권</text><circle cx="68" cy="98" r="30" fill="#fff" opacity=".55"/></svg>`;
+/* ---------- 부모님 클럽(회원): club.ddakal.kr 에서 가입·로그인. 1권 전체와 각 권 첫 편은 맛보기로 열려 있어요 ---------- */
+const CLUB={api:(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/club=local/.test(location.search))?'http://127.0.0.1:8799':'https://club.ddakal.kr', site:'https://club.ddakal.kr'};
+const lsGet=k=>{ try{ return localStorage.getItem(k)||''; }catch(e){ return ''; } }, lsSet=(k,v)=>{ try{ v?localStorage.setItem(k,v):localStorage.removeItem(k); }catch(e){} };
+const MEMBER={token:lsGet('clubToken'),nick:lsGet('clubNick')};
+const isMember=()=>!!MEMBER.token;
+function memberSet(token,nick){ MEMBER.token=token||''; MEMBER.nick=nick||''; lsSet('clubToken',MEMBER.token); lsSet('clubNick',MEMBER.nick); if(park==='lobby') homeRender(); }
+{ const m=/[#&]club=([0-9a-f]{64})/.exec(location.hash); if(m){ MEMBER.token=m[1]; lsSet('clubToken',m[1]); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} } }   // 회원 사이트에서 가입하고 넘어올 때
+if(MEMBER.token) fetch(CLUB.api+'/api/me',{headers:{Authorization:'Bearer '+MEMBER.token}}).then(r=>r.status===401?memberSet('',''):r.json().then(d=>{ if(d.ok&&d.nick!==MEMBER.nick) memberSet(MEMBER.token,d.nick); })).catch(()=>{});   // 인터넷이 없으면 그대로 둬요
+/* 맛보기: 1권은 전부, 나머지 권은 첫 편만 */
+function unitLocked(u){ if(isMember()) return false; const S=SERIES.find(S=>S.units.includes(u)); if(!S) return false; return !(S.n===1||S.units.indexOf(u)===0); }
+const regionLocked=id=>unitLocked(id)||unitLocked('p:'+id);
+async function clubCall(path,body,auth){ const r=await fetch(CLUB.api+path,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},auth?{Authorization:'Bearer '+MEMBER.token}:{}),body:JSON.stringify(body||{})}); return r.json(); }
+function shareClub(){ const url=CLUB.site+'/?ref=share', t='알콩이 영어 탐험 · 아이와 3D 섬을 걸으며 배우는 영어 (교재 10권 · 탐험 100편)';
+  if(navigator.share) navigator.share({title:'알콩이 영어 탐험',text:t,url}).catch(()=>{}); else { try{ navigator.clipboard.writeText(t+' '+url); }catch(e){} speak('주소를 복사했어요. 카톡에 붙여 넣어 보내 주세요!',0); } }
+function openJoin(why){
+  const B=$('jnBody'); $('jnClose').onclick=()=>{ $('joinPanel').hidden=true; };
+  if(isMember()){
+    B.innerHTML=`<p class="jn-lead"><b>${(MEMBER.nick||'회원').replace(/[<>&"]/g,'')}님</b>, 부모님 클럽 회원이에요. 교재 10권 · 탐험 100편이 모두 열려 있어요.</p>
+      <div class="ab-go"><button type="button" class="btn primary" id="jnShare">친구에게 공유하기</button><button type="button" class="btn soft" id="jnOut">로그아웃</button></div>
+      <h5 style="margin:16px 0 2px">회원 탈퇴</h5><label for="jnDelPw">비밀번호를 넣으면 회원 정보가 바로 지워져요</label><input id="jnDelPw" type="password" autocomplete="current-password"><p class="jn-err" id="jnErr"></p>
+      <div class="ab-go"><button type="button" class="btn soft" id="jnDel">탈퇴하기</button></div>`;
+    $('jnShare').onclick=shareClub;
+    $('jnOut').onclick=()=>{ clubCall('/api/logout',{},true).catch(()=>{}); memberSet('',''); $('joinPanel').hidden=true; };
+    $('jnDel').onclick=async()=>{ try{ const d=await clubCall('/api/delete',{password:$('jnDelPw').value},true); if(d.ok){ memberSet('',''); $('joinPanel').hidden=true; speak('탈퇴했어요. 그동안 고마웠어요.',0); } else $('jnErr').textContent=d.msg; }catch(e){ $('jnErr').textContent='인터넷 연결을 확인해 주세요.'; } };
+  } else {
+    let mode='join';
+    B.innerHTML=`<p class="jn-lead">${why?'<b>회원이 되면 열려요!</b> ':''}가입은 무료예요. 회원은 교재 10권 · 탐험 100편이 모두 열리고, 새 교재 소식을 가장 먼저 받아요.</p>
+      <div class="jn-tabs"><button type="button" id="jnT1" class="on">회원 가입</button><button type="button" id="jnT2">로그인</button></div>
+      <label for="jnEmail">이메일</label><input id="jnEmail" type="email" autocomplete="email">
+      <label for="jnPw">비밀번호 (8자 이상)</label><input id="jnPw" type="password" autocomplete="new-password">
+      <div id="jnMore"><label for="jnNick">별명 (예: 공룡맘)</label><input id="jnNick" maxlength="12">
+        <label for="jnAge">아이 나이 (선택)</label><select id="jnAge"><option value="">고르지 않음</option>${['2살 이하','3살','4살','5살','6살','7살 이상'].map(a=>`<option>${a}</option>`).join('')}</select>
+        <label class="chk"><input type="checkbox" id="jnAdult"> 저는 아이의 부모님(보호자)이고 만 14세 이상이에요 (필수)</label>
+        <label class="chk"><input type="checkbox" id="jnAgree"> <span><a href="${CLUB.site}/privacy" target="_blank" rel="noopener">개인정보 수집·이용</a>에 동의해요 (필수)</span></label>
+        <label class="chk"><input type="checkbox" id="jnNews"> 새 교재 소식을 이메일로 받을게요 (선택)</label></div>
+      <p class="jn-err" id="jnErr"></p>
+      <div class="ab-go"><button type="button" class="btn primary" id="jnGo">가입하고 모두 열기</button></div>
+      <div class="ab-go"><button type="button" class="btn soft" id="jnShare">친구에게 공유하기</button></div>`;
+    const setM=m=>{ mode=m; $('jnT1').classList.toggle('on',m==='join'); $('jnT2').classList.toggle('on',m==='login'); $('jnMore').hidden=m!=='join'; $('jnGo').textContent=m==='join'?'가입하고 모두 열기':'로그인'; $('jnErr').textContent=''; };
+    $('jnT1').onclick=()=>setM('join'); $('jnT2').onclick=()=>setM('login'); $('jnShare').onclick=shareClub;
+    $('jnGo').onclick=async()=>{ const b={email:$('jnEmail').value,password:$('jnPw').value};
+      if(mode==='join') Object.assign(b,{nick:$('jnNick').value,age:$('jnAge').value,adult:$('jnAdult').checked,agree:$('jnAgree').checked,news:$('jnNews').checked,src:'app'});
+      $('jnGo').disabled=true; $('jnErr').textContent='';
+      try{ const d=await clubCall(mode==='join'?'/api/signup':'/api/login',b); if(d.ok){ memberSet(d.token,d.nick); $('joinPanel').hidden=true; sfx('full'); speak(`${d.nick}님, 환영해요! 이제 모든 탐험이 열렸어요.`,0); } else $('jnErr').textContent=d.msg; }
+      catch(e){ $('jnErr').textContent='인터넷 연결을 확인해 주세요.'; }
+      $('jnGo').disabled=false; };
+  }
+  $('joinPanel').hidden=false;
+}
 /* ---------- 앱 소개: 처음 켤 때 한 번 + 위쪽 [소개] 버튼 ---------- */
-const COMMUNITY={url:'', name:'알콩이 부모님 커뮤니티'};   // 대표님 사이트 주소가 정해지면 url에 넣어요
+const COMMUNITY={url:'https://club.ddakal.kr', name:'알콩이 부모님 클럽'};
 function openAbout(){
   const rows=SERIES.map(S=>`<tr><th>${S.n}권</th><td>${S.t}</td><td>${S.age}</td></tr>`).join('');
   $('abBody').innerHTML=`<p class="ab-lead"><b>영어를 외우게 하지 않아요.</b> 알콩이와 3D 섬을 걸어 다니며 단어를 직접 만나고, 듣고, 따라 말해요. 아이가 놀이로 느끼는 동안 영어가 귀에 쌓이도록 만들었어요.</p>
@@ -5595,8 +5655,9 @@ function openAbout(){
       <tr><th>아이폰·아이패드</th><td>iPhone 8 · iPad 6세대 · iOS 15</td><td>iPhone 11 · iPad 8세대 이상</td></tr>
       <tr><th>PC</th><td>램 4GB · 크롬·엣지</td><td>램 8GB</td></tr>
       <tr><th>화면</th><td>6인치 가로</td><td>10인치 태블릿</td></tr></table>
-    <h5>${COMMUNITY.name}</h5><p class="ab-note">${COMMUNITY.url?'아이 영어 이야기를 나누고, 새 교재 소식을 가장 먼저 받아 보세요.':'커뮤니티를 준비하고 있어요. 곧 열려요!'}</p>
-    <div class="ab-go">${COMMUNITY.url?`<a class="btn soft" href="${COMMUNITY.url}" target="_blank" rel="noopener">커뮤니티 가입하기</a>`:''}<button type="button" class="btn primary" id="abStart">탐험 시작!</button></div>`;
+    <h5>${COMMUNITY.name}</h5><p class="ab-note">가입은 무료예요. 1권 전체와 각 권 첫 편은 바로 해 볼 수 있고, 회원이 되면 탐험 100편이 모두 열려요. 새 교재 소식도 가장 먼저 받아요.</p>
+    <div class="ab-go">${isMember()?'':`<button type="button" class="btn soft" id="abJoin">부모님 클럽 가입</button>`}<button type="button" class="btn primary" id="abStart">탐험 시작!</button></div>`;
+  if($('abJoin')) $('abJoin').onclick=()=>{ $('aboutPanel').hidden=true; openJoin(); };
   $('abStart').onclick=$('abClose').onclick=()=>{ $('aboutPanel').hidden=true; };   // 패널 HTML이 스크립트 뒤에 있어서 열 때 연결
   $('aboutPanel').hidden=false;
 }
@@ -5608,9 +5669,9 @@ function homeRender(){
     L.innerHTML=`<h2 class="lobby-title">${mascot?mascot.outerHTML:''}<span>알콩이 영어 교재 <small>Alkong English Series</small></span></h2>
      <div class="sr-row">${SERIES.map(S=>{ const ms=S.units.filter(u=>!isSoon(u)).map(unitMeta), st=ms.reduce((a,m)=>a+unitStars(m),0), mx=ms.reduce((a,m)=>a+unitMax(m),0);
        return `<button type="button" class="sr-card${S.soon?' soon':''}" data-s="${S.id}" style="--sc:${S.c}"><span class="sr-book">${seriesCover(S)}<span class="sr-alk">${alk}</span></span><b>${S.t}</b><small>${S.en} · ${S.age}</small><span class="sr-d">${S.d}</span><span class="sr-p">${S.soon?'곧 열려요':mx?`<i style="width:${Math.round(st/mx*100)}%"></i>`:''}</span></button>`; }).join('')}</div>
-     <div class="sr-extra"><button type="button" class="sr-x sr-rv" data-x="review">${ICON.report||''}<span>오늘의 복습${(n=>n?` <i class="sr-badge">${n}</i>`:'')(Math.min(5,reviewPick().due))}</span></button><button type="button" class="sr-x" data-x="games">${ICON.run||''}<span>게임</span></button><button type="button" class="sr-x" data-x="story">${ICON.story||''}<span>그림책</span></button><button type="button" class="sr-x" data-x="report">${ICON.report||''}<span>학습 기록</span></button></div>`;
+     <div class="sr-extra"><button type="button" class="sr-x sr-mem" data-x="member">${ICON.report||''}<span>${isMember()?(MEMBER.nick||'회원').replace(/[<>&"]/g,'')+'님':'회원 가입'}</span></button><button type="button" class="sr-x sr-rv" data-x="review">${ICON.report||''}<span>오늘의 복습${(n=>n?` <i class="sr-badge">${n}</i>`:'')(Math.min(5,reviewPick().due))}</span></button><button type="button" class="sr-x" data-x="games">${ICON.run||''}<span>게임</span></button><button type="button" class="sr-x" data-x="story">${ICON.story||''}<span>그림책</span></button><button type="button" class="sr-x" data-x="report">${ICON.report||''}<span>학습 기록</span></button></div>`;
     L.querySelectorAll('.sr-card').forEach(b=>b.onclick=()=>{ const S=SERIES.find(x=>x.id===b.dataset.s); if(S.soon){ speakSeq([{t:'Coming soon!',l:'en'},{t:`${S.t}은 곧 열려요!`,l:'ko'}],0); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); return; } HOME.view='units'; HOME.sid=S.id; homeRender(); speakSeq(engMode==='ko'?[{t:S.t,l:'ko'}]:[{t:S.en,l:'en'},...(engMode==='both'?[{t:S.t,l:'ko'}]:[])],0); });
-    L.querySelectorAll('.sr-x').forEach(b=>b.onclick=()=>{ const x=b.dataset.x; if(x==='games'){ HOME.view='games'; homeRender(); } else if(x==='review') openReview(); else if(x==='story') openStories(); else openReport(); });
+    L.querySelectorAll('.sr-x').forEach(b=>b.onclick=()=>{ const x=b.dataset.x; if(x==='games'){ HOME.view='games'; homeRender(); } else if(x==='review') openReview(); else if(x==='member') openJoin(); else if(x==='story') openStories(); else openReport(); });
     return;
   }
   if(HOME.view==='games'){
@@ -5625,8 +5686,8 @@ function homeRender(){
   L.innerHTML=`<div class="sr-head"><button type="button" class="btn soft sr-back">← 교재</button><h2 class="lobby-title"><span>${S.n}권 ${S.t} <small>${S.en}</small></span></h2></div>
    <div class="sr-units"><section class="sr-lv"><h4>추천 ${S.age} · 탐험 ${done} / ${S.units.length}편</h4><div class="sr-ugrid">${S.units.map((u,k)=>{
        if(isSoon(u)){ const [,t,en]=u.split(':'); return `<button type="button" class="sr-unit soon" data-soon="${t}" style="--sc:${S.c}"><span class="sr-ic">${k+1}</span><b>${t}</b><small>${en}</small><span class="sr-st">곧 열려요</span></button>`; }
-       const m=unitMeta(u), st=unitStars(m), mx=unitMax(m), p0=!m.park&&m.region&&m.region.park.list[0];
-       return `<button type="button" class="sr-unit" data-u="${u}" style="--sc:${S.c}">${m.park?(ICON[m.park]||''):p0?`<img class="sr-uimg" alt="" src="${picURL(p0.pic)}">`:`<span class="sr-ic">${k+1}</span>`}<b>${k+1}. ${m.title}</b><small>${m.en}</small><span class="sr-st">${mx?`★ ${st}/${mx}`:''}</span></button>`; }).join('')}</div></section>
+       const m=unitMeta(u), st=unitStars(m), mx=unitMax(m), p0=!m.park&&m.region&&m.region.park.list[0], lk=unitLocked(u);
+       return `<button type="button" class="sr-unit${lk?' locked':''}" data-u="${u}" style="--sc:${S.c}">${m.park?(ICON[m.park]||''):p0?`<img class="sr-uimg" alt="" src="${picURL(p0.pic)}">`:`<span class="sr-ic">${k+1}</span>`}<b>${k+1}. ${m.title}</b><small>${m.en}</small><span class="sr-st">${lk?'회원 전용':mx?`★ ${st}/${mx}`:''}</span></button>`; }).join('')}</div></section>
     ${S.books.length?`<section class="sr-lv"><h4>그림책</h4><div class="sr-ugrid">${S.books.map(i=>`<button type="button" class="sr-unit sr-bk" data-b="${i}" style="--sc:${S.c}">${ICON.story||''}<b>${STORIES[i].t}</b><small>${STORIES[i].en}</small></button>`).join('')}</div></section>`:''}</div>`;
   L.querySelector('.sr-back').onclick=()=>{ HOME.view='series'; homeRender(); };
   L.querySelectorAll('.sr-unit[data-u]').forEach(b=>b.onclick=()=>openUnit(b.dataset.u));
@@ -5634,6 +5695,7 @@ function homeRender(){
   L.querySelectorAll('.sr-bk').forEach(b=>b.onclick=()=>{ $('storyPanel').hidden=false; openBook(+b.dataset.b); });
 }
 function openUnit(u){
+  if(unitLocked(u)) return openJoin(true);
   const m=unitMeta(u), info=UNIT_INFO[u]||UNIT_INFO[u.replace(/\d+$/,'')]||(R=>R&&[R.pat||R.words[0][4],R.tip||''])(LIFE_DATA.find(r=>r.id===u))||['',''], n=m.region?m.region.stages.length:0, go=m.park||(LIFE_PARK[u]&&u);
   $('unTitle').textContent=m.title; $('unEn').textContent=m.en;
   $('unBody').innerHTML=`<div class="un-go">${go?`<button type="button" class="btn primary un-big" id="unExplore">${go==='world'?'세계 여행 떠나기':'3D 탐험 시작'}</button>`:''}${n?`<button type="button" class="btn ${go?'soft':'primary'} un-big" id="unCourse">단계 학습 ${n}단계</button>`:''}</div>
@@ -6071,6 +6133,12 @@ window.__appReady=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ if
   <div class="name-card ab-card" role="dialog" aria-labelledby="abTitle">
     <div class="dex-head"><h3 id="abTitle">딱알 영어 탐험 소개</h3><button type="button" class="btn soft" id="abClose">닫기</button></div>
     <div id="abBody"></div>
+  </div>
+</div>
+<div id="joinPanel" hidden>
+  <div class="name-card jn-card" role="dialog" aria-labelledby="jnTitle">
+    <div class="dex-head"><h3 id="jnTitle">부모님 클럽</h3><button type="button" class="btn soft" id="jnClose">닫기</button></div>
+    <div id="jnBody"></div>
   </div>
 </div>
 <div id="boardPanel" hidden>

@@ -416,9 +416,21 @@ body[data-mode="run"] #fact{display:none}
 #splash .sp-tip b{color:#e2574c; font-weight:400}
 #splash .sp-err{display:none; font-size:15px; max-width:420px} #splash.err .sp-err{display:block} #splash.err .sp-bar{display:none}
 #splash .sp-err button{margin-top:10px; font:inherit; font-family:'Jua',sans-serif; font-size:18px; border:none; border-radius:999px; padding:10px 22px; background:#ff8a4c; color:#fff}
-body:not([data-park="lobby"]) #boardBtn{display:none}
+body:not([data-park="lobby"]) #boardBtn,body:not([data-park="lobby"]) #aboutBtn{display:none}
 #boardPanel{position:fixed; inset:0; z-index:13; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
 #boardPanel[hidden]{display:none}
+#aboutPanel{position:fixed; inset:0; z-index:14; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+#aboutPanel[hidden]{display:none}
+.ab-card{max-width:720px; max-height:calc(100% - 8px); overflow:auto}
+.ab-card h5{margin:12px 0 4px; font-family:var(--f-display); font-weight:400; font-size:18px}
+.ab-lead{font-size:16px; line-height:1.55; margin:4px 0 0}
+.ab-why{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:8px}
+.ab-why div{background:#fff7e0; border-radius:14px; padding:10px; font-size:14px; line-height:1.4} .ab-why b{display:block; font-family:var(--f-display); font-weight:400; font-size:16px; margin-bottom:2px}
+.ab-tbl{width:100%; border-collapse:collapse; font-size:14px} .ab-tbl td,.ab-tbl th{padding:5px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top} .ab-tbl th{font-weight:700; white-space:nowrap}
+.ab-note{font-size:14px; line-height:1.5; background:#eef6ff; border-radius:12px; padding:8px 12px; margin:0}
+.ab-go{display:flex; gap:10px; margin-top:14px} .ab-go .btn{position:static; transform:none; width:auto; height:50px; padding:0 22px; flex:1; font-family:var(--f-display); font-size:19px; border-radius:999px}
+.ab-go .primary{background:var(--accent); color:#fff; border:none}
+@media (orientation:portrait){ .ab-why{grid-template-columns:1fr} }
 .board-card{max-width:720px; max-height:calc(100% - 8px); overflow:auto}
 .bd-msg{text-align:center; padding:18px 6px; color:var(--muted); line-height:1.6}
 .bd-msg b{color:var(--ink); font-size:20px}
@@ -690,6 +702,7 @@ if(!window.__shell)(function(){ var t0=Date.now(), tips=['<b>Hi!</b> 나는 알�
     </button>
     <button class="btn" id="quizBtn" type="button" aria-label="영어 퀴즈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.4"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span class="lbl">퀴즈</span></button>
     <button class="btn" id="dexBtn" type="button" aria-label="찾은 친구 도감"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5.5h6.5A2.5 2.5 0 0 1 12 8v12a2 2 0 0 0-2-2H3zM21 5.5h-6.5A2.5 2.5 0 0 0 12 8v12a2 2 0 0 1 2-2h7z"/></svg><span class="lbl">도감</span></button>
+    <button class="btn" id="aboutBtn" type="button" aria-label="앱 소개"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r=".7" fill="currentColor"/></svg><span class="lbl">소개</span></button>
     <button class="btn" id="boardBtn" type="button" aria-label="부모님 게시판"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span class="lbl">게시판</span></button>
     <button class="btn" id="nameBtn" type="button" aria-label="부모님 설정">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15.5 14.6c3 .1 5.5 2.2 5.5 5.4"/></svg>
@@ -5568,6 +5581,26 @@ function unitMeta(u){
 const unitStars=m=>m.region?m.region.stages.reduce((a,s)=>a+(LOG.st[s.id]||0),0):0;
 const unitMax=m=>m.region?m.region.stages.length*3:0;
 const seriesCover=S=>`<svg viewBox="0 0 120 150" class="sr-cover" aria-hidden="true"><rect x="10" y="6" width="104" height="138" rx="10" fill="${S.c}"/><rect x="10" y="6" width="14" height="138" rx="6" fill="rgba(0,0,0,.12)"/><rect x="34" y="20" width="68" height="26" rx="13" fill="#fff" opacity=".92"/><text x="68" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#33293d">${S.n}권</text><circle cx="68" cy="98" r="30" fill="#fff" opacity=".55"/></svg>`;
+/* ---------- 앱 소개: 처음 켤 때 한 번 + 위쪽 [소개] 버튼 ---------- */
+const COMMUNITY={url:'', name:'알콩이 부모님 커뮤니티'};   // 대표님 사이트 주소가 정해지면 url에 넣어요
+function openAbout(){
+  const rows=SERIES.map(S=>`<tr><th>${S.n}권</th><td>${S.t}</td><td>${S.age}</td></tr>`).join('');
+  $('abBody').innerHTML=`<p class="ab-lead"><b>영어를 외우게 하지 않아요.</b> 알콩이와 3D 섬을 걸어 다니며 단어를 직접 만나고, 듣고, 따라 말해요. 아이가 놀이로 느끼는 동안 영어가 귀에 쌓이도록 만들었어요.</p>
+    <div class="ab-why"><div><b>찾으며 배워요</b>섬마다 단어 8~10개를 직접 찾아가요</div><div><b>듣고 따라 말해요</b>예문을 듣고 따라 하면 칭찬해 줘요</div><div><b>날마다 복습해요</b>잊을 때쯤 단어를 다시 꺼내 줘요</div></div>
+    <h5>권장 연령 · 2~7살</h5><table class="ab-tbl">${rows}</table>
+    <h5>이렇게 써 주세요</h5><p class="ab-note">하루 10~15분이면 충분해요. 2~3살은 꼭 부모님과 함께 보며 따라 말해 주세요. 소리를 켜고 써요.</p>
+    <h5>소리 안내</h5><p class="ab-note">영어 소리는 기기에 들어 있는 기계 음성으로 나와요. 기기마다 목소리와 발음이 조금 다를 수 있어요. 파닉스(글자 소리)는 기계 음성이 소리로 읽도록 철자를 맞춰 두었어요. 안드로이드는 설정에서 기본 음성을 <b>Google 음성</b>, 언어를 <b>영어(미국)</b>로 두면 가장 정확해요.</p>
+    <h5>권장 사양</h5><table class="ab-tbl"><tr><th></th><th>최소</th><th>권장</th></tr>
+      <tr><th>안드로이드</th><td>Android 9 · 램 3GB</td><td>Android 11 이상 · 램 4GB 이상</td></tr>
+      <tr><th>아이폰·아이패드</th><td>iPhone 8 · iPad 6세대 · iOS 15</td><td>iPhone 11 · iPad 8세대 이상</td></tr>
+      <tr><th>PC</th><td>램 4GB · 크롬·엣지</td><td>램 8GB</td></tr>
+      <tr><th>화면</th><td>6인치 가로</td><td>10인치 태블릿</td></tr></table>
+    <h5>${COMMUNITY.name}</h5><p class="ab-note">${COMMUNITY.url?'아이 영어 이야기를 나누고, 새 교재 소식을 가장 먼저 받아 보세요.':'커뮤니티를 준비하고 있어요. 곧 열려요!'}</p>
+    <div class="ab-go">${COMMUNITY.url?`<a class="btn soft" href="${COMMUNITY.url}" target="_blank" rel="noopener">커뮤니티 가입하기</a>`:''}<button type="button" class="btn primary" id="abStart">탐험 시작!</button></div>`;
+  $('abStart').onclick=$('abClose').onclick=()=>{ $('aboutPanel').hidden=true; };   // 패널 HTML이 스크립트 뒤에 있어서 열 때 연결
+  $('aboutPanel').hidden=false;
+}
+$('aboutBtn').onclick=openAbout;
 function homeRender(){
   const L=$('lobbyIn'); const mascot=document.querySelector('.lobby-mascot');
   const alk=mascot?mascot.outerHTML.replace('lobby-mascot','sr-alk').replace(/lb(bgG|bodyG|shellG)/g,'sr$1'):'';
@@ -6027,12 +6060,19 @@ document.querySelectorAll('.hall').forEach(b=>b.addEventListener('click',()=>{
   enterPark(b.dataset.park); if(b.dataset.go) setMode(b.dataset.go,false);
 }));
 $('homeBtn').onclick=()=>openLobby(true);
+try{ if(!localStorage.getItem('aboutSeen')){ localStorage.setItem('aboutSeen','1'); setTimeout(openAbout,600); } }catch(e){}
 setMode('explore',false);
 openLobby(false);
 requestAnimationFrame(frame);
 window.__appReady=true; requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(window.__splashDone) window.__splashDone(); }));
 })();
 </script>
+<div id="aboutPanel" hidden>
+  <div class="name-card ab-card" role="dialog" aria-labelledby="abTitle">
+    <div class="dex-head"><h3 id="abTitle">딱알 영어 탐험 소개</h3><button type="button" class="btn soft" id="abClose">닫기</button></div>
+    <div id="abBody"></div>
+  </div>
+</div>
 <div id="boardPanel" hidden>
   <div class="name-card board-card" role="dialog" aria-labelledby="bdTitle">
     <div class="dex-head"><h3 id="bdTitle">부모님 게시판</h3><button type="button" class="btn soft" id="bdClose">닫기</button></div>

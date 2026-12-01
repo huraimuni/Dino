@@ -565,6 +565,10 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 .sr-ic{width:52px; height:52px; border-radius:16px; background:var(--sc); display:grid; place-items:center; font-family:'Jua',var(--f-display); font-size:30px; color:#fff; text-shadow:0 2px 0 rgba(0,0,0,.15)}
 .sr-unit b{font-family:'Jua',var(--f-display); font-weight:400; font-size:16px; word-break:keep-all; text-align:center} .sr-unit small{font-size:11.5px; color:#7a6f86}
 .sr-st{font-size:12px; color:#c98a00; min-height:14px}
+.sr-row{grid-auto-rows:minmax(0,1fr)} .sr-book{width:min(84px,11vh)} .sr-card{padding:6px 6px 8px}
+@media (max-height:560px){ .sr-d{display:none} }
+.sr-uimg{width:52px; height:52px; object-fit:contain}
+.sr-unit.soon{opacity:.55; box-shadow:0 5px 0 rgba(40,30,60,.08)} .sr-unit.soon .sr-st{color:#8a7f96} .sr-unit.wiggle{animation:wiggle .5s}
 .sr-games{grid-template-columns:repeat(4,minmax(0,1fr))!important; flex:none; height:min(260px,60vh)}
 #unitPanel{position:fixed; inset:0; z-index:13; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:12px}
 #unitPanel[hidden]{display:none}
@@ -578,7 +582,7 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 .un-tip{font-size:14px!important; background:#fff7e0; border-radius:12px; padding:8px 12px; color:#5a4a2a!important}
 .cs-node b{font-size:15px!important}
 @media (orientation:portrait){ .sr-row{grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr)} .sr-book{width:min(80px,10vh)} .sr-games{grid-template-columns:repeat(2,minmax(0,1fr))!important; height:auto} }
-@media (orientation:landscape) and (max-height:520px){ .sr-book{width:min(70px,17vh)} .sr-card{padding:6px} .sr-x{font-size:15px; padding:4px 12px 4px 6px} .sr-x svg{width:28px; height:28px} .sr-unit svg,.sr-ic{width:40px; height:40px} .sr-ic{font-size:24px} }
+@media (orientation:landscape) and (max-height:520px){ .sr-book{width:min(44px,9vh)} .sr-card{padding:6px} .sr-x{font-size:15px; padding:4px 12px 4px 6px} .sr-x svg{width:28px; height:28px} .sr-unit svg,.sr-ic{width:40px; height:40px} .sr-ic{font-size:24px} }
 .sb-scene .sb-img{width:min(190px,30vh); height:min(190px,30vh)} .sb-cover .sb-img{width:76px; height:76px}
 @media (orientation:landscape) and (max-height:520px){ .sb-scene .sb-img{width:min(110px,22vh); height:min(110px,22vh)} .sb-cover .sb-img{width:56px; height:56px} }
 @media (orientation:portrait){ .sb-cover .sb-img{width:58px; height:58px} }
@@ -4382,6 +4386,128 @@ const LIFE_DATA=[
   ['gloves','장갑','글러브즈',{e:'🧤'},'Put on your gloves!','장갑을 껴요!','풋 온 유어 글러브즈!','🧤','Where are the gloves?'],
   ['scarf','목도리','스카프',{e:'🧣'},'Wear your scarf!','목도리를 해요!','웨어 유어 스카프!','🧣']]}
 ];
+/* ---------- 새 탐험 편 (교재 10권 기획: docs/교재10권_기획.md) · 그림 = 이모지 / '@이름'(앱 속 3D 동물) ---------- */
+const WQ='Which one is "{w}"?';
+LIFE_DATA.push(
+ {id:'fruit',title:'과일 바구니',en:'Fruit Basket',q:'Where is the {w}?',tip:'간식 시간에 과일을 들고 영어로 이름을 말해 보세요!',words:[
+  ['apple','사과','애플','🍎','I like apples.','사과를 좋아해요.','아이 라이크 애플즈.','🍎'],
+  ['banana','바나나','버내너','🍌','The banana is yellow.','바나나는 노란색이에요.','더 버내너 이즈 옐로우.','🍌'],
+  ['strawberry','딸기','스트로베리','🍓','The strawberry is red.','딸기는 빨간색이에요.','더 스트로베리 이즈 레드.','🍓'],
+  ['grapes','포도','그레이프스','🍇','I like grapes.','포도를 좋아해요.','아이 라이크 그레이프스.','🍇','Where are the {w}?'],
+  ['watermelon','수박','워터멜런','🍉','The watermelon is big.','수박은 커요.','더 워터멜런 이즈 빅.','🍉'],
+  ['orange','오렌지','오린지','🍊','The orange is round.','오렌지는 동그래요.','디 오린지 이즈 라운드.','🍊'],
+  ['peach','복숭아','피치','🍑','The peach is soft.','복숭아는 말랑해요.','더 피치 이즈 소프트.','🍑'],
+  ['lemon','레몬','레먼','🍋','The lemon is sour.','레몬은 셔요.','더 레먼 이즈 사워.','🍋'],
+  ['cherry','체리','체리','🍒','Two red cherries!','빨간 체리 두 개!','투 레드 체리즈!','🍒'],
+  ['pear','배','페어','🍐','The pear is sweet.','배는 달아요.','더 페어 이즈 스윗.','🍐']]},
+ {id:'review1',title:'첫 단어 대잔치',en:'First Words Party',q:'Where is the {w}?',tip:'1권에서 배운 단어를 다시 만나요. 아이가 먼저 말하게 기다려 주세요!',words:[
+  ['ball','공','볼','⚽','Kick the ball!','공을 차요!','킥 더 볼!','⚽'],
+  ['cat','고양이','캣','🐱','The cat says meow.','고양이는 야옹 해요.','더 캣 세즈 미야우.','🐱'],
+  ['dog','개','독','🐶','The dog says woof.','개는 멍멍 해요.','더 독 세즈 우프.','🐶'],
+  ['red','빨간색','레드',{c:'#e53935'},'The apple is red.','사과는 빨간색이에요.','디 애플 이즈 레드.','🍎',WQ],
+  ['two','둘','투',{n:2,e:'🍌'},'I see two bananas.','바나나가 두 개 있어요.','아이 씨 투 버내너즈.',{n:2,e:'🍌'},WQ],
+  ['mom','엄마','맘','👩','I love you, Mom!','엄마 사랑해요!','아이 러브 유, 맘!','👩','Who is {w}?'],
+  ['hello','안녕','헬로우','👋','Hello, Alkong!','안녕, 알콩아!','헬로우, 알콩!','👋',WQ],
+  ['happy','행복해요','해피','😀',"I'm happy!",'나는 행복해요!','아임 해피!','😀',WQ],
+  ['nose','코','노우즈','👃','Touch your nose!','코를 만져요!','터치 유어 노우즈!','👃','Where is your {w}?'],
+  ['star','별','스타','⭐','Twinkle, twinkle, little star.','반짝반짝 작은 별.','트윙클 트윙클 리틀 스타.','⭐']]},
+ {id:'morning',title:'아침 기상',en:'Good Morning',q:'Where is the {w}?',tip:'아침마다 "Good morning!" 하고 먼저 인사해 주세요.',words:[
+  ['wake up','일어나요','웨이크 업','🌅','Wake up, sleepyhead!','일어나, 잠꾸러기야!','웨이크 업, 슬리피헤드!','🌅',WQ],
+  ['good morning','좋은 아침','굿 모닝','☀️','Good morning, Dad!','아빠, 좋은 아침이에요!','굿 모닝, 대드!','☀️',WQ],
+  ['stretch','기지개','스트레치','🙆','Stretch your arms up high!','팔을 높이 쭉 펴요!','스트레치 유어 암즈 업 하이!','🙆',WQ],
+  ['bed','침대','베드','🛏️','Make your bed.','이불을 개요.','메이크 유어 베드.','🛏️'],
+  ['window','창문','윈도우','🪟','Open the window.','창문을 열어요.','오픈 더 윈도우.','🪟'],
+  ['breakfast','아침밥','브렉퍼스트','🍳','Eat your breakfast.','아침밥을 먹어요.','잇 유어 브렉퍼스트.','🍳'],
+  ['milk','우유','밀크','🥛','Drink your milk.','우유를 마셔요.','드링크 유어 밀크.','🥛'],
+  ['clock','시계','클락','⏰','Look at the clock!','시계를 봐요!','룩 앳 더 클락!','⏰'],
+  ['backpack','가방','백팩','🎒','Get your backpack.','가방을 챙겨요.','겟 유어 백팩.','🎒']]},
+ {id:'wash',title:'씻기 나라',en:'Wash Up',q:'Where is the {w}?',tip:'손 씻을 때 "Wash, wash, wash your hands!" 노래처럼 불러 주세요.',words:[
+  ['soap','비누','소우프','🧼','Wash with soap.','비누로 씻어요.','워시 위드 소우프.','🧼'],
+  ['water','물','워터','💧','Turn on the water.','물을 틀어요.','턴 온 더 워터.','💧'],
+  ['hands','손','핸즈','👏','Wash your hands.','손을 씻어요.','워시 유어 핸즈.','👏','Where are your {w}?'],
+  ['face','얼굴','페이스','😊','Wash your face.','얼굴을 씻어요.','워시 유어 페이스.','😊','Where is your {w}?'],
+  ['toothbrush','칫솔','투스브러시','🪥','Brush your teeth.','이를 닦아요.','브러시 유어 티스.','🪥'],
+  ['teeth','이','티스','🦷','Show me your teeth!','이를 보여 줘요!','쇼우 미 유어 티스!','🦷','Where are your {w}?'],
+  ['mirror','거울','미러','🪞','Look in the mirror.','거울을 봐요.','룩 인 더 미러.','🪞'],
+  ['hair','머리카락','헤어','💇','Comb your hair.','머리를 빗어요.','코움 유어 헤어.','💇','Where is your {w}?'],
+  ['toilet','변기','토일럿','🚽','Flush the toilet.','변기 물을 내려요.','플러시 더 토일럿.','🚽']]},
+ {id:'bath',title:'목욕 시간',en:'Bath Time',q:'Where is the {w}?',tip:'목욕할 때 장난감을 하나씩 영어로 불러 주세요.',words:[
+  ['bath','욕조','배스','🛁','Time for a bath!','목욕할 시간이에요!','타임 포 어 배스!','🛁'],
+  ['rubber duck','고무 오리','러버 덕','@고무 오리','The rubber duck can float.','고무 오리가 둥둥 떠요.','더 러버 덕 캔 플로우트.','@고무 오리'],
+  ['shampoo','샴푸','샴푸','🧴','Shampoo your hair.','머리를 감아요.','샴푸 유어 헤어.','🧴'],
+  ['sponge','스펀지','스펀지','🧽','Squeeze the sponge.','스펀지를 꾹 짜요.','스퀴즈 더 스펀지.','🧽'],
+  ['bubbles','거품','버블즈','🫧','So many bubbles!','거품이 아주 많아요!','소우 매니 버블즈!','🫧','Where are the {w}?'],
+  ['splash','첨벙','스플래시','💦','Splash, splash!','첨벙첨벙!','스플래시, 스플래시!','💦',WQ],
+  ['warm','따뜻해요','웜','♨️','The water is warm.','물이 따뜻해요.','더 워터 이즈 웜.','♨️',WQ],
+  ['toy boat','장난감 배','토이 보우트','⛵','My toy boat is in the bath.','장난감 배가 욕조에 있어요.','마이 토이 보우트 이즈 인 더 배스.','⛵'],
+  ['clean','깨끗해요','클린','✨',"I'm clean!",'깨끗해졌어요!','아임 클린!','✨',WQ]]},
+ {id:'night',title:'잘 자요',en:'Good Night',q:'Where is the {w}?',tip:'잠들기 전에 "Good night!" 하고 꼭 안아 주세요.',words:[
+  ['pajamas','잠옷','퍼자마즈','👚','Put on your pajamas.','잠옷을 입어요.','풋 온 유어 퍼자마즈.','👚','Where are the {w}?'],
+  ['pillow','베개','필로우','🛌','My pillow is soft.','베개가 푹신해요.','마이 필로우 이즈 소프트.','🛌'],
+  ['teddy bear','곰 인형','테디 베어','@곰 인형','Hug your teddy bear.','곰 인형을 안아요.','허그 유어 테디 베어.','@곰 인형'],
+  ['book','책','북','📖','Read me a story.','이야기를 읽어 주세요.','리드 미 어 스토리.','📖'],
+  ['light','불','라이트','💡','Turn off the light.','불을 꺼요.','턴 오프 더 라이트.','💡'],
+  ['moon','달님','문','🌙','Good night, moon.','달님, 잘 자요.','굿 나잇, 문.','🌙'],
+  ['owl','부엉이','아울','🦉','The owl says hoot.','부엉이는 부엉부엉 해요.','디 아울 세즈 후트.','🦉'],
+  ['sleepy','졸려요','슬리피','😴',"I'm sleepy.",'졸려요.','아임 슬리피.','😴',WQ],
+  ['good night','잘 자요','굿 나잇','💤','Good night, Mom!','엄마, 안녕히 주무세요!','굿 나잇, 맘!','💤',WQ]]},
+ {id:'forest',title:'숲속 친구들',en:'Forest Friends',q:'Where is the {w}?',tip:'산책할 때 나무와 동물을 영어로 찾아보세요.',words:[
+  ['bear','곰','베어','@곰','The bear is big.','곰은 커요.','더 베어 이즈 빅.','@곰'],
+  ['panda','판다','팬더','@판다','The panda eats bamboo.','판다는 대나무를 먹어요.','더 팬더 잇츠 뱀부.','@판다'],
+  ['squirrel','다람쥐','스쿼럴','🐿️','The squirrel has a nut.','다람쥐가 도토리를 가졌어요.','더 스쿼럴 해즈 어 넛.','🐿️'],
+  ['fox','여우','팍스','🦊','The fox is orange.','여우는 주황색이에요.','더 팍스 이즈 오린지.','🦊'],
+  ['deer','사슴','디어','🦌','The deer runs fast.','사슴은 빨리 달려요.','더 디어 런즈 패스트.','🦌'],
+  ['hedgehog','고슴도치','헤지호그','🦔','The hedgehog is spiky.','고슴도치는 뾰족뾰족해요.','더 헤지호그 이즈 스파이키.','🦔'],
+  ['rabbit','토끼','래빗','@토끼','The rabbit hops.','토끼가 깡충 뛰어요.','더 래빗 합스.','@토끼'],
+  ['wolf','늑대','울프','🐺','The wolf howls.','늑대가 아우우 울어요.','더 울프 하울즈.','🐺'],
+  ['mushroom','버섯','머시룸','🍄','A red mushroom!','빨간 버섯이에요!','어 레드 머시룸!','🍄'],
+  ['tree','나무','트리','🌳','The tree is tall.','나무는 키가 커요.','더 트리 이즈 톨.','🌳']]},
+ {id:'birds',title:'새들의 섬',en:'Bird Island',q:'Where is the {w}?',tip:'새 소리를 흉내 내며 "The bird says tweet!" 해 보세요.',words:[
+  ['bird','새','버드','🐦','The bird can fly.','새는 날 수 있어요.','더 버드 캔 플라이.','🐦'],
+  ['owl','부엉이','아울','🦉','The owl is awake at night.','부엉이는 밤에 깨어 있어요.','디 아울 이즈 어웨이크 앳 나잇.','🦉'],
+  ['parrot','앵무새','패럿','🦜','The parrot can talk.','앵무새는 말을 할 수 있어요.','더 패럿 캔 토크.','🦜'],
+  ['duck','오리','덕','@오리','The duck says quack.','오리는 꽥꽥 해요.','더 덕 세즈 퀙.','@오리'],
+  ['chick','병아리','칙','@병아리','The chick is yellow.','병아리는 노란색이에요.','더 칙 이즈 옐로우.','@병아리'],
+  ['eagle','독수리','이글','🦅','The eagle flies high.','독수리는 높이 날아요.','디 이글 플라이즈 하이.','🦅'],
+  ['swan','백조','스완','🦢','The swan is white.','백조는 하얀색이에요.','더 스완 이즈 와이트.','🦢'],
+  ['flamingo','플라밍고','플러밍고우','🦩','The flamingo is pink.','플라밍고는 분홍색이에요.','더 플러밍고우 이즈 핑크.','🦩'],
+  ['egg','알','에그','🥚','A baby bird is in the egg.','알 속에 아기 새가 있어요.','어 베이비 버드 이즈 인 디 에그.','🥚'],
+  ['nest','둥지','네스트','🪺','The eggs are in the nest.','둥지에 알이 있어요.','디 에그즈 아 인 더 네스트.','🪺']]},
+ {id:'ice',title:'얼음 나라',en:'Ice Land',q:'Where is the {w}?',tip:'추운 날 "It is cold! Brr!" 하고 몸을 떨며 말해 보세요.',words:[
+  ['penguin','펭귄','펭귄','@펭귄','The penguin can swim.','펭귄은 헤엄칠 수 있어요.','더 펭귄 캔 스윔.','@펭귄'],
+  ['polar bear','북극곰','폴러 베어','🐻‍❄️','The polar bear is white.','북극곰은 하얀색이에요.','더 폴러 베어 이즈 와이트.','🐻‍❄️'],
+  ['seal','물범','씰','@물범','The seal claps.','물범이 박수를 쳐요.','더 씰 클랩스.','@물범'],
+  ['whale','고래','웨일','@고래','The whale is huge.','고래는 아주 커요.','더 웨일 이즈 휴즈.','@고래'],
+  ['ice','얼음','아이스','🧊','The ice is cold.','얼음은 차가워요.','디 아이스 이즈 코울드.','🧊'],
+  ['snowman','눈사람','스노우맨','⛄',"Let's make a snowman!",'눈사람을 만들자!','렛츠 메이크 어 스노우맨!','⛄'],
+  ['sled','썰매','슬레드','🛷','Ride the sled!','썰매를 타요!','라이드 더 슬레드!','🛷'],
+  ['gloves','장갑','글러브즈','🧤','Put on your gloves.','장갑을 껴요.','풋 온 유어 글러브즈.','🧤','Where are the {w}?'],
+  ['cold','추워요','코울드','🥶',"Brr! It's cold!",'부르르! 추워요!','브르르! 잇츠 코울드!','🥶',WQ]]},
+ {id:'jungle',title:'정글',en:'Jungle',q:'Where is the {w}?',tip:'동물 흉내를 내며 영어 이름을 말하면 더 잘 기억해요.',words:[
+  ['monkey','원숭이','멍키','@원숭이','The monkey likes bananas.','원숭이는 바나나를 좋아해요.','더 멍키 라익스 버내너즈.','@원숭이'],
+  ['gorilla','고릴라','거릴라','@고릴라','The gorilla is strong.','고릴라는 힘이 세요.','더 거릴라 이즈 스트롱.','@고릴라'],
+  ['tiger','호랑이','타이거','🐯','The tiger has stripes.','호랑이는 줄무늬가 있어요.','더 타이거 해즈 스트라입스.','🐯'],
+  ['snake','뱀','스네이크','🐍','The snake is long.','뱀은 길어요.','더 스네이크 이즈 롱.','🐍'],
+  ['frog','개구리','프록','🐸','The frog jumps.','개구리가 폴짝 뛰어요.','더 프록 점스.','🐸'],
+  ['crocodile','악어','크라커다일','@악어','The crocodile has big teeth.','악어는 이빨이 커요.','더 크라커다일 해즈 빅 티스.','@악어'],
+  ['elephant','코끼리','엘러펀트','@코끼리','The elephant has a long trunk.','코끼리는 코가 길어요.','디 엘러펀트 해즈 어 롱 트렁크.','@코끼리'],
+  ['sloth','나무늘보','슬로스','🦥','The sloth is slow.','나무늘보는 느려요.','더 슬로스 이즈 슬로우.','🦥'],
+  ['butterfly','나비','버터플라이','@나비','The butterfly is pretty.','나비는 예뻐요.','더 버터플라이 이즈 프리티.','@나비'],
+  ['leopard','표범','레퍼드','@표범','The leopard has spots.','표범은 점무늬가 있어요.','더 레퍼드 해즈 스팟츠.','@표범']]},
+ {id:'pet',title:'반려동물 가게',en:'Pet Shop',q:'Where is the {w}?',tip:'인형을 반려동물처럼 돌보며 "Good boy!" "Good girl!" 해 보세요.',words:[
+  ['puppy','강아지','퍼피','@강아지','The puppy wags its tail.','강아지가 꼬리를 흔들어요.','더 퍼피 왝스 잇츠 테일.','@강아지'],
+  ['kitten','아기 고양이','키튼','@고양이','The kitten says meow.','아기 고양이가 야옹 해요.','더 키튼 세즈 미야우.','@고양이'],
+  ['hamster','햄스터','햄스터','🐹','The hamster is tiny.','햄스터는 아주 작아요.','더 햄스터 이즈 타이니.','🐹'],
+  ['goldfish','금붕어','골드피시','🐠','The goldfish swims.','금붕어가 헤엄쳐요.','더 골드피시 스윔즈.','🐠'],
+  ['turtle','거북이','터틀','@거북이','The turtle is slow.','거북이는 느려요.','더 터틀 이즈 슬로우.','@거북이'],
+  ['bunny','아기 토끼','버니','@토끼','The bunny eats carrots.','아기 토끼는 당근을 먹어요.','더 버니 잇츠 캐럿츠.','@토끼'],
+  ['lizard','도마뱀','리저드','🦎','The lizard is green.','도마뱀은 초록색이에요.','더 리저드 이즈 그린.','🦎'],
+  ['bone','뼈다귀','보운','🦴','The puppy wants a bone.','강아지가 뼈다귀를 원해요.','더 퍼피 원츠 어 보운.','🦴'],
+  ['paw','발','퍼','🐾','Give me your paw!','손 줘!','기브 미 유어 퍼!','🐾']]}
+);
+/* ABC 알파벳 길을 다섯 섬으로 나눠요 (원래 길은 5권 10편 'ABC 대모험'으로 그대로 둬요) */
+{ const A=LIFE_DATA.find(r=>r.id==='abc'); [[0,5],[5,10],[10,15],[15,20],[20,26]].forEach(([a,b],i)=>{ const L=A.words.slice(a,b), t=`${L[0][0]}~${L[L.length-1][0]}`;
+  LIFE_DATA.push(Object.assign({},A,{id:'abc'+(i+1),title:`알파벳 ${t} 섬`,en:`ABC ${t.replace('~','-')}`,words:L})); }); }
 const LIFE=LIFE_DATA.map(R=>{ const list=R.words.map(w=>{ const name=EN[w[1]]&&EN[w[1]]!==w[0]?w[1]+'('+w[0]+')':w[1]; EN[name]=w[0]; PRON[name]=w[2];
     return {name,en:w[0],pr:w[2],pic:w[3],ex:[w[4],w[5],w[6],w[7]],q:w[8],len:1,life:true,region:R}; });
   return {id:R.id,title:R.title,h1:R.title,list,life:true,data:R}; });
@@ -4535,7 +4661,8 @@ const LP=(()=>{
 })();
 /* which model draws each picture: an LP model, or a creature already in the app (@name) */
 const PIC_MODEL={'⚽':'ball','🐱':'@고양이','⭐':'star','🦆':'@오리','🍎':'apple','🐸':'frog','🦖':'@티라노사우루스','🐶':'@강아지','🥚':'egg','🧢':'cap','🪁':'kite','🎈':'balloon','🚗':'@스포츠카','🌙':'moon','❤️':'heart','☀️':'sun','🍌':'banana','🍇':'grapes','👏':'hands','🌈':'rainbow','🪑':'chair','👟':'shoes','🦒':'@기린','🍦':'icecream','🧃':'juice','🦁':'@사자','👃':'nose','🐢':'@거북이','🐳':'@고래','📦':'box','🥕':'carrot','🍕':'pizza','😴':'sleepy','😨':'scared','👋':'wave','🛁':'bath','🌧️':'rain','🧤':'gloves','👩':'mom','🏃':'run','💃':'dance','🛏️':'bed','🚪':'door','🪥':'toothbrush','🐄':'@젖소','🐖':'@돼지','🐻':'@곰 인형','🐟':'@흰동가리','🐷':'@돼지','⛄':'snowman','🍓':'strawberry','🍉':'watermelon','🥛':'milk','🍞':'bread','🍪':'cookie','👀':'eyes','👄':'mouth','👂':'ear','🦶':'foot','🦷':'tooth','💇':'hair','😀':'happy','😢':'sad','😠':'angry','😲':'surprised','😋':'hungry','😜':'silly','🌅':'sunrise','🎁':'gift','🥺':'please','🍽️':'pan','🧼':'soap','☁️':'cloud','📖':'book','👶':'baby','🪟':'window','📺':'tv','📚':'books','🧸':'@곰 인형','💡':'light','⏰':'clock','🥤':'cup','🥄':'spoon','🍴':'fork','🥣':'bowl','💧':'water','🍚':'rice','🍲':'soup','🏖️':'sand','🚲':'bike','🛴':'scooter','🌳':'tree','🌼':'flowerY','🐘':'@코끼리','🐭':'mouse','🔥':'fire','🧊':'ice','🚀':'@로켓','🐧':'@펭귄','🚶':'walk','🧍':'stand','🏊':'swim','🐑':'@양','🐴':'@말','🐦':'bird','👕':'shirt','👖':'pants','👗':'dress','🧦':'socks','🧥':'coat','🧣':'scarf','🚜':'@트랙터','🐒':'@원숭이','🐙':'@문어','👸':'queen','🐰':'@토끼','☂️':'umbrella','🎻':'violin','🪀':'yoyo','🦓':'@얼룩말','🎩':'tophat','🌸':'flowerP','🍬':'candy','☔':'umbrella','❄️':'snow','🌬️':'wind','🥵':'hot','🍧':'shavedice','🥶':'cold','🍳':'pan','👨':'dad','🍼':'bottle','👵':'grandma','🧶':'yarn','👴':'grandpa','🎣':'fishing','👦':'brother','👧':'sister','🏠':'house','💌':'letter','🧗':'climb','⛰️':'mountain','❓':'question','💤':'zzz','🐥':'@병아리','🎉':'party','💚':'greenheart'};
-const ALL_THINGS=()=>[...DINOS,...SAFARI,...CARS,...PLANES,...TOYS,...SEA,...FARM,...SPACE,...BUGS];
+const ALL_THINGS=()=>[...DINOS,...SAFARI,...CARS,...PLANES,...TOYS,...SEA,...FARM,...SPACE,...BUGS,...ANIMALS];
+const picModel=e=>e?(e[0]==='@'||LP[e]?e:PIC_MODEL[e]):null;
 const modelCan={};
 function modelCanvas(key){
   if(modelCan[key]) return modelCan[key];
@@ -4557,7 +4684,7 @@ function picURL(p){
   const grid=(n,draw)=>{ const cols=n<=3?n:n<=4?2:n<=6?3:n<=9?3:4, rows=Math.ceil(n/cols), cell=Math.min(200/cols,200/rows);
     for(let i=0;i<n;i++){ const r=Math.floor(i/cols), k=i%cols, inRow=Math.min(cols,n-r*cols); draw(110+(k-(inRow-1)/2)*cell,110+(r-(rows-1)/2)*cell,cell); } };
   if(typeof p==='string') p={e:p};
-  const MK=p.e&&PIC_MODEL[p.e], MC=MK?modelCanvas(MK):null;
+  const MK=picModel(p.e), MC=MK?modelCanvas(MK):null;
   if(MC&&!p.n&&!p.pos){ x.drawImage(MC,0,0); return picCache[key]=c.toDataURL('image/png'); }
   if(p.L){ x.fillStyle=p.c; x.textAlign='center'; x.textBaseline='middle'; x.font='bold 120px "Jua","Arial Rounded MT Bold",Arial,sans-serif'; x.fillText(p.L,82,116); x.font='bold 84px "Jua","Arial Rounded MT Bold",Arial,sans-serif'; x.globalAlpha=0.7; x.fillText(p.L.toLowerCase(),162,132); x.globalAlpha=1; return picCache[key]=c.toDataURL('image/png'); }
   if(p.sh){ x.fillStyle=p.c; x.strokeStyle='rgba(0,0,0,.18)'; x.lineWidth=5; x.beginPath();
@@ -4594,11 +4721,15 @@ const LIFE_THEME={abc:['#b9e3a0','round','cone'],color:['#bfe8a8','bigflower','b
   body:['#b4dc96','bush','round'],feel:['#c3e6a6','bigflower','round'],hello:['#b6dc9a','bldg','round'],weather:['#d8ecf6','snow','cone','#bfe2f5'],
   family:['#b9df9c','bldg','round'],home:['#f1dcc4','shelf','balloon','#fde3ee'],kitchen:['#efe0c8','shelf','round','#fdf0dc'],play:['#a9d68c','balloon','round'],
   shape:['#c6e7a8','bigflower','cone'],opp:['#b2db94','round','acacia'],pos:['#e9dcc0','shelf','bush','#f6ecd9'],move:['#addb90','round','bush'],
-  sound:['#94c97a','round','mush','#b9e3c9'],clothes:['#f3dfe8','shelf','balloon','#fde3ee']};
+  sound:['#94c97a','round','mush','#b9e3c9'],clothes:['#f3dfe8','shelf','balloon','#fde3ee'],
+  fruit:['#bfe39b','round','bigflower'],review1:['#c6e7a8','balloon','bigflower'],morning:['#c9e6a8','round','bigflower','#ffe9c7'],wash:['#e3eef2','bush','balloon','#dff1fb'],
+  bath:['#dbeef6','bush','balloon','#e3f4fb'],night:['#56705f','cone','round','#2f3a66'],forest:['#86c46e','cone','mush','#bfe6c4'],birds:['#b4dd98','round','acacia'],
+  ice:['#eef6fb','snow','snow','#cfe8f7'],jungle:['#7cbf5e','palm','round','#bfe6c4'],pet:['#f1e2cf','shelf','balloon','#fde3ee']};
+['abc1','abc2','abc3','abc4','abc5'].forEach(k=>LIFE_THEME[k]=LIFE_THEME.abc);
 const LIFE_PARK={};
 LIFE.forEach((R,i)=>{
   const th=LIFE_THEME[R.id]||['#a9d48f','round','cone'], N=R.list.length, r=N>14?60:N>9?52:46, gz=r-12;
-  const list=R.list.map((w,k)=>{ const key=typeof w.pic==='string'&&PIC_MODEL[w.pic], creature=key&&key[0]==='@', base=creature&&ALL_THINGS().find(q=>q.name===key.slice(1));
+  const list=R.list.map((w,k)=>{ const pe=typeof w.pic==='string'?w.pic:w.pic&&!w.pic.n&&!w.pic.pos?w.pic.e:null, base0=picModel(pe), creature=!!base0&&base0[0]==='@', base=creature&&ALL_THINGS().find(q=>q.name===base0.slice(1)), key=creature&&!base?null:base0;
     const build=key?(creature?base.build:LP[key]):w.pic&&w.pic.c&&!w.pic.e&&!w.pic.n&&!w.pic.L&&!w.pic.sh?()=>lifeBall(w.pic.c):()=>lifeBlock(w.pic,['#ff8a65','#4fc3f7','#81c784','#ffd54f','#ba68c8','#f06292'][k%6]);
     return Object.assign(Object.create(w),{build,len:creature?1.6:key?1.4:1.25,byH:!!key&&!creature,diet:'word',era:R.title,fact:`${w.ex[0]}  ${w.ex[1]}`,
       sizeLabel:`${w.en} [${w.pr}]`,cmp:' ',snd:'squeak',still:!creature}); });
@@ -4705,7 +4836,7 @@ function findStart(st){
   if(!tg.length) tg=shuffle(ex.actors.map(a=>a.d.name)).slice(0,3);
   CS.find={stage:st,tg,met:[]}; ex.target=null; renderMode();
   const th=st.park.thing||'친구';
-  speakSeq([...(engMode!=='ko'?[{t:`Let's find ${tg.length} friends! Follow the orange arrow!`,l:'en'}]:[]),...(engMode!=='en'?[{t:`${th} ${['세','네'][tg.length-3]||tg.length}${['dino','zoo','sea','farm','bug'].includes(st.park.id)?'마리':'개'}를 찾아보자! 주황 화살표를 따라가요!`,l:'ko'}]:[])],1.2);
+  speakSeq([...(engMode!=='ko'?[{t:`Let's find ${tg.length} friends! Follow the orange arrow!`,l:'en'}]:[]),...(engMode!=='en'?[{t:`${th} ${['세','네'][tg.length-3]||tg.length}${['dino','zoo','sea','farm','bug','forest','birds','ice','jungle','pet'].includes(st.park.id)?'마리':'개'}를 찾아보자! 주황 화살표를 따라가요!`,l:'ko'}]:[])],1.2);
 }
 function missionMeet(a){
   const M=CS.find; if(!M||!exPark||exPark.id!==M.stage.park.id||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)) return;
@@ -4810,13 +4941,20 @@ function showPage(){
 }
 /* ---------- 교재 시리즈 첫 화면: series → level → unit ---------- */
 const LV={1:'Level 1 · 2~3살',2:'Level 2 · 4살',3:'Level 3 · 5~6살'};
+/* 교재 10권 × 탐험 10편 (docs/교재10권_기획.md). 'soon:제목:English' = 아직 만드는 중인 편. 모든 권은 처음부터 열려 있어요 */
 const SERIES=[
- {id:'s1',n:1,t:'Hello 알콩이',en:'Hello, Alkong',c:'#ffd24d',d:'인사 · 가족 · 몸 · 기분 · 색깔 · 숫자',units:[[1,'color'],[1,'number'],[1,'body'],[1,'sound'],[2,'hello'],[2,'family'],[2,'feel'],[2,'shape'],[3,'opp'],[3,'move']],books:[1,3,4]},
- {id:'s2',n:2,t:'알콩이 탐험대',en:'Alkong Explorers',c:'#8fd16a',d:'3D 공원을 탐험하며 동물·탈것 영어',units:[[1,'p:farm'],[1,'p:sea'],[1,'p:bug'],[2,'p:zoo'],[2,'p:toy'],[2,'p:car'],[3,'p:plane'],[3,'p:space'],[3,'p:dino'],[3,'p:world']],books:[2,5]},
- {id:'s3',n:3,t:'우리 집 생활 영어',en:'Everyday English',c:'#ff9e7a',d:'음식 · 방 · 놀이터 · 주방 · 옷 · 날씨',units:[[1,'food'],[1,'home'],[1,'play'],[2,'kitchen'],[2,'clothes'],[2,'weather'],[3,'pos']],books:[0]},
- {id:'s4',n:4,t:'ABC 파닉스',en:'ABC Phonics',c:'#7fb8ff',d:'알파벳 이름과 첫소리, 단어 연결',units:[[2,'abc']],books:[]},
- {id:'s5',n:5,t:'문장 만들기',en:'Sentence Builder',c:'#c9a6ff',d:'This is ~ · I like ~ · I can ~ · 복수 -s',units:[],books:[],soon:true}
+ {id:'s1',n:1,t:'Hello 알콩이',en:'Hello, Alkong',c:'#ffd24d',age:'2~3살',d:'첫 단어: 색깔 · 숫자 · 몸 · 가족 · 인사',units:['color','number','body','sound','fruit','p:toy','family','hello','feel','review1'],books:[1,3,4]},
+ {id:'s2',n:2,t:'알콩이의 하루',en:"Alkong's Day",c:'#ffb36b',age:'3살',d:'아침부터 잠들 때까지 생활 영어',units:['morning','wash','clothes','kitchen','food','play','home','bath','weather','night'],books:[0]},
+ {id:'s3',n:3,t:'동물 탐험대',en:'Animal Explorers',c:'#8fd16a',age:'3~4살',d:'농장 · 바다 · 숲 · 정글 동물 친구들',units:['p:farm','p:sea','p:bug','p:zoo','forest','birds','ice','jungle','pet','p:dino'],books:[2,5]},
+ {id:'s4',n:4,t:'우리 동네 탐험',en:'My Town',c:'#7fb8ff',age:'4살',d:'탈것과 동네 곳곳: Let\'s go to ~',units:['p:car','p:plane','soon:기차역:Train Station','soon:소방서·경찰서:Fire & Police','soon:병원:Hospital','soon:마트:Supermarket','soon:공사장:Building Site','soon:항구와 배:Harbor','soon:도서관·학교:Library & School','soon:우체국:Post Office'],books:[]},
+ {id:'s5',n:5,t:'ABC 파닉스 섬',en:'ABC Phonics',c:'#5fc9c0',age:'4~5살',d:'알파벳 이름과 첫소리',units:['abc1','abc2','abc3','abc4','abc5','soon:짧은 a 마을:Short a','soon:짧은 e·i 마을:Short e & i','soon:짧은 o·u 마을:Short o & u','soon:소리 합치기 공장:Blending','abc'],books:[]},
+ {id:'s6',n:6,t:'크다 작다 모양 나라',en:'Shapes & Sizes',c:'#c9a6ff',age:'5살',d:'꾸미는 말: a big red ball',units:['shape','opp','pos','soon:숫자 산 6~10:Numbers 6-10','soon:숫자 산 11~20:Numbers 11-20','soon:색깔 섞기 공방:Mixing Colors','soon:사계절 숲:Four Seasons','soon:낮과 밤 섬:Day & Night','soon:맛·느낌 시장:Taste & Touch','soon:꾸미기 대회:Describe It'],books:[]},
+ {id:'s7',n:7,t:'I can, I like',en:'I Can, I Like',c:'#ff8fb1',age:'5살',d:'I can jump. I like pizza.',units:['move','soon:운동회:Sports Day','soon:음악 섬:Music','soon:요리 교실:Cooking','soon:미술관:Art','soon:수영장:Pool','soon:캠핑장:Camping','soon:음식 파티:Food Party','soon:생일 파티:Birthday','soon:장기자랑:Talent Show'],books:[]},
+ {id:'s8',n:8,t:'궁금해요 탐정단',en:'Question Detectives',c:'#f2a541',age:'5~6살',d:'What? Where? How many?',units:['soon:What is it?:What is it?','soon:Who is it?:Who is it?','soon:Where is it?:Where is it?','soon:How many?:How many?','soon:What color?:What color?','soon:Whose is it?:Whose is it?','soon:What time?:What time?','soon:How do you feel?:Feelings','soon:What do you want?:Shopping','soon:탐정 졸업 시험:Detective Test'],books:[]},
+ {id:'s9',n:9,t:'알콩이 이야기 모험',en:'Story Adventures',c:'#9ad0f5',age:'6살',d:'이야기 속을 걸으며 미션 해결',units:['soon:길 잃은 아기 펭귄:Lost Penguin','soon:아기 공룡 알 찾기:Dino Egg','soon:우산 대소동:Rainy Day','soon:알콩이의 생일 선물:Birthday Gift','soon:숲속 음악회:Forest Concert','soon:사라진 달님:Missing Moon','soon:바닷속 보물 지도:Treasure Map','soon:무지개 다리:Rainbow Bridge','soon:꼬마 우주인:Little Astronaut','soon:알콩이 대모험:Big Adventure'],books:[]},
+ {id:'s10',n:10,t:'세계와 우주 탐험',en:'World & Space',c:'#6f8cff',age:'6~7살',d:'나라 · 우주 · 지구 · 꿈',units:['p:world','soon:유럽:Europe','soon:아메리카:Americas','soon:아프리카·오세아니아:Africa & Oceania','p:space','soon:달 기지:Moon Base','soon:지구 지키기:Save the Earth','soon:커서 뭐가 될까?:Jobs','soon:비교 섬:Bigger & Faster','soon:졸업 탐험:Graduation'],books:[]}
 ];
+const isSoon=u=>u.startsWith('soon:');
 /* what parents see: pattern, pronunciation point */
 const UNIT_INFO={
  color:['The apple is red.','red의 r은 혀끝을 입천장에 대지 말고 살짝 말아요.'],
@@ -4836,6 +4974,17 @@ const UNIT_INFO={
  clothes:['Put on your shoes!','put on은 "입다·신다·쓰다" 모두 돼요. shoes의 sh는 입을 앞으로 내밀어요.'],
  weather:["It's sunny today!","날씨는 It's로 시작해요. rainy의 r은 혀를 말아요."],
  pos:['The cat is under the box.','in·on·under는 장난감과 상자로 집에서 같이 놀며 연습해요.'],
+ fruit:['I like apples.','과일이 여럿이면 -s를 붙여요: apples, grapes. orange 앞에서는 the를 "디"로 읽어요.'],
+ review1:['Hello, Alkong!','1권 단어를 한 번 더! 아이가 먼저 말하면 크게 칭찬해 주세요.'],
+ morning:['Good morning, Dad!','wake up처럼 두 단어가 한 덩어리예요. 아침마다 같은 말을 해 주세요.'],
+ wash:['Wash your hands.','your는 "너의". hands·teeth처럼 둘 이상이면 are를 써요.'],
+ bath:['Time for a bath!','bath의 th는 혀끝을 이 사이에 두고 바람만 내요.'],
+ night:['Good night, moon.','잠자리 그림책을 영어로 읽어 주면 좋아요. light의 l은 혀끝을 윗잇몸에.'],
+ forest:['The fox is orange.','동물 이름 앞에 The를 붙여 말해요. fox의 f는 윗니로 아랫입술을 살짝 물어요.'],
+ birds:['The bird can fly.','can + 동작 = "~할 수 있어요". eagle·egg 앞의 the는 "디".'],
+ ice:['The penguin can swim.','cold의 o는 "오우". 추운 날 실제로 써 보세요.'],
+ jungle:['The tiger has stripes.','has는 "가지고 있어요". stripes·spots처럼 여럿은 -s.'],
+ pet:['The puppy wags its tail.','its는 "그것의". 동물이 하는 일에는 동사 끝에 -s를 붙여요.'],
  abc:['A is for apple.','글자 이름(에이)과 단어 첫소리(애)가 달라요. 이름과 소리를 같이 들려줘요.'],
  'p:farm':['The cow is eating grass.','is + -ing로 지금 하는 행동을 말해요. cow의 ow는 "아우".'],
  'p:sea':['The shark is swimming.','fish·shark의 sh는 입을 앞으로 내밀고 "쉬".'],
@@ -4865,8 +5014,8 @@ function homeRender(){
   const alk=mascot?mascot.outerHTML.replace('lobby-mascot','sr-alk').replace(/lb(bgG|bodyG|shellG)/g,'sr$1'):'';
   if(HOME.view==='series'){
     L.innerHTML=`<h2 class="lobby-title">${mascot?mascot.outerHTML:''}<span>알콩이 영어 교재 <small>Alkong English Series</small></span></h2>
-     <div class="sr-row">${SERIES.map(S=>{ const ms=S.units.map(u=>unitMeta(u[1])), st=ms.reduce((a,m)=>a+unitStars(m),0), mx=ms.reduce((a,m)=>a+unitMax(m),0);
-       return `<button type="button" class="sr-card${S.soon?' soon':''}" data-s="${S.id}" style="--sc:${S.c}"><span class="sr-book">${seriesCover(S)}<span class="sr-alk">${alk}</span></span><b>${S.t}</b><small>${S.en}</small><span class="sr-d">${S.d}</span><span class="sr-p">${S.soon?'곧 열려요':mx?`<i style="width:${Math.round(st/mx*100)}%"></i>`:''}</span></button>`; }).join('')}</div>
+     <div class="sr-row">${SERIES.map(S=>{ const ms=S.units.filter(u=>!isSoon(u)).map(unitMeta), st=ms.reduce((a,m)=>a+unitStars(m),0), mx=ms.reduce((a,m)=>a+unitMax(m),0);
+       return `<button type="button" class="sr-card${S.soon?' soon':''}" data-s="${S.id}" style="--sc:${S.c}"><span class="sr-book">${seriesCover(S)}<span class="sr-alk">${alk}</span></span><b>${S.t}</b><small>${S.en} · ${S.age}</small><span class="sr-d">${S.d}</span><span class="sr-p">${S.soon?'곧 열려요':mx?`<i style="width:${Math.round(st/mx*100)}%"></i>`:''}</span></button>`; }).join('')}</div>
      <div class="sr-extra"><button type="button" class="sr-x" data-x="games">${ICON.run||''}<span>게임</span></button><button type="button" class="sr-x" data-x="story">${ICON.story||''}<span>그림책</span></button><button type="button" class="sr-x" data-x="report">${ICON.report||''}<span>학습 기록</span></button></div>`;
     L.querySelectorAll('.sr-card').forEach(b=>b.onclick=()=>{ const S=SERIES.find(x=>x.id===b.dataset.s); if(S.soon){ speakSeq([{t:'Coming soon!',l:'en'},{t:`${S.t}은 곧 열려요!`,l:'ko'}],0); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); return; } HOME.view='units'; HOME.sid=S.id; homeRender(); speakSeq(engMode==='ko'?[{t:S.t,l:'ko'}]:[{t:S.en,l:'en'},...(engMode==='both'?[{t:S.t,l:'ko'}]:[])],0); });
     L.querySelectorAll('.sr-x').forEach(b=>b.onclick=()=>{ const x=b.dataset.x; if(x==='games'){ HOME.view='games'; homeRender(); } else if(x==='story') openStories(); else openReport(); });
@@ -4880,17 +5029,20 @@ function homeRender(){
     return;
   }
   const S=SERIES.find(x=>x.id===HOME.sid);
-  const lv=[1,2,3].filter(l=>S.units.some(u=>u[0]===l));
+  const done=S.units.filter(u=>!isSoon(u)).length;
   L.innerHTML=`<div class="sr-head"><button type="button" class="btn soft sr-back">← 교재</button><h2 class="lobby-title"><span>${S.n}권 ${S.t} <small>${S.en}</small></span></h2></div>
-   <div class="sr-units">${lv.map(l=>`<section class="sr-lv"><h4>${LV[l]}</h4><div class="sr-ugrid">${S.units.filter(u=>u[0]===l).map(u=>{ const m=unitMeta(u[1]), st=unitStars(m), mx=unitMax(m);
-       return `<button type="button" class="sr-unit" data-u="${u[1]}" style="--sc:${S.c}">${m.park?(ICON[m.park]||''):`<span class="sr-ic">${(m.words[0]||'').slice(0,1).toUpperCase()}</span>`}<b>${m.title}</b><small>${m.en}</small><span class="sr-st">${mx?`★ ${st}/${mx}`:''}</span></button>`; }).join('')}</div></section>`).join('')}
+   <div class="sr-units"><section class="sr-lv"><h4>추천 ${S.age} · 탐험 ${done} / ${S.units.length}편</h4><div class="sr-ugrid">${S.units.map((u,k)=>{
+       if(isSoon(u)){ const [,t,en]=u.split(':'); return `<button type="button" class="sr-unit soon" data-soon="${t}" style="--sc:${S.c}"><span class="sr-ic">${k+1}</span><b>${t}</b><small>${en}</small><span class="sr-st">곧 열려요</span></button>`; }
+       const m=unitMeta(u), st=unitStars(m), mx=unitMax(m), p0=!m.park&&m.region&&m.region.park.list[0];
+       return `<button type="button" class="sr-unit" data-u="${u}" style="--sc:${S.c}">${m.park?(ICON[m.park]||''):p0?`<img class="sr-uimg" alt="" src="${picURL(p0.pic)}">`:`<span class="sr-ic">${k+1}</span>`}<b>${k+1}. ${m.title}</b><small>${m.en}</small><span class="sr-st">${mx?`★ ${st}/${mx}`:''}</span></button>`; }).join('')}</div></section>
     ${S.books.length?`<section class="sr-lv"><h4>그림책</h4><div class="sr-ugrid">${S.books.map(i=>`<button type="button" class="sr-unit sr-bk" data-b="${i}" style="--sc:${S.c}">${ICON.story||''}<b>${STORIES[i].t}</b><small>${STORIES[i].en}</small></button>`).join('')}</div></section>`:''}</div>`;
   L.querySelector('.sr-back').onclick=()=>{ HOME.view='series'; homeRender(); };
   L.querySelectorAll('.sr-unit[data-u]').forEach(b=>b.onclick=()=>openUnit(b.dataset.u));
+  L.querySelectorAll('.sr-unit.soon').forEach(b=>b.onclick=()=>{ b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); speakSeq([{t:'Coming soon!',l:'en'},{t:`${josa(b.dataset.soon,'은','는')} 곧 열려요!`,l:'ko'}],0); });
   L.querySelectorAll('.sr-bk').forEach(b=>b.onclick=()=>{ $('storyPanel').hidden=false; openBook(+b.dataset.b); });
 }
 function openUnit(u){
-  const m=unitMeta(u), info=UNIT_INFO[u]||['',''], n=m.region?m.region.stages.length:0, go=m.park||(LIFE_PARK[u]&&u);
+  const m=unitMeta(u), info=UNIT_INFO[u]||UNIT_INFO[u.replace(/\d+$/,'')]||['',''], n=m.region?m.region.stages.length:0, go=m.park||(LIFE_PARK[u]&&u);
   $('unTitle').textContent=m.title; $('unEn').textContent=m.en;
   $('unBody').innerHTML=`<div class="un-go">${go?`<button type="button" class="btn primary un-big" id="unExplore">${go==='world'?'세계 여행 떠나기':'3D 탐험 시작'}</button>`:''}${n?`<button type="button" class="btn ${go?'soft':'primary'} un-big" id="unCourse">단계 학습 ${n}단계</button>`:''}</div>
     <h5>배우는 단어 <small>${m.words.length}개 · 누르면 들려요</small></h5><div class="un-words">${m.words.slice(0,40).map(w=>`<button type="button" class="un-w" data-en="${w.replace(/"/g,'')}">${w}</button>`).join('')}</div>

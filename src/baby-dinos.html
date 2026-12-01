@@ -2358,7 +2358,7 @@ function speak(text,delay){
 
 /* ---------- UI ---------- */
 const $=id=>document.getElementById(id);
-const tags=items.map(it=>{ const el=document.createElement('div'); el.className='tag'+(it.d.kid?' kid':''); el.textContent=it.d.kid?(it.d.extra?`${it.d.name} (${Math.round(it.d.len*100)}cm)`:it.d.baby?'둘째 (85cm)':'첫째 (110cm)'):it.d.name; el.hidden=true; document.body.appendChild(el); return el; });
+const tags=items.map(it=>{ const el=document.createElement('div'); el.className='tag'+(it.d.kid?' kid':''); el.textContent=it.d.kid?(it.d.extra?it.d.name:it.d.baby?'둘째':'첫째'):it.d.name; el.hidden=true; document.body.appendChild(el); return el; });
 let focus=-1, mode='parade';
 const names={big:'',small:'',bigLook:MAINLOOK.big,smallLook:MAINLOOK.small}; const lookDraft={big:MAINLOOK.big,small:MAINLOOK.small};
 try{ const v=JSON.parse(localStorage.getItem('dinoKidNames')||'{}'); names.big=v.big||''; names.small=v.small||''; }catch(e){}
@@ -2366,7 +2366,7 @@ const hasB=w=>{ const c=w.charCodeAt(w.length-1)-0xAC00; return c>=0&&c<11172&&c
 const bigName=()=>names.big||'첫째', smallName=()=>names.small||'둘째';
 const call=w=>w+(hasB(w)?'아':'야');
 function refreshNames(){
-  tags.forEach((el,i)=>{ const it=items[i]; if(it.d.kid&&!it.d.extra) el.textContent=it.d.baby?(names.small||'둘째')+' (85cm)':(names.big||'첫째')+' (110cm)'; });
+  tags.forEach((el,i)=>{ const it=items[i]; if(it.d.kid&&!it.d.extra) el.textContent=it.d.baby?(names.small||'둘째'):(names.big||'첫째'); });
   if(typeof renderMode==='function'&&mode!=='parade') renderMode(); else render();
 }
 const syncLook=()=>document.querySelectorAll('.lk[data-main]').forEach(b=>b.classList.toggle('on',lookDraft[b.dataset.main]===b.dataset.look));

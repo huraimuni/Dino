@@ -536,6 +536,7 @@ body:not([data-park="lobby"]) #boardBtn{display:none}
 .sr-extra{display:flex; gap:10px; justify-content:center; flex:none}
 .sr-x{border:none; border-radius:999px; background:#fffffff0; padding:6px 16px 6px 8px; display:flex; align-items:center; gap:6px; font-family:'Jua',var(--f-display); font-size:17px; color:#33293d; cursor:pointer; box-shadow:0 4px 0 rgba(40,30,60,.12)}
 .sr-x svg{width:34px; height:34px}
+.sr-badge{font-style:normal; background:#ff6b5e; color:#fff; border-radius:999px; padding:0 7px; font-size:13px; margin-left:2px}
 .sr-head{display:flex; align-items:center; gap:10px} .sr-head .lobby-title{flex:1; justify-content:flex-start}
 .sr-back{position:static; width:auto; height:40px; padding:0 14px; transform:none; background:#ffffffd0}
 .sr-units{flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding-bottom:12px}
@@ -3337,7 +3338,7 @@ function speakSeq(steps,delay){
       if(st.on) st.on();
       const u=new SpeechSynthesisUtterance(st.t); u.lang=st.l==='en'?'en-US':'ko-KR'; u.rate=st.r||(st.l==='en'?0.8:0.9); u.pitch=st.l==='en'?1.6:1.3; if(st.l==='en') ALK.talkTo=clock.getElapsedTime()+1+st.t.length*0.1/u.rate;
       const vs=speechSynthesis.getVoices(); const v=vs.find(v=>st.l==='en'?/^en[-_]US/i.test(v.lang):/^ko/i.test(v.lang))||vs.find(v=>st.l==='en'?/^en/i.test(v.lang):false); if(v) u.voice=v;
-      if(st.l==='en'&&st.sub) subKaraoke(u,st.t);
+      if(st.l==='en'&&st.sub&&!st.nk) subKaraoke(u,st.t);
       let done=false; const fin=()=>{ if(done) return; done=true; clearTimeout(guard); setTimeout(next,st.gap||250); };
       const guard=setTimeout(fin,1500+st.t.length*110/(u.rate||1));
       u.onend=fin; u.onerror=fin; speechSynthesis.speak(u);
@@ -3346,19 +3347,21 @@ function speakSeq(steps,delay){
   if(!delay) go(); else setTimeout(go,delay*1000);
 }
 /* build the English lesson for one creature: hear the word several times in different ways */
+const PRAISE=[['Great job!','잘했어요!','그레잇 잡!'],['Good job!','잘했어요!','굿 잡!'],['Wonderful!','멋져요!','원더풀!'],['Well done!','아주 잘했어요!','웰 던!'],['Super!','최고예요!','수퍼!']];
 function lessonSteps(a,intro,koLine,k){
-  const d=a.d, en=enOf(d.name), line=d.life?{en:d.ex[0],ko:d.ex[1].replace(/[.!?]$/,''),pr:d.ex[2],anim:null}:doLine(d,k), W=en?capWord(en):'', act=()=>{ if(line) actorMove(a,line.anim); };
+  const d=a.d, en=enOf(d.name), line=d.life?{en:d.ex[0],ko:d.ex[1].replace(/[.!?]$/,''),pr:d.ex[2],say:d.say,anim:null}:doLine(d,k), W=en?capWord(en):'', act=()=>{ if(line) actorMove(a,line.anim); };
   if(en&&engMode!=='ko'){ logWord(d.name,'h'); if(line) logSent(line.en); }
   if(engMode==='ko'||!en) return [{t:(koLine?koLine+' ':'')+(line?line.ko+'.':''),l:'ko',on:act}];
   const S=[];
   if(intro) S.push({t:intro[0],l:'en',sub:intro});
   if(engRep===3){
     S.push({t:W+'.',l:'en',r:0.6,sub:[W,d.name,prOf(d.name)],gap:500});
-    if(line) S.push({t:line.en,l:'en',sub:[line.en,line.ko,line.pr],on:act,gap:400});
+    if(line) S.push({t:line.say||line.en,nk:!!line.say,l:'en',sub:[line.en,line.ko,line.pr],on:act,gap:400});
     const N=/^[A-Z]/.test(en)?en:en.replace(/^the /i,'');
-    S.push({t:`Can you say ${N}?`,l:'en',sub:[`Can you say ${N}?`,`따라 해 볼까요? ${d.name}!`,`캔 유 세이 ${prOf(d.name).replace(/^더 /,'')}?`],gap:2200});
+    S.push({t:`Can you say ${N}?`,l:'en',sub:[`Can you say ${N}?`,`따라 해 볼까요? ${d.name}!`,`캔 유 세이 ${prOf(d.name).replace(/^더 /,'')}?`],gap:3200});
+    { const P=PRAISE[Math.floor(rnd()*PRAISE.length)]; S.push({t:P[0],l:'en',sub:P,gap:300,on:()=>{ ALK.hop=clock.getElapsedTime(); }}); }   // 아이가 따라 말할 시간을 준 뒤 칭찬
     S.push({t:W+'!',l:'en',r:0.75,sub:[W+'!',d.name,prOf(d.name)]});
-  } else if(line) S.push({t:line.en,l:'en',sub:[line.en,line.ko,line.pr],on:act});
+  } else if(line) S.push({t:line.say||line.en,nk:!!line.say,l:'en',sub:[line.en,line.ko,line.pr],on:act});
   if(engMode==='both') S.push({t:(koLine?koLine+' ':'')+(line?line.ko+'.':''),l:'ko'});
   return S;
 }
@@ -3525,6 +3528,7 @@ function arrive(a){
 const exMission=()=>typeof CS!=='undefined'&&CS.find&&exPark&&CS.find.stage.park.id===exPark.id?CS.find:null;
 function exNearestUnfound(){
   let best=null, bd=1e9; const M=exMission();
+  if(M&&M.mode!=='arrow'){ if(!M.hint) return null; const c=M.tg[M.met.length]; return ex.actors.find(a=>a.d.name===c)||null; }   // 순서·듣기 미션은 지금 찾을 것만
   for(const a of ex.actors){ if(M?(!M.tg.includes(a.d.name)||M.met.includes(a.d.name)):isFound(a)) continue; const d=Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z); if(d<bd){ bd=d; best=a; } }
   return best;
 }
@@ -3734,7 +3738,7 @@ function exploreFrame(t,dt){
   }
   // discovery
   for(const a of ex.actors){ if(isFound(a)) continue; if(Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z)<(exPark.vehicle?7:3)+a.len*0.55){ ex.walkTo=null; ex.walkDino=null; discover(a); break; } }
-  { const M=exMission(); if(M) for(const a of ex.actors){ if(!isFound(a)||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)) continue;
+  { const M=exMission(); if(M) for(const a of ex.actors){ if(!isFound(a)||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)||(M.mode!=='arrow'&&a.d.name!==M.tg[M.met.length])) continue;
       if(Math.hypot(a.wrap.position.x-kid.x,a.wrap.position.z-kid.z)<(exPark.vehicle?7:3)+a.len*0.55){ ex.walkTo=null; ex.walkDino=null; arrive(a); break; } } }
   if(ex.target&&Math.hypot(ex.target.wrap.position.x-kid.x,ex.target.wrap.position.z-kid.z)>(exPark.vehicle?14:7)+ex.target.len*0.8){ ex.target=null; renderMode(); }
   // guide arrow to the nearest undiscovered dinosaur
@@ -4174,9 +4178,9 @@ const LIFE_DATA=[
   ['D','D','디',{L:'D',c:'#fb8c00'},'D is for dog.','D는 dog(개)의 D예요.','디 이즈 포 독.','🐶'],
   ['E','E','이',{L:'E',c:'#8e24aa'},'E is for egg.','E는 egg(달걀)의 E예요.','이 이즈 포 에그.','🥚'],
   ['F','F','에프',{L:'F',c:'#f06292'},'F is for fish.','F는 fish(물고기)의 F예요.','에프 이즈 포 피쉬.','🐟'],
-  ['G','G','쥐',{L:'G',c:'#e53935'},'G is for giraffe.','G는 giraffe(기린)의 G예요.','쥐 이즈 포 지래프.','🦒'],
+  ['G','G','쥐',{L:'G',c:'#e53935'},'G is for goat.','G는 goat(염소)의 G예요.','쥐 이즈 포 고우트.','🐐'],
   ['H','H','에이치',{L:'H',c:'#1e88e5'},'H is for hat.','H는 hat(모자)의 H예요.','에이치 이즈 포 햇.','🧢'],
-  ['I','I','아이',{L:'I',c:'#43a047'},'I is for ice cream.','I는 ice cream(아이스크림)의 I예요.','아이 이즈 포 아이스크림.','🍦'],
+  ['I','I','아이',{L:'I',c:'#43a047'},'I is for insect.','I는 insect(곤충)의 I예요.','아이 이즈 포 인섹트.','🐞'],
   ['J','J','제이',{L:'J',c:'#fb8c00'},'J is for juice.','J는 juice(주스)의 J예요.','제이 이즈 포 주스.','🧃'],
   ['K','K','케이',{L:'K',c:'#8e24aa'},'K is for kite.','K는 kite(연)의 K예요.','케이 이즈 포 카이트.','🪁'],
   ['L','L','엘',{L:'L',c:'#f06292'},'L is for lion.','L는 lion(사자)의 L예요.','엘 이즈 포 라이언.','🦁'],
@@ -4569,7 +4573,7 @@ LIFE_DATA.push(
   ['hat','모자','햇','🎩','A hat on a cat!','고양이 위에 모자!','어 햇 온 어 캣!','🎩'],
   ['bat','박쥐','뱃','🦇','The bat can fly.','박쥐는 날 수 있어요.','더 뱃 캔 플라이.','🦇'],
   ['map','지도','맵','🗺️','I have a map.','지도가 있어요.','아이 해브 어 맵.','🗺️'],
-  ['bag','손가방','백','👜','The bag is black.','손가방은 검은색이에요.','더 백 이즈 블랙.','👜'],
+  ['cap','야구 모자','캡','🧢','I have a red cap.','빨간 야구 모자가 있어요.','아이 해브 어 레드 캡.','🧢'],
   ['fan','부채','팬','🪭','Wave the fan.','부채를 부쳐요.','웨이브 더 팬.','🪭'],
   ['jam','잼','잼','🍯','I like jam.','잼을 좋아해요.','아이 라이크 잼.','🍯'],
   ['van','승합차','밴','🚐','The van is fast.','승합차가 빨라요.','더 밴 이즈 패스트.','🚐']]},
@@ -5000,8 +5004,18 @@ LIFE_DATA.push(
   ['astronaut','우주인','애스트러노트','@우주인','I want to be an astronaut.','나는 우주인이 되고 싶어요.','아이 원트 투 비 언 애스트러노트.','@우주인'],
   ['diploma','수료증','디플로우마','📜','You did it! Here is your diploma.','해냈어요! 수료증이에요.','유 디드 잇! 히어 이즈 유어 디플로우마.','📜']]}
 );
+/* 파닉스: 글자 이름(에이·비)이 아니라 글자 소리(애·브)를 들려줘요. 음성 엔진이 소리로 읽도록 쓴 표기예요.
+   모음 a·i·u는 짧은 소리가 든 덩어리(app·in·um)로 들려줘요. 진짜 녹음을 넣으면 더 정확해져요. */
+const PHS={b:'buh',c:'kuh',d:'duh',f:'fuh',g:'guh',h:'huh',j:'juh',k:'kuh',l:'luh',m:'mmm',n:'nuh',p:'puh',q:'kwuh',r:'ruh',s:'sss',t:'tuh',v:'vuh',w:'wuh',x:'ks',y:'yuh',z:'zzz',a:'app',e:'eh',i:'in',o:'ah',u:'um'};
+const PH_WORD={cat:['kuh','at'],hat:['huh','at'],bat:['buh','at'],map:['mmm','app'],cap:['kuh','app'],fan:['fuh','an'],jam:['juh','am'],van:['vuh','an'],
+  bed:['buh','eh','duh'],hen:['huh','eh','nuh'],pen:['puh','eh','nuh'],ten:['tuh','eh','nuh'],pig:['puh','ih','guh'],six:['sss','ih','ks'],fish:['fuh','ih','shh'],lips:['luh','ih','puh','sss'],
+  dog:['duh','ah','guh'],box:['buh','ah','ks'],fox:['fuh','ah','ks'],pot:['puh','ah','tuh'],sun:['sss','uh','nuh'],bus:['buh','uh','sss'],cup:['kuh','uh','puh'],duck:['duh','uh','kuh']};
+LIFE_DATA.forEach(R=>R.words.forEach(w=>{
+  if(R.id==='abc'){ const m=/is (?:for|in) (.+?)\./.exec(w[4]), h=PHS[w[0].toLowerCase()]; if(m&&h) w[9]=`${w[4]} ${h}... ${h}... ${m[1]}!`; }
+  else if(/^(shorta|shortei|shortou|blend)$/.test(R.id)&&PH_WORD[w[0]]) w[9]=`${PH_WORD[w[0]].join('... ')}... ${w[0]}!`+(R.id==='blend'?'':' '+w[4]);
+}));
 const LIFE=LIFE_DATA.map(R=>{ const list=R.words.map(w=>{ const name=EN[w[1]]&&EN[w[1]]!==w[0]?w[1]+'('+w[0]+')':w[1]; EN[name]=w[0]; PRON[name]=w[2];
-    return {name,en:w[0],pr:w[2],pic:w[3],ex:[w[4],w[5],w[6],w[7]],q:w[8],len:1,life:true,region:R}; });
+    return {name,en:w[0],pr:w[2],pic:w[3],ex:[w[4],w[5],w[6],w[7]],q:w[8],say:w[9],len:1,life:true,region:R}; });
   return {id:R.id,title:R.title,h1:R.title,list,life:true,data:R}; });
 /* ---------- 로우폴리 단어 모형: every word picture is a small 3D model ---------- */
 const LP=(()=>{
@@ -5316,7 +5330,7 @@ function courseAsk(){
   $('quizOpts').innerHTML=q.opts.map((d,i)=>`<button class="quiz-opt" type="button" data-i="${i}" aria-label="${d.name}"><img alt="" src="${q.type==='ex'?picURL(d.ex[3]):d.life?picURL(d.pic):thumb(d)}"><span></span></button>`).join('');
   $('quizOpts').classList.toggle('two',q.opts.length===2);
   $('quizOpts').querySelectorAll('.quiz-opt').forEach((b,i)=>b.onclick=()=>coursePick(b,q.opts[i]));
-  $('quizTip').textContent=`${st.park.title} ${st.n}단계 · ${K[0]} (${K[1]}) · ${CS.i+1} / ${CS.qs.length}`+(st.park.data&&st.park.data.tip?' · 부모님: '+st.park.data.tip:'');
+  $('quizTip').textContent=`${st.review?'오늘의 복습':st.park.title+' '+st.n+'단계'} · ${K[0]} (${K[1]}) · ${CS.i+1} / ${CS.qs.length}`+(st.park.data&&st.park.data.tip?' · 부모님: '+st.park.data.tip:'');
   speakParts([[T.en,'en']],0.2);
 }
 function coursePick(b,d){
@@ -5333,33 +5347,73 @@ function coursePick(b,d){
     CS.wrong++; sfx('nope'); alkQuiz(false); logWord(q.ans.name,'x'); speakSeq([{t:d.life?'Oops! Try again!':`Oops! That's ${aOrAn(en)}. Try again!`,l:'en'}],0); }
 }
 /* 찾기 탐험: 그 장소로 들어가서 정해진 친구 3명을 직접 걸어가 만나면 통과 */
+/* 찾기 탐험: 권이 올라갈수록 미션이 어려워져요
+   arrow(1~2권) 화살표 따라 아무 순서로 3개 · order(4·9권) 순서대로 · listen(3·5·6·7권) 영어 이름만 듣고 · clue(8·10권) 문장 단서를 듣고
+   listen·clue는 25초가 지나거나 두 번 틀리면 화살표와 한국어 힌트가 나와요 */
+const bookOf=id=>{ const S=SERIES.find(S=>S.units.includes(id)||S.units.includes('p:'+id)); return S?S.n:1; };
+const FIND_MODE=n=>n<=2?'arrow':n===4||n===9?'order':n===8||n===10?'clue':'listen';
+const FIND_LBL={arrow:'찾기 미션',order:'순서대로 찾기',listen:'듣고 찾기',clue:'단서 듣고 찾기'};
 function findStart(st){
-  CS.on=false; CS.find=null; $('coursePanel').hidden=true; $('quizPanel').hidden=true;
+  CS.on=false; if(CS.find) clearTimeout(CS.find.hintT),clearTimeout(CS.find.reT); CS.find=null; $('coursePanel').hidden=true; $('quizPanel').hidden=true;
   enterPark(st.park.id);
-  const has=n=>ex.actors.some(a=>a.d.name===n);
-  let tg=shuffle(st.items.map(d=>d.name).filter(has)).slice(0,3);
+  const has=n=>ex.actors.some(a=>a.d.name===n), mode=FIND_MODE(bookOf(st.park.id));
+  let tg=st.items.map(d=>d.name).filter(has); tg=(mode==='order'?tg:shuffle(tg)).slice(0,3);
   if(!tg.length) tg=shuffle(ex.actors.map(a=>a.d.name)).slice(0,3);
-  CS.find={stage:st,tg,met:[]}; ex.target=null; renderMode();
+  const M=CS.find={stage:st,tg,met:[],mode,hint:mode==='arrow'||mode==='order',wrong:0}; ex.target=null; renderMode();
   const th=st.park.thing||'친구';
-  speakSeq([...(engMode!=='ko'?[{t:`Let's find ${tg.length} friends! Follow the orange arrow!`,l:'en'}]:[]),...(engMode!=='en'?[{t:`${th} ${['세','네'][tg.length-3]||tg.length}${['dino','zoo','sea','farm','bug','forest','birds','ice','jungle','pet','africa'].includes(st.park.id)?'마리':'개'}를 찾아보자! 주황 화살표를 따라가요!`,l:'ko'}]:[])],1.2);
+  if(mode==='arrow'){ speakSeq([...(engMode!=='ko'?[{t:`Let's find ${tg.length} friends! Follow the orange arrow!`,l:'en'}]:[]),...(engMode!=='en'?[{t:`${th} ${['세','네'][tg.length-3]||tg.length}${['dino','zoo','sea','farm','bug','forest','birds','ice','jungle','pet','africa'].includes(st.park.id)?'마리':'개'}를 찾아보자! 주황 화살표를 따라가요!`,l:'ko'}]:[])],1.2); return; }
+  const I={order:["Let's find them in order!",'순서대로 찾아보자!'],listen:['Listen and find!','잘 듣고 찾아보자!'],clue:['Listen to the clue and find it!','단서를 듣고 찾아보자!']}[mode];
+  speakSeq([...(engMode!=='ko'?[{t:I[0],l:'en'}]:[]),...(engMode!=='en'?[{t:I[1],l:'ko'}]:[])],1.2);
+  M.reT=setTimeout(()=>findAsk(M),4200);
+}
+/* 지금 찾을 것 하나를 말해 줘요 (again: 다시 들려주기) */
+function findAsk(M,again){
+  if(CS.find!==M||park==='lobby') return; const n=M.tg[M.met.length]; if(!n) return;
+  const a=ex.actors.find(x=>x.d.name===n), d=a&&a.d, en=enOf(n)||n;
+  const obj=/^(a|an|the|some|my|our) /i.test(en)||/^[A-Z]/.test(en)?en:'the '+en;
+  clearTimeout(M.hintT); M.hintT=setTimeout(()=>{ if(CS.find===M&&M.tg[M.met.length]===n&&!M.hint){ M.hint=true; renderMode(); findAsk(M,true); } },25000);
+  let E=`Find ${obj}!`, K=`${josa(n,'을','를')} 찾아요!`;
+  if(M.mode==='order') E=`${M.met.length?'Next':'First'}, find ${obj}!`;
+  if(M.mode==='clue'&&d&&d.ex){ E=`Listen! ${d.ex[0]} Can you find it?`; K=`잘 들어 봐요. ${d.ex[1]}`; }
+  const ko=engMode==='ko'||M.hint||M.mode==='order';
+  speakSeq([...(engMode!=='ko'?[{t:E,l:'en'}]:[]),...(ko&&engMode!=='en'?[{t:K,l:'ko'}]:[])],again?0.3:0);
+  renderMode();
 }
 function missionMeet(a){
-  const M=CS.find; if(!M||!exPark||exPark.id!==M.stage.park.id||!M.tg.includes(a.d.name)||M.met.includes(a.d.name)) return;
-  M.met.push(a.d.name);
-  if(M.met.length<M.tg.length) return;
-  const st=M.stage; CS.find=null;
+  const M=CS.find; if(!M||!exPark||exPark.id!==M.stage.park.id) return; const n=a.d.name;
+  if(M.met.includes(n)) return;
+  if(M.mode==='arrow'){ if(!M.tg.includes(n)) return; }
+  else if(n!==M.tg[M.met.length]){ M.wrong++; if(M.wrong>=2) M.hint=true; clearTimeout(M.reT); M.reT=setTimeout(()=>findAsk(M,true),7000); renderMode(); return; }
+  M.met.push(n); clearTimeout(M.hintT);
+  if(M.met.length<M.tg.length){ if(M.mode!=='arrow'){ M.hint=M.mode==='order'; M.wrong=0; clearTimeout(M.reT); M.reT=setTimeout(()=>findAsk(M),7000); } return; }
+  const st=M.stage; clearTimeout(M.reT); CS.find=null;
   setTimeout(()=>{ if(park==='lobby'||!exPark||exPark.id!==st.park.id) return; CS.on=true; CS.stage=st; CS.wrong=0; CS.q=null; alkQuizInit(); $('quizPanel').hidden=false; courseDone(); },4500);
 }
+/* 오늘의 복습: 들은 단어 가운데 복습할 때가 된 것(간격 반복)과 틀린 것을 먼저 골라 5문제 */
+function reviewPick(){
+  if(!COURSE) buildCourse();
+  const idx={}; COURSE.forEach(r=>r.park.list.forEach(d=>{ if(enOf(d.name)&&!idx[d.name]) idx[d.name]=d; }));
+  const now=Date.now(), DAY=864e5, gap=w=>[0.5,1,3,7][Math.min(3,Math.max(0,(w.c||0)-(w.x||0)))]*DAY;
+  const L=Object.entries(LOG.w).filter(([n])=>idx[n]).map(([n,w])=>({d:idx[n],late:now-(w.t||0)-gap(w),w}));
+  const due=L.filter(x=>x.late>=0).sort((a,b)=>(b.w.x||0)-(a.w.x||0)||b.late-a.late), rest=L.filter(x=>x.late<0).sort((a,b)=>b.late-a.late);
+  return {due:due.length,items:[...due,...rest].slice(0,5).map(x=>x.d),pool:L.map(x=>x.d)};
+}
+function openReview(){
+  const R=reviewPick();
+  if(R.pool.length<3){ speakSeq([{t:'아직 복습할 단어가 없어요. 탐험에서 단어를 먼저 만나 봐요!',l:'ko'}],0); return; }
+  courseStart({kind:'word',items:R.items.length>=3?R.items:R.pool.slice(0,5),id:'review',n:1,review:true,park:{id:'review',title:'오늘의 복습',list:R.pool,life:false}});
+  speakSeq([{t:"Let's review!",l:'en'},...(engMode!=='en'?[{t:'오늘의 복습! 전에 만난 단어를 다시 찾아봐요.',l:'ko'}]:[])],0);
+}
 function courseDone(){
-  const st=CS.stage, stars=CS.wrong<=1?3:CS.wrong<=3?2:1; LOG.st[st.id]=Math.max(LOG.st[st.id]||0,stars); logSave();
-  const R=COURSE.find(r=>r.park===st.park), nx=R.stages[st.n];
+  const st=CS.stage, stars=CS.wrong<=1?3:CS.wrong<=3?2:1; if(st.review) LOG.rv=(LOG.rv||0)+1; else LOG.st[st.id]=Math.max(LOG.st[st.id]||0,stars); logSave();
+  const R=COURSE.find(r=>r.park===st.park), nx=R?R.stages[st.n]:null;
   $('quizStars').innerHTML=[0,1,2].map(k=>k<stars?'★':'<span class="off">★</span>').join('');
   $('quizQ').innerHTML='Stage clear!'; $('quizKo').innerHTML=`${st.n}단계 통과! 별 ${stars}개를 모았어요 · <i>[스테이지 클리어!]</i>`;
   $('quizOpts').classList.remove('two');
-  $('quizOpts').innerHTML=`<div class="course-end">${nx?`<button type="button" class="btn primary" id="csNext">다음 단계 ▶</button>`:''}<button type="button" class="btn soft" id="csMap">코스 지도</button><button type="button" class="btn soft" id="csAgain">↻ 다시 하기</button></div>`;
+  $('quizOpts').innerHTML=`<div class="course-end">${nx?`<button type="button" class="btn primary" id="csNext">다음 단계 ▶</button>`:''}<button type="button" class="btn soft" id="csMap">${st.review?'홈으로':'코스 지도'}</button><button type="button" class="btn soft" id="csAgain">↻ 다시 하기</button></div>`;
   $('quizTip').textContent='부모님: "Great job! (그레잇 잡!)" 하고 하이파이브 해 주세요!';
   sfx('full'); alkQuiz(true); const who=exWho&&exWho(); speakSeq([{t:'Stage clear! Great job!',l:'en'},...(engMode!=='en'?[{t:(who?who+', ':'')+'최고야! 별 '+stars+'개!',l:'ko'}]:[])],0.2);
-  if(nx) $('csNext').onclick=()=>courseStart(nx); $('csMap').onclick=()=>openCourse(openCourse.only); $('csAgain').onclick=()=>courseStart(st);
+  if(nx) $('csNext').onclick=()=>courseStart(nx); $('csMap').onclick=()=>{ if(st.review){ CS.on=false; $('quizPanel').hidden=true; homeRender(); } else openCourse(openCourse.only); }; $('csAgain').onclick=()=>courseStart(st);
   CS.q=null;
 }
 function openCourse(only){
@@ -5521,9 +5575,9 @@ function homeRender(){
     L.innerHTML=`<h2 class="lobby-title">${mascot?mascot.outerHTML:''}<span>알콩이 영어 교재 <small>Alkong English Series</small></span></h2>
      <div class="sr-row">${SERIES.map(S=>{ const ms=S.units.filter(u=>!isSoon(u)).map(unitMeta), st=ms.reduce((a,m)=>a+unitStars(m),0), mx=ms.reduce((a,m)=>a+unitMax(m),0);
        return `<button type="button" class="sr-card${S.soon?' soon':''}" data-s="${S.id}" style="--sc:${S.c}"><span class="sr-book">${seriesCover(S)}<span class="sr-alk">${alk}</span></span><b>${S.t}</b><small>${S.en} · ${S.age}</small><span class="sr-d">${S.d}</span><span class="sr-p">${S.soon?'곧 열려요':mx?`<i style="width:${Math.round(st/mx*100)}%"></i>`:''}</span></button>`; }).join('')}</div>
-     <div class="sr-extra"><button type="button" class="sr-x" data-x="games">${ICON.run||''}<span>게임</span></button><button type="button" class="sr-x" data-x="story">${ICON.story||''}<span>그림책</span></button><button type="button" class="sr-x" data-x="report">${ICON.report||''}<span>학습 기록</span></button></div>`;
+     <div class="sr-extra"><button type="button" class="sr-x sr-rv" data-x="review">${ICON.report||''}<span>오늘의 복습${(n=>n?` <i class="sr-badge">${n}</i>`:'')(Math.min(5,reviewPick().due))}</span></button><button type="button" class="sr-x" data-x="games">${ICON.run||''}<span>게임</span></button><button type="button" class="sr-x" data-x="story">${ICON.story||''}<span>그림책</span></button><button type="button" class="sr-x" data-x="report">${ICON.report||''}<span>학습 기록</span></button></div>`;
     L.querySelectorAll('.sr-card').forEach(b=>b.onclick=()=>{ const S=SERIES.find(x=>x.id===b.dataset.s); if(S.soon){ speakSeq([{t:'Coming soon!',l:'en'},{t:`${S.t}은 곧 열려요!`,l:'ko'}],0); b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); return; } HOME.view='units'; HOME.sid=S.id; homeRender(); speakSeq(engMode==='ko'?[{t:S.t,l:'ko'}]:[{t:S.en,l:'en'},...(engMode==='both'?[{t:S.t,l:'ko'}]:[])],0); });
-    L.querySelectorAll('.sr-x').forEach(b=>b.onclick=()=>{ const x=b.dataset.x; if(x==='games'){ HOME.view='games'; homeRender(); } else if(x==='story') openStories(); else openReport(); });
+    L.querySelectorAll('.sr-x').forEach(b=>b.onclick=()=>{ const x=b.dataset.x; if(x==='games'){ HOME.view='games'; homeRender(); } else if(x==='review') openReview(); else if(x==='story') openStories(); else openReport(); });
     return;
   }
   if(HOME.view==='games'){
@@ -5582,7 +5636,7 @@ $('sbHome').onclick=openStories;
 $('unClose').onclick=()=>{ $('unitPanel').hidden=true; };
 $('unitPanel').addEventListener('click',e=>{ if(e.target.id==='unitPanel') $('unitPanel').hidden=true; });
 $('rpClose').onclick=()=>{ $('reportPanel').hidden=true; };
-$('quizClose').onclick=()=>{ $('quizPanel').hidden=true; speechSynthesis&&speechSynthesis.cancel(); if(CS.on){ CS.on=false; openCourse(); } };
+$('quizClose').onclick=()=>{ $('quizPanel').hidden=true; speechSynthesis&&speechSynthesis.cancel(); if(CS.on){ CS.on=false; if(CS.stage&&CS.stage.review) homeRender(); else openCourse(); } };
 $('quizQ').onclick=()=>{ if(CS.on){ if(CS.q) speakParts([[qText(CS.q).en,'en']],0); return; } if(quiz.ans&&quiz.stars<5){ const E=enOf(quiz.ans.name).replace(/^the /,''); speakParts([[`Where is the ${E}?`,'en']],0); } };
 
 /* --- extra children editor (settings) --- */
@@ -5759,8 +5813,9 @@ function renderMode(){
       $('fact').textContent=exPark.vehicle?'왼손은 ◀ ▶ 방향, 오른손은 부릉(액셀)과 멈춰(브레이크)! 땅을 눌러도 차가 알아서 가요.':`땅이나 지도를 누르면 걸어가요. 주황 화살표를 따라가면 ${josa(exPark.thing,'이','가')} 있어요!`;
       $('dots').innerHTML=exList.map(x=>`<i class="${ex.stamps.found.includes(x.name)?DIET[x.diet][1]||'meat':''} ${ex.stamps.fed.includes(x.name)?'fed':''}"></i>`).join('')+`<span style="margin-left:6px;font-family:var(--f-display);color:var(--muted);font-size:14px">${ex.stamps.found.length} / ${exList.length}</span>`;
       const M=exMission();   // 코스의 찾기 탐험 중이면 카드에 미션 표시
-      if(M){ $('chips').innerHTML=`<span class="chip sky">찾기 탐험 ${M.stage.n}단계</span>`; $('name').textContent=`찾기 미션 ${M.met.length} / ${M.tg.length}`;
-        $('fact').textContent=M.tg.map(n=>(M.met.includes(n)?'✓ ':'○ ')+n).join('   ')+' · 주황 화살표를 따라가요!'; }
+      if(M){ $('chips').innerHTML=`<span class="chip sky">찾기 탐험 ${M.stage.n}단계</span>`; $('name').textContent=`${FIND_LBL[M.mode]} ${M.met.length} / ${M.tg.length}`;
+        const open=n=>M.met.includes(n)||M.mode==='arrow'||M.mode==='order'||(M.hint&&n===M.tg[M.met.length]);
+        $('fact').textContent=M.tg.map(n=>(M.met.includes(n)?'✓ ':'○ ')+(open(n)?n:'?')).join('   ')+(M.hint?' · 주황 화살표를 따라가요!':' · 잘 듣고 찾아봐요!'); }
     } else {
       const d=ex.target.d, di=DIET[d.diet], n=d.name;
       $('chips').innerHTML=`<span class="chip ${di[1]}">${di[0]}</span><span class="chip era">${d.era}</span>`;

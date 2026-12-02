@@ -419,6 +419,9 @@ body[data-mode="run"] #fact{display:none}
 body:not([data-park="lobby"]) #boardBtn,body:not([data-park="lobby"]) #aboutBtn{display:none}
 #boardPanel{position:fixed; inset:0; z-index:13; display:grid; place-items:center; background:rgba(25,18,35,.42); padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
 #boardPanel[hidden]{display:none}
+/* 밝은 상자 안 글자는 화면이 어두운 모드여도 늘 진한 색 (명암비 4.5:1 이상) */
+.ab-note,.ab-why div,.rc-pics span,.jn-card input,.jn-card select,.jn-tabs button:not(.on),.ab-age button:not(.on),.bd-tab,.bd-radio span,.bd-item,.board-card textarea,.board-card input,.bd-post,.bd-c,.bd-rule,.rp-s,.un-w,.un-pat,.un-tip,.again-btn,.sr-go.soft{--ink:#2b2433; --muted:#4f4560; color:#2b2433}
+.ab-note b,.ab-why b,.un-tip b{color:#1c1622; font-weight:700}
 body:not([data-park="lobby"]):not(.more) #fsBtn,body:not([data-park="lobby"]):not(.more) #quizBtn,body:not([data-park="lobby"]):not(.more) #dexBtn,body:not([data-park="lobby"]):not(.more) #nameBtn,body:not([data-park="lobby"]):not(.more) #allBtn,body:not([data-park="lobby"]):not(.more) #rotBtn{display:none}
 body[data-park="lobby"] #moreBtn{display:none} body.more #moreBtn{background:#ffd9c2}
 .card.mini #fact,.card.mini #dots,.card.mini .chips{display:none} .card.mini .card-in{padding-top:6px; padding-bottom:6px}
